@@ -1,5 +1,5 @@
 /* This is a generated file, edit basic_functions.stub.php instead.
- * Stub hash: 53d47cfb46b55f62340f435b4637de62c4d0b531
+ * Stub hash: f0c14f8dbec97bb0d906626796be4cd417d2d5db
  * Has decl header: yes */
 
 #include "zend_attributes.h"
@@ -292,9 +292,10 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_array_intersect_key, 0, 1, IS_AR
 	ZEND_ARG_VARIADIC_TYPE_INFO(0, arrays, IS_ARRAY, 0)
 ZEND_END_ARG_INFO()
 
-ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_array_intersect_ukey, 0, 1, IS_ARRAY, 0)
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_array_intersect_ukey, 0, 2, IS_ARRAY, 0)
 	ZEND_ARG_TYPE_INFO(0, array, IS_ARRAY, 0)
-	ZEND_ARG_VARIADIC_INFO(0, rest)
+	ZEND_ARG_INFO(0, rest)
+	ZEND_ARG_VARIADIC_INFO(0, rests)
 ZEND_END_ARG_INFO()
 
 #define arginfo_array_intersect arginfo_array_intersect_key
@@ -307,7 +308,12 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_array_intersect_uassoc arginfo_array_intersect_ukey
 
-#define arginfo_array_uintersect_uassoc arginfo_array_intersect_ukey
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_array_uintersect_uassoc, 0, 3, IS_ARRAY, 0)
+	ZEND_ARG_TYPE_INFO(0, array, IS_ARRAY, 0)
+	ZEND_ARG_INFO(0, rest)
+	ZEND_ARG_INFO(0, rest2)
+	ZEND_ARG_VARIADIC_INFO(0, rests)
+ZEND_END_ARG_INFO()
 
 #define arginfo_array_diff_key arginfo_array_intersect_key
 
@@ -323,7 +329,7 @@ ZEND_END_ARG_INFO()
 
 #define arginfo_array_udiff_assoc arginfo_array_intersect_ukey
 
-#define arginfo_array_udiff_uassoc arginfo_array_intersect_ukey
+#define arginfo_array_udiff_uassoc arginfo_array_uintersect_uassoc
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_array_multisort, 0, 1, IS_TRUE, 0)
 	ZEND_ARG_INFO(ZEND_SEND_PREFER_REF, array)
