@@ -4429,29 +4429,30 @@ PHP_FUNCTION(imageresolution)
 		Z_PARAM_LONG_OR_NULL(res_y, res_y_is_null)
 	ZEND_PARSE_PARAMETERS_END();
 
+	/* The JFIF density is a 16-bit field, a larger value would be written modulo 65536 */
 	im = php_gd_libgdimageptr_from_zval_p(IM);
 
 	if (!res_x_is_null && !res_y_is_null) {
-		if (!ZEND_IN_RANGE_OF(res_x, unsigned int)) {
-			zend_argument_value_error(2, "must be between 0 and %u", UINT_MAX);
+		if (res_x < 0 || res_x > 65535) {
+			zend_argument_value_error(2, "must be between 0 and 65535");
 			RETURN_THROWS();
 		}
-		if (!ZEND_IN_RANGE_OF(res_y, unsigned int)) {
-			zend_argument_value_error(3, "must be between 0 and %u", UINT_MAX);
+		if (res_y < 0 || res_y > 65535) {
+			zend_argument_value_error(3, "must be between 0 and 65535");
 			RETURN_THROWS();
 		}
 		gdImageSetResolution(im, res_x, res_y);
 		RETURN_TRUE;
 	} else if (!res_x_is_null && res_y_is_null) {
-		if (!ZEND_IN_RANGE_OF(res_x, unsigned int)) {
-			zend_argument_value_error(2, "must be between 0 and %u", UINT_MAX);
+		if (res_x < 0 || res_x > 65535) {
+			zend_argument_value_error(2, "must be between 0 and 65535");
 			RETURN_THROWS();
 		}
 		gdImageSetResolution(im, res_x, res_x);
 		RETURN_TRUE;
 	} else if (res_x_is_null && !res_y_is_null) {
-		if (!ZEND_IN_RANGE_OF(res_y, unsigned int)) {
-			zend_argument_value_error(3, "must be between 0 and %u", UINT_MAX);
+		if (res_y < 0 || res_y > 65535) {
+			zend_argument_value_error(3, "must be between 0 and 65535");
 			RETURN_THROWS();
 		}
 		gdImageSetResolution(im, res_y, res_y);
