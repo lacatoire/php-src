@@ -1240,9 +1240,9 @@ weekdayof        = (reltextnumber|reltexttext) space (dayfulls|dayfull|dayabbr) 
 
 		TIMELIB_INIT;
 		TIMELIB_HAVE_RELATIVE();
+		TIMELIB_HAVE_TZ();
 		TIMELIB_UNHAVE_DATE();
 		TIMELIB_UNHAVE_TIME();
-		TIMELIB_HAVE_TZ();
 
 		i = timelib_get_signed_nr(s, &ptr, 24);
 		s->time->y = 1970;
@@ -1269,9 +1269,9 @@ weekdayof        = (reltextnumber|reltexttext) space (dayfulls|dayfull|dayabbr) 
 
 		TIMELIB_INIT;
 		TIMELIB_HAVE_RELATIVE();
+		TIMELIB_HAVE_TZ();
 		TIMELIB_UNHAVE_DATE();
 		TIMELIB_UNHAVE_TIME();
-		TIMELIB_HAVE_TZ();
 
 		is_negative = *(ptr + 1) == '-';
 
