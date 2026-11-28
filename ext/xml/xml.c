@@ -568,10 +568,10 @@ static void xml_add_to_info(xml_parser *parser, const char *name)
 	zend_array *arr = Z_ARRVAL_P(Z_REFVAL(parser->info));
 
 	size_t name_len = strlen(name);
-	if ((element = zend_hash_str_find(arr, name, name_len)) == NULL) {
+	if ((element = zend_symtable_str_find(arr, name, name_len)) == NULL) {
 		zval values;
 		array_init(&values);
-		element = zend_hash_str_update(arr, name, name_len, &values);
+		element = zend_symtable_str_update(arr, name, name_len, &values);
 	}
 
 	add_next_index_long(element, parser->curtag);
