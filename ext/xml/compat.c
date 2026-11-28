@@ -193,14 +193,18 @@ pi_handler(void *user, const xmlChar *target, const xmlChar *data)
 	if (parser->h_pi == NULL) {
 		if (parser->h_default) {
 			char    *full_pi;
-			spprintf(&full_pi, 0, "<?%s %s?>", (char *)target, (char *)data);
+			if (data) {
+				spprintf(&full_pi, 0, "<?%s %s?>", (char *)target, (char *)data);
+			} else {
+				spprintf(&full_pi, 0, "<?%s?>", (char *)target);
+			}
 			parser->h_default(parser->user, (const XML_Char *) full_pi, strlen(full_pi));
 			efree(full_pi);
 		}
 		return;
 	}
 
-	parser->h_pi(parser->user, (const XML_Char *) target, (const XML_Char *) data);
+	parser->h_pi(parser->user, (const XML_Char *) target, (const XML_Char *) (data ? data : BAD_CAST ""));
 }
 
 static void
