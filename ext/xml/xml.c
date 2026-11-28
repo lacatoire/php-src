@@ -69,6 +69,8 @@ typedef struct {
 	zval index;
 
 	zend_object *object;
+	/* Objects replaced by xml_set_object() during a parse, kept alive until it ends */
+	zval retired_objects;
 	zend_fcall_info_cache startElementHandler;
 	zend_fcall_info_cache endElementHandler;
 	zend_fcall_info_cache characterDataHandler;
@@ -287,6 +289,8 @@ static int xml_parse_helper(xml_parser *parser, const char *data, size_t data_le
 	parser->isparsing = 1;
 	int ret = XML_Parse(parser->parser, (const XML_Char *) data, data_len, is_final);
 	parser->isparsing = 0;
+	zval_ptr_dtor(&parser->retired_objects);
+	ZVAL_UNDEF(&parser->retired_objects);
 	return ret;
 }
 
@@ -338,6 +342,7 @@ static void xml_parser_free_obj(zend_object *object)
 
 	zval_ptr_dtor(&parser->info);
 	zval_ptr_dtor(&parser->data);
+	zval_ptr_dtor(&parser->retired_objects);
 	if (parser->parser) {
 		XML_ParserFree(parser->parser);
 	}
@@ -1250,7 +1255,17 @@ PHP_FUNCTION(xml_set_object)
 		PHP_XML_CHECK_NEW_THIS_METHODS(parser, new_this, startNamespaceDeclHandler, "xml_set_start_namespace_decl_handler()");
 		PHP_XML_CHECK_NEW_THIS_METHODS(parser, new_this, endNamespaceDeclHandler, "xml_set_end_namespace_decl_handler()");
 
-		OBJ_RELEASE(parser->object);
+		if (parser->isparsing) {
+			/* A method of the old object may still be running */
+			zval old_object;
+			ZVAL_OBJ(&old_object, parser->object);
+			if (Z_ISUNDEF(parser->retired_objects)) {
+				array_init(&parser->retired_objects);
+			}
+			zend_hash_next_index_insert_new(Z_ARRVAL(parser->retired_objects), &old_object);
+		} else {
+			OBJ_RELEASE(parser->object);
+		}
 	}
 
 	parser->object = new_this;
