@@ -1363,7 +1363,9 @@ PHP_FUNCTION(xml_set_element_handler)
 	}
 	xml_set_handler(&parser->startElementHandler, &start_fcc);
 	xml_set_handler(&parser->endElementHandler, &end_fcc);
-	XML_SetElementHandler(parser->parser, xml_startElementHandler, xml_endElementHandler);
+	XML_SetElementHandler(parser->parser,
+		ZEND_FCC_INITIALIZED(parser->startElementHandler) ? xml_startElementHandler : NULL,
+		ZEND_FCC_INITIALIZED(parser->endElementHandler) ? xml_endElementHandler : NULL);
 
 	RETURN_TRUE;
 }
@@ -1420,7 +1422,7 @@ static void php_xml_set_handler_parse_callable(
 			RETURN_THROWS(); \
 		} \
 		xml_set_handler(&parser->parser_handler_name, &handler_fcc); \
-		parse_function(parser->parser, c_function); \
+		parse_function(parser->parser, ZEND_FCC_INITIALIZED(parser->parser_handler_name) ? c_function : NULL); \
 		RETURN_TRUE; \
 	}
 
