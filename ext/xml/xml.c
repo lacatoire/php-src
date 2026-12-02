@@ -799,12 +799,14 @@ void xml_endElementHandler(void *userData, const XML_Char *name)
 
 	zend_string_release_ex(tag_name, 0);
 
-	if ((parser->ltags) && (parser->level <= XML_MAXLEVEL)) {
+	if ((parser->ltags) && (parser->level > 0) && (parser->level <= XML_MAXLEVEL)) {
 		efree(parser->ltags[parser->level-1]);
 		parser->ltags[parser->level-1] = NULL;
 	}
 
-	parser->level--;
+	if (parser->level > 0) {
+		parser->level--;
+	}
 }
 /* }}} */
 
