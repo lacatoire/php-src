@@ -488,6 +488,11 @@ XML_Parse(XML_Parser parser, const XML_Char *data, int data_len, int is_final)
 {
 	int error = xmlParseChunk(parser->parser, (char *) data, data_len, is_final);
 
+	/* An invalid namespace URI is reported at error level, but the document stays well-formed. */
+	if (error == XML_WAR_NS_URI) {
+		return 1;
+	}
+
 	if (!error) {
 		const xmlError *error_data = xmlCtxtGetLastError(parser->parser);
 		return !error_data || error_data->level <= XML_ERR_WARNING;
@@ -499,7 +504,8 @@ XML_Parse(XML_Parser parser, const XML_Char *data, int data_len, int is_final)
 PHP_XML_API int
 XML_GetErrorCode(XML_Parser parser)
 {
-	return parser->parser->errNo;
+	/* An invalid namespace URI does not make the parse fail, so it is not an error. */
+	return parser->parser->errNo == XML_WAR_NS_URI ? XML_ERROR_NONE : parser->parser->errNo;
 }
 
 static const XML_Char *const error_mapping[] = {
