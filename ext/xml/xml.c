@@ -909,7 +909,8 @@ void xml_characterDataHandler(void *userData, const XML_Char *s, int len)
 			add_assoc_long(&tag, "level", parser->level);
 			zend_hash_next_index_insert(Z_ARRVAL_P(data), &tag);
 		} else if (parser->level == (XML_MAXLEVEL + 1)) {
-								php_error_docref(NULL, E_WARNING, "Maximum depth exceeded - Results truncated");
+			zend_string_release_ex(decoded_value, false);
+			php_error_docref(NULL, E_WARNING, "Maximum depth exceeded - Results truncated");
 		} else {
 			zend_string_release_ex(decoded_value, false);
 		}
