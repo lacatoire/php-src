@@ -245,11 +245,45 @@ ZEND_API void zend_insert_sort(void *base, size_t nmemb, size_t siz, compare_fun
  * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
-ZEND_API void zend_sort(void *base, size_t nmemb, size_t siz, compare_func_t cmp, swap_func_t swp)
+static void zend_heap_sift_down(char *base, size_t root, size_t nmemb, size_t siz, compare_func_t cmp, swap_func_t swp)
+{
+	size_t child;
+
+	while ((child = root * 2 + 1) < nmemb) {
+		if (child + 1 < nmemb && cmp(base + child * siz, base + (child + 1) * siz) < 0) {
+			child++;
+		}
+		if (cmp(base + root * siz, base + child * siz) >= 0) {
+			return;
+		}
+		swp(base + root * siz, base + child * siz);
+		root = child;
+	}
+}
+
+static void zend_heap_sort(void *base, size_t nmemb, size_t siz, compare_func_t cmp, swap_func_t swp)
+{
+	size_t i;
+
+	for (i = nmemb / 2; i-- > 0;) {
+		zend_heap_sift_down(base, i, nmemb, siz, cmp, swp);
+	}
+	for (i = nmemb; i-- > 1;) {
+		swp(base, (char *)base + i * siz);
+		zend_heap_sift_down(base, 0, i, siz, cmp, swp);
+	}
+}
+
+/* Quicksort that falls back to heapsort when the partitioning depth exceeds
+ * its budget, which keeps the worst case at O(n log n). */
+static void zend_sort_limited(void *base, size_t nmemb, size_t siz, compare_func_t cmp, swap_func_t swp, unsigned int depth)
 {
 	while (1) {
 		if (nmemb <= 16) {
 			zend_insert_sort(base, nmemb, siz, cmp, swp);
+			return;
+		} else if (UNEXPECTED(depth == 0)) {
+			zend_heap_sort(base, nmemb, siz, cmp, swp);
 			return;
 		} else {
 			char *i, *j;
@@ -294,14 +328,27 @@ ZEND_API void zend_sort(void *base, size_t nmemb, size_t siz, compare_func_t cmp
 done:
 			swp(pivot, i - siz);
 			if ((i - siz) - start < end - i) {
-				zend_sort(start, (i - start)/siz - 1, siz, cmp, swp);
+				zend_sort_limited(start, (i - start)/siz - 1, siz, cmp, swp, depth - 1);
 				base = i;
 				nmemb = (end - i)/siz;
 			} else {
-				zend_sort(i, (end - i)/siz, siz, cmp, swp);
+				zend_sort_limited(i, (end - i)/siz, siz, cmp, swp, depth - 1);
 				nmemb = (i - start)/siz - 1;
 			}
+			depth--;
 		}
 	}
+}
+
+ZEND_API void zend_sort(void *base, size_t nmemb, size_t siz, compare_func_t cmp, swap_func_t swp)
+{
+	unsigned int depth = 0;
+	size_t n = nmemb;
+
+	while (n > 1) {
+		depth += 2;
+		n >>= 1;
+	}
+	zend_sort_limited(base, nmemb, siz, cmp, swp, depth);
 }
 /* }}} */
