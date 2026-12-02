@@ -1894,7 +1894,9 @@ static bool php_session_reset(void)
 
 	php_session_abort();
 
-	return php_session_initialize() == SUCCESS;
+	return php_session_initialize() == SUCCESS
+		/* A decode failure destroys the session, the initialization still succeeds */
+		&& PS(session_status) == php_session_active;
 }
 
 
