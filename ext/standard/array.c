@@ -4753,10 +4753,16 @@ PHP_FUNCTION(array_column)
 				array_set_zval_key(Z_ARRVAL_P(return_value), keyval, colval);
 				zval_ptr_dtor(colval);
 				zval_ptr_dtor(keyval);
-			} else {
-				zend_hash_next_index_insert(Z_ARRVAL_P(return_value), colval);
+			} else if (UNEXPECTED(!zend_hash_next_index_insert(Z_ARRVAL_P(return_value), colval))) {
+				zend_cannot_add_element();
+				zval_ptr_dtor(colval);
+				break;
 			}
 		} ZEND_HASH_FOREACH_END();
+
+		if (UNEXPECTED(EG(exception))) {
+			RETURN_THROWS();
+		}
 	}
 }
 /* }}} */
