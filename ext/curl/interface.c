@@ -116,8 +116,9 @@ static zend_result php_curl_option_str(php_curl *ch, zend_long option, const cha
 
 static zend_result php_curl_option_url(php_curl *ch, const zend_string *url) /* {{{ */
 {
-	/* Disable file:// if open_basedir are used */
-	if (PG(open_basedir) && *PG(open_basedir)) {
+	/* Disable file:// if open_basedir are used, unless the script chose the protocols itself
+	 * (setting file is refused under open_basedir). */
+	if (PG(open_basedir) && *PG(open_basedir) && !ch->protocols_set) {
 		curl_easy_setopt(ch->cp, CURLOPT_PROTOCOLS, CURLPROTO_ALL & ~CURLPROTO_FILE);
 	}
 
@@ -1297,6 +1298,7 @@ static void php_curl_copy_fcc_with_option(php_curl *ch, CURLoption option, zend_
 
 void _php_setup_easy_copy_handlers(php_curl *ch, php_curl *source)
 {
+	ch->protocols_set = source->protocols_set;
 	if (!Z_ISUNDEF(source->handlers.write->stream)) {
 		Z_ADDREF(source->handlers.write->stream);
 	}
@@ -1896,6 +1898,9 @@ static zend_result _php_curl_setopt(php_curl *ch, zend_long option, zval *zvalue
 					php_error_docref(NULL, E_WARNING, "CURLPROTO_FILE cannot be activated when an open_basedir is set");
 					return FAILURE;
 			}
+			if (option == CURLOPT_PROTOCOLS) {
+				ch->protocols_set = true;
+			}
 			error = curl_easy_setopt(ch->cp, option, lval);
 			break;
 		case CURLOPT_SAFE_UPLOAD:
@@ -1994,6 +1999,9 @@ static zend_result _php_curl_setopt(php_curl *ch, zend_long option, zval *zvalue
 					zend_tmp_string_release(tmp_str);
 					php_error_docref(NULL, E_WARNING, "The FILE protocol cannot be activated when an open_basedir is set");
 					return FAILURE;
+			}
+			if (option == CURLOPT_PROTOCOLS_STR) {
+				ch->protocols_set = true;
 			}
 #endif
 			zend_result ret = php_curl_option_str(ch, option, ZSTR_VAL(str), ZSTR_LEN(str));

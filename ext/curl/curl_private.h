@@ -100,6 +100,8 @@ typedef struct {
 	struct _php_curl_error        err;
 	bool                     in_callback;
 	uint32_t*                     clone;
+	/* Set once the script has chosen CURLOPT_PROTOCOLS or CURLOPT_PROTOCOLS_STR. */
+	bool                          protocols_set;
 	zval                          postfields;
 	/* For CURLOPT_PRIVATE */
 	zval private_data;
