@@ -1176,9 +1176,12 @@ void zend_partial_create(zval *result, zend_class_entry *scope, zval *this_ptr, 
 
 	/* We conveniently use the function's scope for the scope of the generated closure as this allows const exprs
 	 * referencing self:: or parent:: to behave normally without rewriting them.
-	 * This affects method resolution for magic methods, so use the actual scope for them. */
-	if (!(function->common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE)) {
+	 * This affects method resolution for magic methods, so use the actual scope for them.
+	 * A global function has no scope: keep the caller's one, as for any callable written there. */
+	if (!(function->common.fn_flags & ZEND_ACC_CALL_VIA_TRAMPOLINE) && function->common.scope) {
 		scope = function->common.scope;
+	} else if (scope && !called_scope) {
+		called_scope = scope;
 	}
 
 	zend_create_partial_closure(result, (zend_function*)op_array,
