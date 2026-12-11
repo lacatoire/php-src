@@ -54,6 +54,8 @@ PHP 8.7 UPGRADE NOTES
     value was passed to FreeType and the result was meaningless.
   . imagelayereffect() now throws a ValueError when $effect is not one of the
     IMG_EFFECT_* constants. Previously, any value was accepted without error.
+  . imageconvolution() now throws a ValueError when a row of $matrix is not an
+    array. Previously, the row was silently skipped.
 
 - Intl:
   . UConverter::setSubstChars() now rejects substitution strings longer than
