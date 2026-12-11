@@ -225,7 +225,10 @@ uint8_t collator_is_numeric( UChar *str, int32_t length, zend_long *lval, double
 	errno=0;
 	local_lval = collator_u_strtol(str, &end_ptr_long, 10);
 	if (errno != ERANGE) {
-		end_ptr_long = collator_skip_ws(end_ptr_long);
+		/* Trailing whitespace only counts after a number was parsed. */
+		if (end_ptr_long != str) {
+			end_ptr_long = collator_skip_ws(end_ptr_long);
+		}
 		if (end_ptr_long == str+length) { /* integer string */
 			if (lval) {
 				*lval = local_lval;
