@@ -99,6 +99,9 @@ PHP 8.7 UPGRADE NOTES
   . The number of filters that can be chained in a php://filter URL is limited
     to 16 by default. Set the stream context option max_filter_count to change
     this.
+  . array_diff_ukey(), array_diff_uassoc() and array_udiff_uassoc() no longer
+    sort the first array with the key callback, which is therefore called fewer
+    times and with different pairs of keys. The result is unchanged.
 
 ========================================
 2. New Features
