@@ -89,6 +89,8 @@ typedef struct {
 	char **ltags;
 	bool lastwasopen;
 	bool skipwhite;
+	/* Whitespace-only chunk held back by skipwhite, kept if more text follows in the same element. */
+	zend_string *pending_white;
 	bool isparsing;
 	bool parsehuge;
 	bool case_folding;
@@ -319,8 +321,17 @@ static zend_object *xml_parser_create_object(zend_class_entry *class_type) {
 	return &intern->std;
 }
 
+static void xml_parser_release_pending_white(xml_parser *parser)
+{
+	if (parser->pending_white) {
+		zend_string_release_ex(parser->pending_white, false);
+		parser->pending_white = NULL;
+	}
+}
+
 static void xml_parser_free_ltags(xml_parser *parser)
 {
+	xml_parser_release_pending_white(parser);
 	if (parser->ltags) {
 		int inx;
 		for (inx = 0; ((inx < parser->level) && (inx < XML_MAXLEVEL)); inx++) {
@@ -637,6 +648,7 @@ void xml_startElementHandler(void *userData, const XML_Char *name, const XML_Cha
 		return;
 	}
 
+	xml_parser_release_pending_white(parser);
 	parser->level++;
 
 	tag_name = xml_decode_tag(parser, name);
@@ -759,6 +771,8 @@ void xml_endElementHandler(void *userData, const XML_Char *name)
 		return;
 	}
 
+	xml_parser_release_pending_white(parser);
+
 	zend_string *tag_name = xml_decode_tag(parser, name);
 
 	if (ZEND_FCC_INITIALIZED(parser->endElementHandler)) {
@@ -843,6 +857,15 @@ void xml_characterDataHandler(void *userData, const XML_Char *s, int len)
 	bool doprint = 0;
 	zend_string *decoded_value;
 	decoded_value = xml_utf8_decode(s, len, parser->target_encoding);
+	if (parser->pending_white) {
+		/* The whitespace held back belongs to this text: only whitespace-only values are skipped. */
+		zend_string *joined = zend_string_concat2(
+			ZSTR_VAL(parser->pending_white), ZSTR_LEN(parser->pending_white),
+			ZSTR_VAL(decoded_value), ZSTR_LEN(decoded_value));
+		zend_string_release_ex(decoded_value, false);
+		xml_parser_release_pending_white(parser);
+		decoded_value = joined;
+	}
 	if (parser->skipwhite) {
 		for (size_t i = 0; i < ZSTR_LEN(decoded_value); i++) {
 			switch (ZSTR_VAL(decoded_value)[i]) {
@@ -877,7 +900,7 @@ void xml_characterDataHandler(void *userData, const XML_Char *s, int len)
 			if (doprint || (! parser->skipwhite)) {
 				add_assoc_str(ctag, "value", decoded_value);
 			} else {
-				zend_string_release_ex(decoded_value, false);
+				parser->pending_white = decoded_value;
 			}
 		}
 	} else {
@@ -915,6 +938,8 @@ void xml_characterDataHandler(void *userData, const XML_Char *s, int len)
 			zend_hash_next_index_insert(Z_ARRVAL_P(data), &tag);
 		} else if (parser->level == (XML_MAXLEVEL + 1)) {
 								php_error_docref(NULL, E_WARNING, "Maximum depth exceeded - Results truncated");
+		} else if (parser->skipwhite && !doprint && parser->level > 0 && parser->level <= XML_MAXLEVEL) {
+			parser->pending_white = decoded_value;
 		} else {
 			zend_string_release_ex(decoded_value, false);
 		}
