@@ -182,7 +182,9 @@ void _php_curl_verify_handlers(php_curl *ch, bool reporterror) /* {{{ */
 			ZVAL_UNDEF(&ch->handlers.write_header->stream);
 			ch->handlers.write_header->fp = 0;
 
-			ch->handlers.write_header->method = PHP_CURL_IGNORE;
+			if (ch->handlers.write_header->method == PHP_CURL_FILE) {
+				ch->handlers.write_header->method = PHP_CURL_IGNORE;
+			}
 			curl_easy_setopt(ch->cp, CURLOPT_WRITEHEADER, (void *) ch);
 		}
 	}
@@ -196,7 +198,9 @@ void _php_curl_verify_handlers(php_curl *ch, bool reporterror) /* {{{ */
 			ZVAL_UNDEF(&ch->handlers.write->stream);
 			ch->handlers.write->fp = 0;
 
-			ch->handlers.write->method = PHP_CURL_STDOUT;
+			if (ch->handlers.write->method == PHP_CURL_FILE) {
+				ch->handlers.write->method = PHP_CURL_STDOUT;
+			}
 			curl_easy_setopt(ch->cp, CURLOPT_FILE, (void *) ch);
 		}
 	}
