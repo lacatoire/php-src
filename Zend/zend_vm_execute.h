@@ -2533,8 +2533,8 @@ static ZEND_OPCODE_HANDLER_RET ZEND_FASTCALL ZEND_SEND_ARRAY_SPEC_HANDLER(ZEND_O
 send_array:
 		ht = Z_ARRVAL_P(args);
 		if (opline->op2_type != IS_UNUSED) {
-			/* We don't need to handle named params in this case,
-			 * because array_slice() is called with $preserve_keys == false. */
+			/* array_slice() is called with $preserve_keys == false, which only renumbers
+			 * the integer keys: string keys are sent as named arguments. */
 			zval *op2 = get_zval_ptr_deref(opline->op2_type, opline->op2, BP_VAR_R);
 			uint32_t skip = opline->extended_value;
 			uint32_t count = zend_hash_num_elements(ht);
@@ -2560,17 +2560,38 @@ send_array:
 				if (len > (zend_long)(count - skip)) {
 					len = (zend_long)(count - skip);
 				}
+				zend_string *name;
+				bool have_named_params = 0;
+				zend_long taken = 0;
 				zend_vm_stack_extend_call_frame(&EX(call), 0, len);
 				arg_num = 1;
 				param = ZEND_CALL_ARG(EX(call), 1);
-				ZEND_HASH_FOREACH_VAL(ht, arg) {
+				ZEND_HASH_FOREACH_STR_KEY_VAL(ht, name, arg) {
 					bool must_wrap = 0;
 					if (skip > 0) {
 						skip--;
 						continue;
-					} else if ((zend_long)(arg_num - 1) >= len) {
+					} else if (taken >= len) {
 						break;
-					} else if (ARG_SHOULD_BE_SENT_BY_REF(EX(call)->func, arg_num)) {
+					}
+					taken++;
+					if (name) {
+						void *cache_slot[2] = {NULL, NULL};
+						have_named_params = 1;
+						param = zend_handle_named_arg(&EX(call), name, &arg_num, cache_slot);
+						if (!param) {
+							FREE_OP(opline->op2_type, opline->op2.var);
+							FREE_OP(opline->op1_type, opline->op1.var);
+							HANDLE_EXCEPTION();
+						}
+					} else if (have_named_params) {
+						zend_throw_error(NULL,
+							"Cannot use positional argument after named argument");
+						FREE_OP(opline->op2_type, opline->op2.var);
+						FREE_OP(opline->op1_type, opline->op1.var);
+						HANDLE_EXCEPTION();
+					}
+					if (ARG_SHOULD_BE_SENT_BY_REF(EX(call)->func, arg_num)) {
 						if (UNEXPECTED(!Z_ISREF_P(arg))) {
 							if (!ARG_MAY_BE_SENT_BY_REF(EX(call)->func, arg_num)) {
 								/* By-value send is not allowed -- emit a warning,
@@ -2592,9 +2613,11 @@ send_array:
 						Z_TRY_ADDREF_P(arg);
 						ZVAL_NEW_REF(param, arg);
 					}
-					ZEND_CALL_NUM_ARGS(EX(call))++;
-					arg_num++;
-					param++;
+					if (!name) {
+						ZEND_CALL_NUM_ARGS(EX(call))++;
+						arg_num++;
+						param++;
+					}
 				} ZEND_HASH_FOREACH_END();
 			}
 			FREE_OP(opline->op2_type, opline->op2.var);
