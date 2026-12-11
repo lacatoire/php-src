@@ -3727,22 +3727,26 @@ PHP_FUNCTION(array_shift)
 				k++;
 			}
 		} else {
+			uint32_t old_num_used = Z_ARRVAL_P(stack)->nNumUsed;
 			uint32_t iter_pos = zend_hash_iterators_lower_pos(Z_ARRVAL_P(stack), 0);
 
-			for (idx = 0; idx < Z_ARRVAL_P(stack)->nNumUsed; idx++) {
+			for (idx = 0; idx < old_num_used; idx++) {
 				val = Z_ARRVAL_P(stack)->arPacked + idx;
+				if (idx == iter_pos) {
+					if (idx != k) {
+						zend_hash_iterators_update(Z_ARRVAL_P(stack), idx, k);
+					}
+					iter_pos = zend_hash_iterators_lower_pos(Z_ARRVAL_P(stack), iter_pos + 1);
+				}
 				if (Z_TYPE_P(val) == IS_UNDEF) continue;
 				if (idx != k) {
 					zval *q = Z_ARRVAL_P(stack)->arPacked + k;
 					ZVAL_COPY_VALUE(q, val);
 					ZVAL_UNDEF(val);
-					if (idx == iter_pos) {
-						zend_hash_iterators_update(Z_ARRVAL_P(stack), idx, k);
-						iter_pos = zend_hash_iterators_lower_pos(Z_ARRVAL_P(stack), iter_pos + 1);
-					}
 				}
 				k++;
 			}
+			zend_hash_iterators_update(Z_ARRVAL_P(stack), old_num_used, k);
 		}
 		Z_ARRVAL_P(stack)->nNumUsed = k;
 		Z_ARRVAL_P(stack)->nNextFreeElement = k;
