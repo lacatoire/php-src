@@ -244,9 +244,12 @@ zval* collator_convert_object_to_string( zval* obj, zval *rv )
  *
  * @return zval* Number. If str is not numeric string return number zero.
  */
+static zval* collator_convert_string_to_number_ex( zval* str, zval *rv, bool allow_errors );
+
 zval* collator_convert_string_to_number( zval* str, zval *rv )
 {
-	zval* num = collator_convert_string_to_number_if_possible( str, rv );
+	/* Numeric sorting uses the leading number of a string, like sort() does. */
+	zval* num = collator_convert_string_to_number_ex( str, rv, /* allow_errors */ true );
 	if( num == str )
 	{
 		/* String wasn't converted => return zero. */
@@ -291,6 +294,11 @@ zval* collator_convert_string_to_double( zval* str, zval *rv )
  */
 zval* collator_convert_string_to_number_if_possible( zval* str, zval *rv )
 {
+	return collator_convert_string_to_number_ex( str, rv, /* allow_errors */ false );
+}
+
+static zval* collator_convert_string_to_number_ex( zval* str, zval *rv, bool allow_errors )
+{
 	uint8_t is_numeric = 0;
 	zend_long lval      = 0;
 	double dval    = 0;
@@ -300,7 +308,7 @@ zval* collator_convert_string_to_number_if_possible( zval* str, zval *rv )
 		COLLATOR_CONVERT_RETURN_FAILED( str );
 	}
 
-	if ( ( is_numeric = collator_is_numeric( (UChar*) Z_STRVAL_P(str), UCHARS( Z_STRLEN_P(str) ), &lval, &dval, /* allow_errors */ false ) ) )
+	if ( ( is_numeric = collator_is_numeric( (UChar*) Z_STRVAL_P(str), UCHARS( Z_STRLEN_P(str) ), &lval, &dval, allow_errors ) ) )
 	{
 		if( is_numeric == IS_LONG ) {
 			ZVAL_LONG(rv, lval);
