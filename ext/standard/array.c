@@ -4360,19 +4360,42 @@ static zend_always_inline void php_array_merge_wrapper(INTERNAL_FUNCTION_PARAMET
 		dest = Z_ARRVAL_P(return_value);
 
 		zend_string *string_key;
-		zend_hash_real_init_mixed(dest);
-		ZEND_HASH_MAP_FOREACH_STR_KEY_VAL(src, string_key, src_entry) {
-			if (UNEXPECTED(Z_ISREF_P(src_entry) &&
-				Z_REFCOUNT_P(src_entry) == 1)) {
-				src_entry = Z_REFVAL_P(src_entry);
-			}
-			Z_TRY_ADDREF_P(src_entry);
-			if (EXPECTED(string_key)) {
-				_zend_hash_append(dest, string_key, src_entry);
-			} else {
-				zend_hash_next_index_insert_new(dest, src_entry);
+		bool has_string_key = false;
+		ZEND_HASH_MAP_FOREACH_STR_KEY(src, string_key) {
+			if (string_key) {
+				has_string_key = true;
+				break;
 			}
 		} ZEND_HASH_FOREACH_END();
+
+		if (!has_string_key) {
+			/* All keys are integers, the result is a list */
+			zend_hash_real_init_packed(dest);
+			ZEND_HASH_FILL_PACKED(dest) {
+				ZEND_HASH_MAP_FOREACH_VAL(src, src_entry) {
+					if (UNEXPECTED(Z_ISREF_P(src_entry) &&
+						Z_REFCOUNT_P(src_entry) == 1)) {
+						src_entry = Z_REFVAL_P(src_entry);
+					}
+					Z_TRY_ADDREF_P(src_entry);
+					ZEND_HASH_FILL_ADD(src_entry);
+				} ZEND_HASH_FOREACH_END();
+			} ZEND_HASH_FILL_END();
+		} else {
+			zend_hash_real_init_mixed(dest);
+			ZEND_HASH_MAP_FOREACH_STR_KEY_VAL(src, string_key, src_entry) {
+				if (UNEXPECTED(Z_ISREF_P(src_entry) &&
+					Z_REFCOUNT_P(src_entry) == 1)) {
+					src_entry = Z_REFVAL_P(src_entry);
+				}
+				Z_TRY_ADDREF_P(src_entry);
+				if (EXPECTED(string_key)) {
+					_zend_hash_append(dest, string_key, src_entry);
+				} else {
+					zend_hash_next_index_insert_new(dest, src_entry);
+				}
+			} ZEND_HASH_FOREACH_END();
+		}
 	}
 	if (recursive) {
 		for (i = 1; i < argc; i++) {
