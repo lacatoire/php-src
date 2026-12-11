@@ -979,6 +979,8 @@ cleanup_args:
 						zend_param_must_be_ref(func, arg_num);
 						must_wrap = 1;
 						if (UNEXPECTED(EG(exception))) {
+							/* The slot may already be counted but is not initialized. */
+							ZVAL_UNDEF(target);
 							goto cleanup_args;
 						}
 					}
