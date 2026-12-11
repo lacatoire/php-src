@@ -262,3 +262,27 @@ uint8_t collator_is_numeric( UChar *str, int32_t length, zend_long *lval, double
 	return 0;
 }
 /* }}} */
+
+/* {{{ collator_is_integer_string
+ * Whether the string is only an optional sign and digits, ignoring surrounding whitespace.
+ */
+bool collator_is_integer_string( const UChar *str, int32_t length )
+{
+	const UChar *end = str + length;
+
+	while( str < end && u_isspace( *str ) )
+		str++;
+	while( end > str && u_isspace( *(end - 1) ) )
+		end--;
+	if( str < end && ( *str == 0x2D /*'-'*/ || *str == 0x2B /*'+'*/ ) )
+		str++;
+	if( str == end )
+		return false;
+
+	for( ; str < end; str++ ) {
+		if( *str < 0x30 /*'0'*/ || *str > 0x39 /*'9'*/ )
+			return false;
+	}
+	return true;
+}
+/* }}} */
