@@ -4155,9 +4155,9 @@ yy112:
 
 		TIMELIB_INIT;
 		TIMELIB_HAVE_RELATIVE();
+		TIMELIB_HAVE_TZ();
 		TIMELIB_UNHAVE_DATE();
 		TIMELIB_UNHAVE_TIME();
-		TIMELIB_HAVE_TZ();
 
 		i = timelib_get_signed_nr(s, &ptr, 24);
 		s->time->y = 1970;
@@ -7812,9 +7812,9 @@ yy290:
 
 		TIMELIB_INIT;
 		TIMELIB_HAVE_RELATIVE();
+		TIMELIB_HAVE_TZ();
 		TIMELIB_UNHAVE_DATE();
 		TIMELIB_UNHAVE_TIME();
-		TIMELIB_HAVE_TZ();
 
 		is_negative = *(ptr + 1) == '-';
 
