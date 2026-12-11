@@ -59,6 +59,9 @@ PHP 8.7 UPGRADE NOTES
   . UConverter::setSubstChars() now rejects substitution strings longer than
     127 bytes. Previously, the length could be truncated and only a prefix of
     the string used for substitution.
+  . Collator::setStrength() and collator_set_strength() now throw a ValueError
+    when $strength is not a valid collation strength. Previously, they
+    returned true and kept the previous strength.
 
 - PDO:
   . PDOStatement::bindColumn() now throws a ValueError when the column name is
