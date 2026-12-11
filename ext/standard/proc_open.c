@@ -1262,6 +1262,9 @@ PHP_FUNCTION(proc_open)
 	bool create_new_console = 0;
 #else
 	char **argv = NULL;
+# ifdef ZTS
+	char cur_cwd[MAXPATHLEN];
+# endif
 #endif
 	int pty_master_fd = -1, pty_slave_fd = -1;
 	php_process_id_t child;
@@ -1276,6 +1279,13 @@ PHP_FUNCTION(proc_open)
 		Z_PARAM_ARRAY_OR_NULL(environment)
 		Z_PARAM_ARRAY_OR_NULL(other_options)
 	ZEND_PARSE_PARAMETERS_END();
+
+#if defined(ZTS) && !defined(PHP_WIN32)
+	/* The virtual current directory is not the one of the process. */
+	if (cwd == NULL && VCWD_GETCWD(cur_cwd, MAXPATHLEN)) {
+		cwd = cur_cwd;
+	}
+#endif
 
 	memset(&env, 0, sizeof(env));
 
