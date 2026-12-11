@@ -5991,12 +5991,14 @@ static void php_array_diff(INTERNAL_FUNCTION_PARAMETERS, int behavior, int data_
 			}
 		}
 		ZVAL_UNDEF(&list->val);
+		/* The keys of the first array are looked up one by one in the other lists, in the
+		 * assoc and key variants the order of the first list does not matter. */
 		if (zend_hash_num_elements(hash) > 1) {
 			if (behavior == DIFF_NORMAL) {
 				zend_sort((void *) lists[i], zend_hash_num_elements(hash),
 						sizeof(Bucket), (compare_func_t) diff_data_compare_func,
 						(swap_func_t)zend_hash_bucket_swap);
-			} else if (behavior & DIFF_ASSOC) { /* triggered also when DIFF_KEY */
+			} else if ((behavior & DIFF_ASSOC) && i > 0) { /* triggered also when DIFF_KEY */
 				zend_sort((void *) lists[i], zend_hash_num_elements(hash),
 						sizeof(Bucket), (compare_func_t) diff_key_compare_func,
 						(swap_func_t)zend_hash_bucket_swap);
