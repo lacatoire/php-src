@@ -68,6 +68,14 @@ static ssize_t php_bz2iop_read(php_stream *stream, char *buf, size_t count)
 {
 	struct php_bz2_stream_data_t *self = (struct php_bz2_stream_data_t *)stream->abstract;
 	size_t ret = 0;
+	int bz_error;
+
+	/* libbz2 only allows closing the handle after an error */
+	BZ2_bzerror(self->bz_file, &bz_error);
+	if (bz_error < 0) {
+		stream->eof = 1;
+		return -1;
+	}
 
 	do {
 		int just_read;
