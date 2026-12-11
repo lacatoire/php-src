@@ -3277,6 +3277,41 @@ PHP_FUNCTION(shuffle)
 }
 /* }}} */
 
+/* Where the iterators of ht (by-reference foreach) are once php_splice() is done. An iterator
+ * designates the next slot to visit: it follows its element if that is kept, and moves after the
+ * replacement if the element is removed. */
+static uint32_t *php_splice_iterator_positions(HashTable *ht, zend_long offset, zend_long length, uint32_t num_replace)
+{
+	uint32_t *new_pos = safe_emalloc(EG(ht_iterators_used), sizeof(uint32_t), 0);
+
+	for (uint32_t i = 0; i < EG(ht_iterators_used); i++) {
+		new_pos[i] = 0;
+		if (EG(ht_iterators)[i].ht != ht) {
+			continue;
+		}
+
+		uint32_t limit = MIN(EG(ht_iterators)[i].pos, ht->nNumUsed);
+		zend_long before = 0;
+		for (uint32_t idx = 0; idx < limit; idx++) {
+			if (HT_IS_PACKED(ht)) {
+				before += Z_TYPE(ht->arPacked[idx]) != IS_UNDEF;
+			} else {
+				before += Z_TYPE(ht->arData[idx].val) != IS_UNDEF;
+			}
+		}
+
+		if (before < offset) {
+			new_pos[i] = before;
+		} else if (before < offset + length) {
+			new_pos[i] = offset + num_replace;
+		} else {
+			new_pos[i] = before - length + num_replace;
+		}
+	}
+
+	return new_pos;
+}
+
 static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, HashTable *replace, HashTable *removed) /* {{{ */
 {
 	HashTable 	 out_hash;			/* Output hashtable */
@@ -3284,7 +3319,7 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 	zend_long	 pos;				/* Current position in the hashtable */
 	uint32_t     idx;
 	zval		*entry;				/* Hash entry */
-	uint32_t    iter_pos = zend_hash_iterators_lower_pos(in_hash, 0);
+	uint32_t    *iter_new_pos = NULL;
 
 	GC_ADDREF(in_hash);
 	HT_ALLOW_COW_VIOLATION(in_hash); /* Will be reset when setting the flags for in_hash */
@@ -3302,8 +3337,12 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 	/* ..and the length */
 	if (length < 0) {
 		length = num_in - offset + length;
-	} else if (((unsigned)offset + (unsigned)length) > (unsigned)num_in) {
+	} else if (length > num_in - offset) {
 		length = num_in - offset;
+	}
+
+	if (HT_HAS_ITERATORS(in_hash)) {
+		iter_new_pos = php_splice_iterator_positions(in_hash, offset, length, replace ? zend_hash_num_elements(replace) : 0);
 	}
 
 	/* Number of entries in the output hash: the input entries that are kept
@@ -3321,12 +3360,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 			if (Z_TYPE_P(entry) == IS_UNDEF) continue;
 
 			zend_hash_next_index_insert_new(&out_hash, entry);
-			if (idx == iter_pos) {
-				if ((zend_long)idx != pos) {
-					zend_hash_iterators_update(in_hash, idx, pos);
-				}
-				iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos + 1);
-			}
 			pos++;
 		}
 
@@ -3338,11 +3371,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 				Z_TRY_ADDREF_P(entry);
 				zend_hash_next_index_insert_new(removed, entry);
 				zend_hash_packed_del_val(in_hash, entry);
-				/* Bump iterator positions to the element after replacement. */
-				if (idx == iter_pos) {
-					zend_hash_iterators_update(in_hash, idx, offset + length);
-					iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos + 1);
-				}
 			}
 		} else { /* otherwise just skip those entries */
 			zend_long pos2 = pos;
@@ -3351,11 +3379,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 				if (Z_TYPE_P(entry) == IS_UNDEF) continue;
 				pos2++;
 				zend_hash_packed_del_val(in_hash, entry);
-				/* Bump iterator positions to the element after replacement. */
-				if (idx == iter_pos) {
-					zend_hash_iterators_update(in_hash, idx, offset + length);
-					iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos + 1);
-				}
 			}
 		}
 
@@ -3373,12 +3396,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 		for ( ; idx < in_hash->nNumUsed ; idx++, entry++) {
 			if (Z_TYPE_P(entry) == IS_UNDEF) continue;
 			zend_hash_next_index_insert_new(&out_hash, entry);
-			if (idx == iter_pos) {
-				if ((zend_long)idx != pos) {
-					zend_hash_iterators_update(in_hash, idx, pos);
-				}
-				iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos + 1);
-			}
 			pos++;
 		}
 	} else {
@@ -3394,12 +3411,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 				zend_hash_next_index_insert_new(&out_hash, entry);
 			} else {
 				zend_hash_add_new(&out_hash, p->key, entry);
-			}
-			if (idx == iter_pos) {
-				if ((zend_long)idx != pos) {
-					zend_hash_iterators_update(in_hash, idx, pos);
-				}
-				iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos + 1);
 			}
 			pos++;
 		}
@@ -3427,7 +3438,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 				zend_hash_del_bucket(in_hash, p);
 			}
 		}
-		iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos);
 
 		/* If there are entries to insert.. */
 		if (replace) {
@@ -3446,12 +3456,6 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 				zend_hash_next_index_insert_new(&out_hash, entry);
 			} else {
 				zend_hash_add_new(&out_hash, p->key, entry);
-			}
-			if (idx == iter_pos) {
-				if ((zend_long)idx != pos) {
-					zend_hash_iterators_update(in_hash, idx, pos);
-				}
-				iter_pos = zend_hash_iterators_lower_pos(in_hash, iter_pos + 1);
 			}
 			pos++;
 		}
@@ -3472,6 +3476,9 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 		/* Array was completely deallocated during the operation */
 		zend_array_destroy(in_hash);
 		zend_hash_destroy(&out_hash);
+		if (iter_new_pos) {
+			efree(iter_new_pos);
+		}
 		zend_throw_error(NULL, "Array was modified during array_splice operation");
 		return;
 	}
@@ -3490,6 +3497,15 @@ static void php_splice(HashTable *in_hash, zend_long offset, zend_long length, H
 	in_hash->nNextFreeElement  = out_hash.nNextFreeElement;
 	in_hash->arData            = out_hash.arData;
 	in_hash->pDestructor       = out_hash.pDestructor;
+
+	if (iter_new_pos) {
+		for (uint32_t i = 0; i < EG(ht_iterators_used); i++) {
+			if (EG(ht_iterators)[i].ht == in_hash) {
+				EG(ht_iterators)[i].pos = iter_new_pos[i];
+			}
+		}
+		efree(iter_new_pos);
+	}
 }
 /* }}} */
 
