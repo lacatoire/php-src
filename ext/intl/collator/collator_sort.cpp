@@ -617,10 +617,16 @@ U_CFUNC PHP_FUNCTION( collator_get_sort_key )
 
 	/* ucol_getSortKey is exception in that the key length includes the
 	 * NUL terminator*/
-	key_len = co->ucoll->getSortKey(ustr, ustr_len, nullptr, 0);
+	/* Most keys fit in a stack buffer: compute them once and only compute again when they do not. */
+	uint8_t key_buf[1024];
+	key_len = co->ucoll->getSortKey(ustr, ustr_len, key_buf, sizeof(key_buf));
 	if(!key_len) {
 		efree( ustr );
 		RETURN_FALSE;
+	}
+	if((size_t) key_len <= sizeof(key_buf)) {
+		efree( ustr );
+		RETURN_STR(zend_string_init((const char*) key_buf, key_len - 1, 0));
 	}
 	key_str = zend_string_alloc(key_len, 0);
 	key_len = co->ucoll->getSortKey(ustr, ustr_len, (uint8_t*)ZSTR_VAL(key_str), key_len);
