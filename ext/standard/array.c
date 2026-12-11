@@ -6958,6 +6958,9 @@ PHP_FUNCTION(array_map)
 				zend_array_destroy(Z_ARR_P(return_value));
 				RETURN_NULL();
 			}
+			if (Z_ISREF(result)) {
+				zend_unwrap_reference(&result);
+			}
 			if (str_key) {
 				_zend_hash_append(Z_ARRVAL_P(return_value), str_key, &result);
 			} else {
@@ -7085,6 +7088,9 @@ PHP_FUNCTION(array_map)
 					}
 				}
 
+				if (Z_ISREF(result)) {
+					zend_unwrap_reference(&result);
+				}
 				zend_hash_next_index_insert_new(Z_ARRVAL_P(return_value), &result);
 			}
 
