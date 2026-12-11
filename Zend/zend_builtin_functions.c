@@ -1125,15 +1125,20 @@ flf_clean:
 ZEND_FRAMELESS_FUNCTION(class_exists, 2)
 {
 	zval name_tmp;
-	zend_string *name;
+	zend_string *name = NULL;
 	bool autoload;
 
 	Z_FLF_PARAM_STR(1, name, name_tmp);
+	/* Parsing the next argument can call an error handler that releases the first one. */
+	zend_string_addref(name);
 	Z_FLF_PARAM_BOOL(2, autoload);
 
 	_class_exists_impl(return_value, name, autoload, ZEND_ACC_LINKED, ZEND_ACC_INTERFACE | ZEND_ACC_TRAIT);
 
 flf_clean:
+	if (name) {
+		zend_string_release(name);
+	}
 	Z_FLF_PARAM_FREE_STR(1, name_tmp);
 }
 
