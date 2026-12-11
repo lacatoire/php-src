@@ -6175,6 +6175,14 @@ static ZEND_VM_HOT ZEND_OPCODE_HANDLER_RET ZEND_OPCODE_HANDLER_FUNC_CCONV ZEND_T
 
 	zval *value = get_zval_ptr_undef(opline->op2_type, opline->op2, BP_VAR_R);
 
+	if (UNEXPECTED(Z_TYPE_P(value) == IS_UNDEF)) {
+		/* Only a CV can be undefined. */
+		value = ZVAL_UNDEFINED_OP2();
+		if (UNEXPECTED(EG(exception))) {
+			HANDLE_EXCEPTION();
+		}
+	}
+
 	uint8_t actual_type = Z_TYPE_P(value);
 	uint8_t expected_type = opline->extended_value & 0xff;
 	/* Simple types can be checked directly. */
@@ -59084,6 +59092,14 @@ static ZEND_VM_HOT ZEND_OPCODE_HANDLER_RET ZEND_OPCODE_HANDLER_CCONV ZEND_TYPE_A
 	SAVE_OPLINE();
 
 	zval *value = get_zval_ptr_undef(opline->op2_type, opline->op2, BP_VAR_R);
+
+	if (UNEXPECTED(Z_TYPE_P(value) == IS_UNDEF)) {
+		/* Only a CV can be undefined. */
+		value = ZVAL_UNDEFINED_OP2();
+		if (UNEXPECTED(EG(exception))) {
+			HANDLE_EXCEPTION();
+		}
+	}
 
 	uint8_t actual_type = Z_TYPE_P(value);
 	uint8_t expected_type = opline->extended_value & 0xff;

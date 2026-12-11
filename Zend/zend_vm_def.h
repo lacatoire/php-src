@@ -8969,6 +8969,14 @@ ZEND_VM_HOT_HANDLER(211, ZEND_TYPE_ASSERT, CONST, ANY, NUM)
 
 	zval *value = GET_OP2_ZVAL_PTR_UNDEF(BP_VAR_R);
 
+	if (UNEXPECTED(Z_TYPE_P(value) == IS_UNDEF)) {
+		/* Only a CV can be undefined. */
+		value = ZVAL_UNDEFINED_OP2();
+		if (UNEXPECTED(EG(exception))) {
+			HANDLE_EXCEPTION();
+		}
+	}
+
 	uint8_t actual_type = Z_TYPE_P(value);
 	uint8_t expected_type = opline->extended_value & 0xff;
 	/* Simple types can be checked directly. */
