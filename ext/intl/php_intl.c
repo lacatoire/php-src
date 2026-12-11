@@ -265,6 +265,11 @@ PHP_MSHUTDOWN_FUNCTION( intl )
 /* {{{ PHP_RINIT_FUNCTION */
 PHP_RINIT_FUNCTION( intl )
 {
+	/* The constructors override these while they parse their arguments, which can run user code
+	 * that bails out: start every request from the configured values. */
+	INTL_G(use_exceptions) = INI_BOOL("intl.use_exceptions");
+	INTL_G(error_level) = INI_INT("intl.error_level");
+
 	return SUCCESS;
 }
 /* }}} */
