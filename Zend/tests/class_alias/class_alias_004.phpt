@@ -12,4 +12,4 @@ class_alias('foo', 'test');
 
 ?>
 --EXPECTF--
-Warning: Cannot redeclare class test (previously declared in %s:%d) in %s on line %d
+Warning: Cannot redeclare interface test (previously declared in %s:%d) in %s on line %d
