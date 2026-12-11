@@ -74,7 +74,7 @@ static ssize_t php_bz2iop_read(php_stream *stream, char *buf, size_t count)
 		size_t remain = count - ret;
 		int to_read = (int)(remain <= INT_MAX ? remain : INT_MAX);
 
-		just_read = BZ2_bzread(self->bz_file, buf, to_read);
+		just_read = BZ2_bzread(self->bz_file, buf + ret, to_read);
 
 		if (just_read < 1) {
 			/* it is not safe to keep reading after an error, see #72613 */
@@ -104,7 +104,7 @@ static ssize_t php_bz2iop_write(php_stream *stream, const char *buf, size_t coun
 		size_t remain = count - wrote;
 		int to_write = (int)(remain <= INT_MAX ? remain : INT_MAX);
 
-		just_wrote = BZ2_bzwrite(self->bz_file, (char*)buf, to_write);
+		just_wrote = BZ2_bzwrite(self->bz_file, (char*)buf + wrote, to_write);
 		if (just_wrote < 0) {
 			if (wrote == 0) {
 				return just_wrote;
