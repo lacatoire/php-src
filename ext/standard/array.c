@@ -5352,12 +5352,20 @@ static void php_array_intersect(INTERNAL_FUNCTION_PARAMETERS, int behavior, int 
 		BG(user_compare_fci_cache) = *fci_key_cache;
 	}
 
+	/* The result is known to be empty when there is nothing to compare: no need to sort. */
+	bool sort_lists = true;
 	for (i = 0; i < arr_argc; i++) {
 		if (Z_TYPE(args[i]) != IS_ARRAY) {
 			zend_argument_type_error(i + 1, "must be of type array, %s given", zend_zval_value_name(&args[i]));
-			arr_argc = i; /* only free up to i - 1 */
+			arr_argc = 0;
 			goto out;
 		}
+		if (zend_hash_num_elements(Z_ARRVAL(args[i])) == 0 && (true)) {
+			sort_lists = false;
+		}
+	}
+
+	for (i = 0; i < arr_argc; i++) {
 		hash = Z_ARRVAL(args[i]);
 		list = (Bucket *) pemalloc((zend_hash_num_elements(hash) + 1) * sizeof(Bucket), GC_FLAGS(hash) & IS_ARRAY_PERSISTENT);
 		lists[i] = list;
@@ -5379,7 +5387,7 @@ static void php_array_intersect(INTERNAL_FUNCTION_PARAMETERS, int behavior, int 
 			}
 		}
 		ZVAL_UNDEF(&list->val);
-		if (zend_hash_num_elements(hash) > 1) {
+		if (sort_lists && zend_hash_num_elements(hash) > 1) {
 			if (behavior == INTERSECT_NORMAL) {
 				zend_sort((void *) lists[i], zend_hash_num_elements(hash),
 						sizeof(Bucket), (compare_func_t) intersect_data_compare_func,
@@ -5964,12 +5972,20 @@ static void php_array_diff(INTERNAL_FUNCTION_PARAMETERS, int behavior, int data_
 		BG(user_compare_fci_cache) = *fci_key_cache;
 	}
 
+	/* The result is known to be empty when there is nothing to compare: no need to sort. */
+	bool sort_lists = true;
 	for (i = 0; i < arr_argc; i++) {
 		if (Z_TYPE(args[i]) != IS_ARRAY) {
 			zend_argument_type_error(i + 1, "must be of type array, %s given", zend_zval_value_name(&args[i]));
-			arr_argc = i; /* only free up to i - 1 */
+			arr_argc = 0;
 			goto out;
 		}
+		if (zend_hash_num_elements(Z_ARRVAL(args[i])) == 0 && (i == 0)) {
+			sort_lists = false;
+		}
+	}
+
+	for (i = 0; i < arr_argc; i++) {
 		hash = Z_ARRVAL(args[i]);
 		list = (Bucket *) pemalloc((zend_hash_num_elements(hash) + 1) * sizeof(Bucket), GC_FLAGS(hash) & IS_ARRAY_PERSISTENT);
 		lists[i] = list;
@@ -5991,7 +6007,7 @@ static void php_array_diff(INTERNAL_FUNCTION_PARAMETERS, int behavior, int data_
 			}
 		}
 		ZVAL_UNDEF(&list->val);
-		if (zend_hash_num_elements(hash) > 1) {
+		if (sort_lists && zend_hash_num_elements(hash) > 1) {
 			if (behavior == DIFF_NORMAL) {
 				zend_sort((void *) lists[i], zend_hash_num_elements(hash),
 						sizeof(Bucket), (compare_func_t) diff_data_compare_func,
