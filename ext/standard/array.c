@@ -4774,8 +4774,8 @@ PHP_FUNCTION(array_column)
 				array_set_zval_key(Z_ARRVAL_P(return_value), keyval, colval);
 				zval_ptr_dtor(colval);
 				zval_ptr_dtor(keyval);
-			} else {
-				zend_hash_next_index_insert(Z_ARRVAL_P(return_value), colval);
+			} else if (!zend_hash_next_index_insert(Z_ARRVAL_P(return_value), colval)) {
+				zval_ptr_dtor(colval);
 			}
 		} ZEND_HASH_FOREACH_END();
 	}
