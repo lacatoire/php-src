@@ -122,10 +122,23 @@ static int clean_non_persistent_function_full(zval *zv) /* {{{ */
 }
 /* }}} */
 
-static int clean_non_persistent_class_full(zval *zv) /* {{{ */
+static void clean_non_persistent_classes_full(HashTable *class_table) /* {{{ */
 {
-	zend_class_entry *ce = Z_PTR_P(zv);
-	return (ce->type == ZEND_INTERNAL_CLASS) ? ZEND_HASH_APPLY_KEEP : ZEND_HASH_APPLY_REMOVE;
+	Bucket *p = class_table->arData + class_table->nNumUsed;
+
+	while (p != class_table->arData) {
+		p--;
+		if (Z_TYPE(p->val) == IS_UNDEF) {
+			continue;
+		}
+		const zend_class_entry *ce = Z_PTR(p->val);
+		/* An alias of an internal class made at run time must go: its name is not persistent. */
+		if (ce->type == ZEND_INTERNAL_CLASS
+		 && (Z_TYPE(p->val) != IS_ALIAS_PTR || (GC_FLAGS(p->key) & IS_STR_PERMANENT))) {
+			continue;
+		}
+		zend_hash_del_bucket(class_table, p);
+	}
 }
 /* }}} */
 
@@ -476,7 +489,7 @@ void shutdown_executor(void) /* {{{ */
 
 		if (EG(full_tables_cleanup)) {
 			zend_hash_reverse_apply(EG(function_table), clean_non_persistent_function_full);
-			zend_hash_reverse_apply(EG(class_table), clean_non_persistent_class_full);
+			clean_non_persistent_classes_full(EG(class_table));
 		} else {
 			ZEND_HASH_MAP_REVERSE_FOREACH_STR_KEY_VAL(EG(function_table), key, zv) {
 				zend_function *func = Z_PTR_P(zv);
