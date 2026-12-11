@@ -69,7 +69,10 @@ static void spl_add_interfaces(HashTable *list, const zend_class_entry *pce)
 static void spl_add_traits(HashTable *list, const zend_class_entry *pce)
 {
 	for (uint32_t num_traits = 0; num_traits < pce->num_traits; num_traits++) {
-		spl_add_class_name(list, pce->trait_names[num_traits].name);
+		const zend_class_entry *trait = zend_fetch_class_by_name(pce->trait_names[num_traits].name,
+			pce->trait_names[num_traits].lc_name, ZEND_FETCH_CLASS_TRAIT);
+		ZEND_ASSERT(trait);
+		spl_add_class_name(list, trait->name);
 	}
 }
 
