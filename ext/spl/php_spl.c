@@ -444,7 +444,8 @@ static zend_class_entry *spl_perform_autoload(zend_string *class_name, zend_stri
 			return (zend_class_entry*)ZSTR_GET_CE_CACHE(class_name);
 		} else {
 			zend_class_entry *ce = zend_hash_find_ptr(EG(class_table), lc_name);
-			if (ce) {
+			/* A class being linked in another fiber is not usable yet. */
+			if (ce && (ce->ce_flags & ZEND_ACC_LINKED)) {
 				return ce;
 			}
 		}
