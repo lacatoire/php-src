@@ -1471,6 +1471,7 @@ PHP_FUNCTION(fstat)
 PHP_FUNCTION(copy)
 {
 	char *source, *target;
+	const char *source_path;
 	size_t source_len, target_len;
 	zval *zcontext = NULL;
 	php_stream_context *context;
@@ -1482,7 +1483,7 @@ PHP_FUNCTION(copy)
 		Z_PARAM_RESOURCE_OR_NULL(zcontext)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (php_stream_locate_url_wrapper(source, NULL, 0) == &php_plain_files_wrapper && php_check_open_basedir(source)) {
+	if (php_stream_locate_url_wrapper(source, &source_path, 0) == &php_plain_files_wrapper && php_check_open_basedir(source_path)) {
 		RETURN_FALSE;
 	}
 
