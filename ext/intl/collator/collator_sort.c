@@ -188,7 +188,7 @@ static int collator_icu_compare_function(zval *result, zval *op1, zval *op2)
 /* {{{ collator_compare_func
  * Taken from PHP7 source (array_data_compare).
  */
-static int collator_compare_func(Bucket *f, Bucket *s)
+static int collator_compare_func_unstable(Bucket *f, Bucket *s)
 {
 	zval result;
 	zval *first = &f->val;
@@ -216,6 +216,16 @@ static int collator_compare_func(Bucket *f, Bucket *s)
 
 	return 0;
 }
+
+/* Equal elements keep their original order, as zend_hash_sort() recorded it in Z_EXTRA. */
+static int collator_compare_func(Bucket *f, Bucket *s)
+{
+	int result = collator_compare_func_unstable(f, s);
+	if( result != 0 )
+		return result;
+
+	return ZEND_THREEWAY_COMPARE( Z_EXTRA(f->val), Z_EXTRA(s->val) );
+}
 /* }}} */
 
 /* {{{ Compare sort keys */
@@ -224,7 +234,14 @@ static int collator_cmp_sort_keys( const void *p1, const void *p2 )
 	char* key1 = ((collator_sort_key_index_t*)p1)->key;
 	char* key2 = ((collator_sort_key_index_t*)p2)->key;
 
-	return strcmp( key1, key2 );
+	int result = strcmp( key1, key2 );
+	if( result != 0 )
+		return result;
+
+	/* Equal keys keep their original order: the elements are in array order in memory. */
+	zval *zstr1 = ((collator_sort_key_index_t*)p1)->zstr;
+	zval *zstr2 = ((collator_sort_key_index_t*)p2)->zstr;
+	return ZEND_THREEWAY_COMPARE( zstr1, zstr2 );
 }
 /* }}} */
 
