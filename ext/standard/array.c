@@ -1381,9 +1381,16 @@ generic_compare:
 	}
 }
 
+typedef struct php_array_walk_path {
+	HashTable *ht;
+	struct php_array_walk_path *prev;
+} php_array_walk_path;
+
 typedef struct {
 	zend_fcall_info fci;
 	zend_fcall_info_cache fci_cache;
+	/* Arrays being walked, innermost first, to detect a cycle without marking the arrays */
+	php_array_walk_path *path;
 } php_array_walk_context;
 
 static zend_result php_array_walk(
@@ -1473,20 +1480,22 @@ static zend_result php_array_walk(
 			ZVAL_DEREF(zv);
 			SEPARATE_ARRAY(zv);
 			thash = Z_ARRVAL_P(zv);
-			if (GC_IS_RECURSIVE(thash)) {
-				zend_throw_error(NULL, "Recursion detected");
-				result = FAILURE;
+			for (php_array_walk_path *walked = context->path; walked; walked = walked->prev) {
+				if (walked->ht == thash) {
+					zend_throw_error(NULL, "Recursion detected");
+					result = FAILURE;
+					break;
+				}
+			}
+			if (result == FAILURE) {
 				break;
 			}
 
 			Z_ADDREF(ref);
-			GC_PROTECT_RECURSION(thash);
+			php_array_walk_path walked = {thash, context->path};
+			context->path = &walked;
 			result = php_array_walk(context, zv, userdata, recursive);
-			if (Z_TYPE_P(Z_REFVAL(ref)) == IS_ARRAY && thash == Z_ARRVAL_P(Z_REFVAL(ref))) {
-				/* If the hashtable changed in the meantime, we'll "leak" this apply count
-				 * increment -- our reference to thash is no longer valid. */
-				GC_UNPROTECT_RECURSION(thash);
-			}
+			context->path = walked.prev;
 			zval_ptr_dtor(&ref);
 		} else {
 			ZVAL_COPY_VALUE(&args[0], zv);
@@ -1542,6 +1551,7 @@ PHP_FUNCTION(array_walk)
 		}
 	}
 
+	context.path = NULL;
 	php_array_walk(&context, array, userdata, /* recursive */ false);
 	RETURN_TRUE;
 }
@@ -1570,6 +1580,7 @@ PHP_FUNCTION(array_walk_recursive)
 		}
 	}
 
+	context.path = NULL;
 	php_array_walk(&context, array, userdata, /* recursive */ true);
 	RETURN_TRUE;
 }
