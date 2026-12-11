@@ -42,6 +42,10 @@ static void collator_convert_hash_item_from_utf8_to_utf16(
 	int32_t     new_val_len  = 0;
 	zval        znew_val;
 
+	/* Elements that are references hold the value one level down and are updated in place. */
+	bool is_ref = Z_ISREF_P( hashData );
+	ZVAL_DEREF( hashData );
+
 	/* Process string values only. */
 	if( Z_TYPE_P( hashData ) != IS_STRING )
 		return;
@@ -61,7 +65,12 @@ static void collator_convert_hash_item_from_utf8_to_utf16(
 	/* hack to fix use of initialized value */
 	Z_STRLEN(znew_val) = Z_STRLEN(znew_val) - UBYTES(1);
 
-	if( hashKey)
+	if( is_ref )
+	{
+		zval_ptr_dtor_str( hashData );
+		ZVAL_COPY_VALUE( hashData, &znew_val );
+	}
+	else if( hashKey)
 	{
 		zend_hash_update( hash, hashKey, &znew_val);
 	}
@@ -82,6 +91,10 @@ static void collator_convert_hash_item_from_utf16_to_utf8(
 	zend_string* u8str;
 	zval        znew_val;
 
+	/* Elements that are references hold the value one level down and are updated in place. */
+	bool is_ref = Z_ISREF_P( hashData );
+	ZVAL_DEREF( hashData );
+
 	/* Process string values only. */
 	if( Z_TYPE_P( hashData ) != IS_STRING )
 		return;
@@ -98,7 +111,12 @@ static void collator_convert_hash_item_from_utf16_to_utf8(
 	/* Update current hash item with the converted value. */
 	ZVAL_NEW_STR( &znew_val, u8str);
 
-	if( hashKey )
+	if( is_ref )
+	{
+		zval_ptr_dtor_str( hashData );
+		ZVAL_COPY_VALUE( hashData, &znew_val );
+	}
+	else if( hashKey )
 	{
 		zend_hash_update( hash, hashKey, &znew_val);
 	}

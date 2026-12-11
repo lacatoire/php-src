@@ -194,6 +194,9 @@ static int collator_compare_func(Bucket *f, Bucket *s)
 	zval *first = &f->val;
 	zval *second = &s->val;
 
+	ZVAL_DEREF( first );
+	ZVAL_DEREF( second );
+
 	if( INTL_G(compare_func)( &result, first, second) == FAILURE )
 		return 0;
 
@@ -399,10 +402,12 @@ PHP_FUNCTION( collator_sort_with_sort_keys )
 
 		utf16_len = utf16_buf_size;
 
-		/* Process string values only. */
-		if( Z_TYPE_P( hashData ) == IS_STRING )
+		/* Process string values only, looking through references. */
+		zval *value = hashData;
+		ZVAL_DEREF( value );
+		if( Z_TYPE_P( value ) == IS_STRING )
 		{
-			intl_convert_utf8_to_utf16( &utf16_buf, &utf16_len, Z_STRVAL_P( hashData ), Z_STRLEN_P( hashData ), COLLATOR_ERROR_CODE_P( co ) );
+			intl_convert_utf8_to_utf16( &utf16_buf, &utf16_len, Z_STRVAL_P( value ), Z_STRLEN_P( value ), COLLATOR_ERROR_CODE_P( co ) );
 
 			if( U_FAILURE( COLLATOR_ERROR_CODE( co ) ) )
 			{
