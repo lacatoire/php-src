@@ -33,6 +33,9 @@ PHP 8.7 UPGRADE NOTES
   . Negative values for CURLOPT_POSTREDIR are now rejected, making
     curl_setopt() return false, instead of being silently interpreted as a
     combination of redirect types.
+  . curl_multi_close() now throws an Error when called from a callback of a
+    transfer running in the multi handle. Previously, libcurl kept the handle
+    attached while PHP dropped its reference, which crashed.
 
 - DOM:
   . While DOMXPath or Dom\XPath evaluates an expression with PHP functions
