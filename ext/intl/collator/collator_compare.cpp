@@ -22,12 +22,30 @@
 #include <unicode/unistr.h>
 #endif
 #include <unicode/coll.h>
+#include <unicode/utf8.h>
 
 #include "php_intl.h"
 #include "intl_convert.h"
 #include "collator_class.h"
 
 /* {{{ Compare two strings. */
+/* {{{ collator_is_valid_utf8 */
+static bool collator_is_valid_utf8( const char *str, size_t str_len )
+{
+	if( str_len > INT32_MAX )
+		return false;
+
+	int32_t i = 0, length = static_cast<int32_t>( str_len );
+	while( i < length ) {
+		UChar32 c;
+		U8_NEXT( reinterpret_cast<const uint8_t*>( str ), i, length, c );
+		if( c < 0 )
+			return false;
+	}
+	return true;
+}
+/* }}} */
+
 U_CFUNC PHP_FUNCTION( collator_compare )
 {
 	char*            str1      = NULL;
@@ -56,6 +74,17 @@ U_CFUNC PHP_FUNCTION( collator_compare )
 
 	if (collator_check_initialized(co) == FAILURE) {
 		RETURN_THROWS();
+	}
+
+	/* Valid UTF-8 is compared directly, without converting the strings to UTF-16. */
+	if( collator_is_valid_utf8( str1, str1_len ) && collator_is_valid_utf8( str2, str2_len ) )
+	{
+		UErrorCode utf8_status = U_ZERO_ERROR;
+		result = co->ucoll->compareUTF8(
+			icu::StringPiece( str1, static_cast<int32_t>( str1_len ) ),
+			icu::StringPiece( str2, static_cast<int32_t>( str2_len ) ), utf8_status );
+		if( U_SUCCESS( utf8_status ) )
+			RETURN_LONG( result );
 	}
 
 	/*
