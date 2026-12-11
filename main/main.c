@@ -2696,7 +2696,7 @@ PHPAPI int php_execute_simple_script(zend_file_handle *primary_file, zval *ret)
 PHPAPI void php_handle_aborted_connection(void)
 {
 
-	PG(connection_status) = PHP_CONNECTION_ABORTED;
+	PG(connection_status) |= PHP_CONNECTION_ABORTED;
 	php_output_set_status(PHP_OUTPUT_DISABLED);
 
 	if (!PG(ignore_user_abort)) {
