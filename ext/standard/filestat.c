@@ -326,14 +326,15 @@ static void php_do_chgrp(INTERNAL_FUNCTION_PARAMETERS, int do_lchgrp) /* {{{ */
 	int ret;
 #endif
 	php_stream_wrapper *wrapper;
+	const char *path;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_PATH(filename, filename_len)
 		Z_PARAM_STR_OR_LONG(group_str, group_long)
 	ZEND_PARSE_PARAMETERS_END();
 
-	wrapper = php_stream_locate_url_wrapper(filename, NULL, 0);
-	if(wrapper != &php_plain_files_wrapper || strncasecmp("file://", filename, 7) == 0) {
+	wrapper = php_stream_locate_url_wrapper(filename, &path, 0);
+	if(wrapper != &php_plain_files_wrapper) {
 		if(wrapper && wrapper->wops->stream_metadata) {
 			int option;
 			void *value;
@@ -373,16 +374,16 @@ static void php_do_chgrp(INTERNAL_FUNCTION_PARAMETERS, int do_lchgrp) /* {{{ */
 	}
 
 	/* Check the basedir */
-	if (php_check_open_basedir(filename)) {
+	if (php_check_open_basedir(path)) {
 		RETURN_FALSE;
 	}
 
 	if (do_lchgrp) {
 #ifdef HAVE_LCHOWN
-		ret = VCWD_LCHOWN(filename, -1, gid);
+		ret = VCWD_LCHOWN(path, -1, gid);
 #endif
 	} else {
-		ret = VCWD_CHOWN(filename, -1, gid);
+		ret = VCWD_CHOWN(path, -1, gid);
 	}
 	if (ret == -1) {
 		php_error_docref(NULL, E_WARNING, "%s", strerror(errno));
@@ -467,14 +468,15 @@ static void php_do_chown(INTERNAL_FUNCTION_PARAMETERS, int do_lchown) /* {{{ */
 	int ret;
 #endif
 	php_stream_wrapper *wrapper;
+	const char *path;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
 		Z_PARAM_PATH(filename, filename_len)
 		Z_PARAM_STR_OR_LONG(user_str, user_long)
 	ZEND_PARSE_PARAMETERS_END();
 
-	wrapper = php_stream_locate_url_wrapper(filename, NULL, 0);
-	if(wrapper != &php_plain_files_wrapper || strncasecmp("file://", filename, 7) == 0) {
+	wrapper = php_stream_locate_url_wrapper(filename, &path, 0);
+	if(wrapper != &php_plain_files_wrapper) {
 		if(wrapper && wrapper->wops->stream_metadata) {
 			int option;
 			void *value;
@@ -515,16 +517,16 @@ static void php_do_chown(INTERNAL_FUNCTION_PARAMETERS, int do_lchown) /* {{{ */
 	}
 
 	/* Check the basedir */
-	if (php_check_open_basedir(filename)) {
+	if (php_check_open_basedir(path)) {
 		RETURN_FALSE;
 	}
 
 	if (do_lchown) {
 #ifdef HAVE_LCHOWN
-		ret = VCWD_LCHOWN(filename, uid, -1);
+		ret = VCWD_LCHOWN(path, uid, -1);
 #endif
 	} else {
-		ret = VCWD_CHOWN(filename, uid, -1);
+		ret = VCWD_CHOWN(path, uid, -1);
 	}
 	if (ret == -1) {
 		php_error_docref(NULL, E_WARNING, "%s", strerror(errno));
