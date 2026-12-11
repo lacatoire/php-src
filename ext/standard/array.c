@@ -5029,6 +5029,16 @@ static void array_bucketindex_swap(void *p, void *q)
 	*g = t;
 }
 
+/* An error handler can keep a reference to an array that is modified in place (debug_backtrace()
+ * keeps the arguments): from then on work on a copy. */
+static zend_always_inline void php_array_unshare_in_place(zval *return_value, bool *in_place)
+{
+	if (UNEXPECTED(*in_place) && UNEXPECTED(GC_REFCOUNT(Z_ARR_P(return_value)) > 1)) {
+		ZVAL_ARR(return_value, zend_array_dup(Z_ARR_P(return_value)));
+		*in_place = false;
+	}
+}
+
 /* {{{ Removes duplicate values from array */
 PHP_FUNCTION(array_unique)
 {
@@ -5139,6 +5149,7 @@ PHP_FUNCTION(array_unique)
 			} else {
 				p = &cmpdata->b;
 			}
+			php_array_unshare_in_place(return_value, &in_place);
 			if (p->key == NULL) {
 				zend_hash_index_del(Z_ARRVAL_P(return_value), p->h);
 			} else {
@@ -5468,6 +5479,7 @@ static void php_array_intersect(INTERNAL_FUNCTION_PARAMETERS, int behavior, int 
 					if (Z_TYPE(p->val) == IS_UNDEF) {
 						goto out;
 					}
+					php_array_unshare_in_place(return_value, &in_place);
 					if (p->key == NULL) {
 						zend_hash_index_del(Z_ARRVAL_P(return_value), p->h);
 					} else {
@@ -5484,6 +5496,7 @@ static void php_array_intersect(INTERNAL_FUNCTION_PARAMETERS, int behavior, int 
 			/* with value < value of ptrs[i] */
 			for (;;) {
 				p = ptrs[0];
+				php_array_unshare_in_place(return_value, &in_place);
 				if (p->key == NULL) {
 					zend_hash_index_del(Z_ARRVAL_P(return_value), p->h);
 				} else {
