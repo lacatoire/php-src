@@ -135,6 +135,10 @@ U_CFUNC PHP_FUNCTION( collator_set_strength )
 	/* Set given strength. */
 	UErrorCode status = U_ZERO_ERROR;
 	co->ucoll->setAttribute( UCOL_STRENGTH, static_cast<UColAttributeValue>(strength), status );
+	if (U_FAILURE(status)) {
+		zend_argument_value_error(hasThis() ? 1 : 2, "must be a valid collation strength");
+		RETURN_THROWS();
+	}
 
 	RETURN_TRUE;
 }
