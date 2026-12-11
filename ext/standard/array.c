@@ -6543,6 +6543,7 @@ static void php_array_binop(INTERNAL_FUNCTION_PARAMETERS, const char *op_name, b
 
 	ZVAL_LONG(return_value, initial);
 	ZEND_HASH_FOREACH_VAL(input, entry) {
+		ZVAL_DEREF(entry);
 		/* For objects we try to cast them to a numeric type */
 		if (Z_TYPE_P(entry) == IS_OBJECT) {
 			zval dst;
