@@ -1233,7 +1233,9 @@ ZEND_FUNCTION(class_alias)
 		if (zend_register_class_alias_ex(ZSTR_VAL(alias_name), ZSTR_LEN(alias_name), ce, false) == SUCCESS) {
 			RETURN_TRUE;
 		} else {
-			zend_class_redeclaration_error_ex(E_WARNING, alias_name, ce);
+			/* Report the class holding the name, not the class being aliased. */
+			zend_class_entry *existing = zend_hash_find_ptr_lc(EG(class_table), alias_name);
+			zend_class_redeclaration_error_ex(E_WARNING, alias_name, existing ? existing : ce);
 			RETURN_FALSE;
 		}
 	} else {
