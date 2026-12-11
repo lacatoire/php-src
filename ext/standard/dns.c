@@ -433,7 +433,34 @@ PHP_FUNCTION(dns_check_record)
 		RETURN_FALSE;
 	}
 	hp = (HEADER *)&answer;
-	RETURN_BOOL(ntohs(hp->ancount) != 0);
+
+	/* Only records of the requested type count: the answer can also hold the CNAME of an alias. */
+	const unsigned char *cp = answer.qb2 + HFIXEDSZ;
+	const unsigned char *end = answer.qb2 + i;
+	for (int qdc = ntohs((unsigned short)hp->qdcount); qdc--; cp += i + QFIXEDSZ) {
+		if ((i = dn_skipname(cp, end)) < 0) {
+			RETURN_FALSE;
+		}
+	}
+	for (int count = ntohs((unsigned short)hp->ancount); --count >= 0 && cp < end;) {
+		int record_type, rdlength;
+
+		if ((i = dn_skipname(cp, end)) < 0) {
+			RETURN_FALSE;
+		}
+		cp += i;
+		if (cp + 10 > end) {
+			RETURN_FALSE;
+		}
+		GETSHORT(record_type, cp);
+		cp += INT16SZ + INT32SZ;
+		GETSHORT(rdlength, cp);
+		if (type == DNS_T_ANY || record_type == type) {
+			RETURN_TRUE;
+		}
+		cp += rdlength;
+	}
+	RETURN_FALSE;
 }
 /* }}} */
 
