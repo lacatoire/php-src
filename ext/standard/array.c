@@ -5142,6 +5142,10 @@ out:
 
 static int zval_compare(zval *first, zval *second) /* {{{ */
 {
+	/* Only equality matters to the callers, and the decimal form of an int is canonical. */
+	if (Z_TYPE_P(first) == IS_LONG && Z_TYPE_P(second) == IS_LONG) {
+		return ZEND_THREEWAY_COMPARE(Z_LVAL_P(first), Z_LVAL_P(second));
+	}
 	return string_compare_function(first, second);
 }
 /* }}} */
