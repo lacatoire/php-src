@@ -1397,7 +1397,10 @@ static int seek_cb(void *arg, curl_off_t offset, int origin) /* {{{ */
 	int res;
 
 	if (cb_arg->stream == NULL) {
-		return CURL_SEEKFUNC_CANTSEEK;
+		/* Closed by a copy of the handle sharing this callback: reopen it like read_cb() does. */
+		if (!(cb_arg->stream = php_stream_open_wrapper(ZSTR_VAL(cb_arg->filename), "rb", IGNORE_PATH, NULL))) {
+			return CURL_SEEKFUNC_CANTSEEK;
+		}
 	}
 	res = php_stream_seek(cb_arg->stream, offset, origin);
 	return res == SUCCESS ? CURL_SEEKFUNC_OK : CURL_SEEKFUNC_CANTSEEK;
