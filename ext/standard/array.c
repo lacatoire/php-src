@@ -6180,14 +6180,23 @@ PHP_FUNCTION(array_diff)
 			RETURN_EMPTY_ARRAY();
 		}
 
-		search_str = zval_get_tmp_string(value, &tmp_search_str);
-
+		/* Nothing to compare with, the element is not converted */
+		num = 0;
 		for (i = 1; i < argc; i++) {
 			if (Z_TYPE(args[i]) != IS_ARRAY) {
-				zend_tmp_string_release(tmp_search_str);
 				zend_argument_type_error(i + 1, "must be of type array, %s given", zend_zval_value_name(&args[i]));
 				RETURN_THROWS();
 			}
+			num += zend_hash_num_elements(Z_ARRVAL(args[i]));
+		}
+		if (num == 0) {
+			ZVAL_COPY(return_value, &args[0]);
+			return;
+		}
+
+		search_str = zval_get_tmp_string(value, &tmp_search_str);
+
+		for (i = 1; i < argc; i++) {
 			if (!found) {
 				ZEND_HASH_FOREACH_VAL(Z_ARRVAL(args[i]), value) {
 					str = zval_get_tmp_string(value, &tmp_str);
