@@ -165,12 +165,22 @@ PHPAPI zend_string *php_uudecode(const char *src, size_t src_len) /* {{{ */
 			s += 4;
 		}
 
-		if (len < 45) {
-			break;
+		/* the last group of a line carries padding bytes, drop them */
+		if (len % 3) {
+			p -= 3 - len % 3;
 		}
 
-		/* skip \n */
-		s++;
+		/* skip \n or \r\n */
+		if (s < e && *s == '\r') {
+			s++;
+		}
+		if (len < 45 && (s >= e || *s != '\n')) {
+			/* a short line that is not terminated ends the data */
+			break;
+		}
+		if (s < e) {
+			s++;
+		}
 	}
 
 	assert(p >= ZSTR_VAL(dest));

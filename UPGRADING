@@ -99,6 +99,8 @@ PHP 8.7 UPGRADE NOTES
   . The number of filters that can be chained in a php://filter URL is limited
     to 16 by default. Set the stream context option max_filter_count to change
     this.
+  . convert_uudecode() now decodes the whole input when a line is shorter than
+    45 bytes, instead of stopping at it, and accepts \r\n line endings.
 
 ========================================
 2. New Features
