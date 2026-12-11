@@ -586,7 +586,11 @@ PHP_FUNCTION(bzdecompress)
 		bzs.next_out = ZSTR_VAL(dest) + size;
 	}
 
-	if (error == BZ_STREAM_END || error == BZ_OK) {
+	if (error == BZ_OK) {
+		/* the input ended before the end of the stream */
+		zend_string_efree(dest);
+		RETVAL_LONG(BZ_UNEXPECTED_EOF);
+	} else if (error == BZ_STREAM_END) {
 		size = (((uint64_t) bzs.total_out_hi32) << 32U) + bzs.total_out_lo32;
 		if (UNEXPECTED(size > SIZE_MAX)) {
 			php_error_docref(NULL, E_WARNING, "Decompressed size too big, max is %zu", SIZE_MAX);
