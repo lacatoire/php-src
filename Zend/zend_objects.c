@@ -207,6 +207,12 @@ ZEND_API zend_object* ZEND_FASTCALL zend_objects_fnew(zend_class_entry *ce)
 
 ZEND_API void ZEND_FASTCALL zend_object_set_properties_reinitable(zend_object *object, bool reinitable)
 {
+	if (UNEXPECTED(zend_object_is_lazy_proxy(object) && zend_lazy_object_initialized(object))) {
+		/* Writes to an initialized proxy are forwarded to its instance. */
+		zend_object_set_properties_reinitable(zend_lazy_object_get_instance(object), reinitable);
+		return;
+	}
+
 	if (!ZEND_CLASS_HAS_READONLY_PROPS(object->ce)) {
 		return;
 	}
