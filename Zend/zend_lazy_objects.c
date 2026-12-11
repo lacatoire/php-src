@@ -731,10 +731,9 @@ ZEND_API HashTable *zend_lazy_object_get_properties(zend_object *object)
 
 	zend_object *tmp = zend_lazy_object_init(object);
 	if (UNEXPECTED(!tmp)) {
-		if (object->properties) {
-			return object->properties;
-		}
-		return object->properties = zend_new_array(0);
+		/* Build the table of the declared properties: an empty table would stay
+		 * on the object after a later successful initialization. */
+		return zend_get_properties_no_lazy_init(object);
 	}
 
 	object = tmp;
