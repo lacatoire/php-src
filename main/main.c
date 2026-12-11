@@ -2602,9 +2602,8 @@ PHPAPI bool php_execute_script_ex(zend_file_handle *primary_file, zval *retval)
 			append_file_p = &append_file;
 		}
 		if (PG(max_input_time) != -1) {
-#ifdef PHP_WIN32
+			/* Cancel the input timer, as a zero max_execution_time does not restart it. */
 			zend_unset_timeout();
-#endif
 			zend_set_timeout(INI_INT("max_execution_time"), 0);
 		}
 
