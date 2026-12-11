@@ -4778,6 +4778,10 @@ PHP_FUNCTION(array_reverse)
 
 	/* Initialize return array */
 	array_init_size(return_value, zend_hash_num_elements(Z_ARRVAL_P(input)));
+	if (preserve_keys && HT_IS_PACKED(Z_ARRVAL_P(input)) && zend_hash_num_elements(Z_ARRVAL_P(input)) > 1) {
+		/* The keys are added in descending order, the result cannot be packed. */
+		zend_hash_real_init_mixed(Z_ARRVAL_P(return_value));
+	}
 	if (HT_IS_PACKED(Z_ARRVAL_P(input)) && !preserve_keys) {
 		zend_hash_real_init_packed(Z_ARRVAL_P(return_value));
 		ZEND_HASH_FILL_PACKED(Z_ARRVAL_P(return_value)) {
