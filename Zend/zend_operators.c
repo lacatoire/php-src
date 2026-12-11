@@ -2309,6 +2309,10 @@ ZEND_API int ZEND_FASTCALL numeric_compare_function(const zval *op1, const zval 
 {
 	double d1, d2;
 
+	if (EXPECTED(Z_TYPE_P(op1) == IS_LONG && Z_TYPE_P(op2) == IS_LONG)) {
+		return ZEND_THREEWAY_COMPARE(Z_LVAL_P(op1), Z_LVAL_P(op2));
+	}
+
 	d1 = zval_get_double(op1);
 	d2 = zval_get_double(op2);
 
