@@ -2228,7 +2228,10 @@ static zend_result _php_curl_setopt(php_curl *ch, zend_long option, zval *zvalue
 				if ((*ch->clone) == 1) {
 					zend_hash_index_update_ptr(ch->to_free->slist, option, slist);
 				} else {
-					zend_hash_next_index_insert_ptr(ch->to_free->slist, slist);
+					/* Other copies may still use the previous list. The key must not collide
+					 * with an option number, which is used once the copies are gone. */
+					zend_hash_index_add_new_ptr(ch->to_free->slist,
+						((zend_ulong) 1 << 32) + zend_hash_num_elements(ch->to_free->slist), slist);
 				}
 			}
 
