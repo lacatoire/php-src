@@ -1768,6 +1768,17 @@ PHPAPI zend_result _php_stream_copy_to_stream_ex(php_stream *src, php_stream *de
 			src->position += copied;
 			dest->position += copied;
 			*len = copied;
+
+			/* The fd-level copy reports no error: redo the rest with the stream API, which does */
+			if (result == FAILURE && src_copy_fd.fd_type == PHP_IO_FD_FILE && dest_copy_fd.fd_type == PHP_IO_FD_FILE
+					&& php_stream_seek(src, src->position, SEEK_SET) == 0) {
+				if (maxlen != PHP_STREAM_COPY_ALL) {
+					maxlen -= copied;
+				}
+				result = php_stream_copy_fallback(src, dest, maxlen, len);
+				*len += copied;
+			}
+
 			return result;
 		}
 	}
