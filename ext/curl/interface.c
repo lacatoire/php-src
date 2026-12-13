@@ -1914,12 +1914,9 @@ static zend_result _php_curl_setopt(php_curl *ch, zend_long option, zval *zvalue
 		/* String options */
 		case CURLOPT_CAINFO:
 		case CURLOPT_CAPATH:
-		case CURLOPT_COOKIE:
 		case CURLOPT_EGDSOCKET:
 		case CURLOPT_INTERFACE:
-		case CURLOPT_PROXY:
 		case CURLOPT_PROXYUSERPWD:
-		case CURLOPT_REFERER:
 		case CURLOPT_SSLCERTTYPE:
 		case CURLOPT_SSLENGINE:
 		case CURLOPT_SSLENGINE_DEFAULT:
@@ -1949,7 +1946,6 @@ static zend_result _php_curl_setopt(php_curl *ch, zend_long option, zval *zvalue
 		case CURLOPT_PROXY_SERVICE_NAME:
 		case CURLOPT_SERVICE_NAME:
 		case CURLOPT_DEFAULT_PROTOCOL:
-		case CURLOPT_PRE_PROXY:
 		case CURLOPT_PROXY_CAINFO:
 		case CURLOPT_PROXY_CAPATH:
 		case CURLOPT_PROXY_CRLFILE:
@@ -2026,6 +2022,10 @@ static zend_result _php_curl_setopt(php_curl *ch, zend_long option, zval *zvalue
 		case CURLOPT_HSTS:
 #endif
 		case CURLOPT_KRBLEVEL:
+		case CURLOPT_COOKIE:
+		case CURLOPT_REFERER:
+		case CURLOPT_PROXY:
+		case CURLOPT_PRE_PROXY:
 		// Authorization header would be implictly set
 		// with an empty string thus we explictly set the option
 		// to null to avoid this unwarranted side effect
