@@ -87,8 +87,6 @@ struct _php_curl_send_headers {
 };
 
 struct _php_curl_free {
-	zend_llist post;
-	zend_llist stream;
 	HashTable *slist;
 };
 
@@ -101,6 +99,9 @@ typedef struct {
 	bool                     in_callback;
 	uint32_t*                     clone;
 	zval                          postfields;
+	/* Mime structures and their callback arguments, never shared with a copy */
+	zend_llist                    post;
+	zend_llist                    stream;
 	/* For CURLOPT_PRIVATE */
 	zval private_data;
 	/* CurlShareHandle object set using CURLOPT_SHARE. */
