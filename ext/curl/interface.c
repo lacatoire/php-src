@@ -1677,6 +1677,8 @@ static bool php_curl_set_callable_handler(zend_fcall_info_cache *const handler_f
 			zend_argument_type_error(2 + !is_array_config, "must be a valid callback for option %s, %s", option_name, error);
 		}
 		efree(error);
+		/* An inaccessible method leaves the FCC partially filled, without any reference held */
+		*handler_fcc = empty_fcall_info_cache;
 		return false;
 	}
 	zend_fcc_addref(handler_fcc);

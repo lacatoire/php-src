@@ -463,6 +463,7 @@ static bool _php_curl_multi_setopt(php_curlm *mh, zend_long option, zval *zvalue
 					zend_argument_type_error(3, "must be a valid callback for option CURLMOPT_PUSHFUNCTION, %s", error_str);
 				}
 				efree(error_str);
+				mh->handlers.server_push = empty_fcall_info_cache;
 				return false;
 			}
 			zend_fcc_addref(&mh->handlers.server_push);
