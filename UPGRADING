@@ -26,6 +26,9 @@ PHP 8.7 UPGRADE NOTES
     an exact tie down: sprintf('%.3G', 370500.0) now returns "3.7E+5".
 
 - Curl:
+  . Passing null to the CURLOPT_COOKIE, CURLOPT_REFERER, CURLOPT_PROXY and
+    CURLOPT_PRE_PROXY options now restores the libcurl default, instead of
+    being converted to an empty string.
   . curl_multi_exec() now throws a TypeError when $still_running cannot be
     converted to an int.
   . Nested arrays in CURLOPT_POSTFIELDS now throw a TypeError, instead of being
