@@ -434,6 +434,7 @@ static inline int php_zlib_inflate_rounds(z_stream *Z, size_t max, char **buf, s
 
 	buffer.size = (max && (max < Z->avail_in)) ? max : Z->avail_in;
 
+	/* A full output buffer can leave pending output once the whole input is consumed */
 	do {
 		if ((max && (max <= buffer.used)) || !(buffer.aptr = safe_ferealloc(buffer.data, 1, buffer.size, 0, /* fallible */ true))) {
 			status = Z_MEM_ERROR;
@@ -453,7 +454,7 @@ static inline int php_zlib_inflate_rounds(z_stream *Z, size_t max, char **buf, s
 #endif
 			buffer.size += (buffer.size >> 3) + 1;
 		}
-	} while ((Z_BUF_ERROR == status || (Z_OK == status && Z->avail_in)) && ++round < 100);
+	} while ((Z_BUF_ERROR == status || Z_OK == status) && (Z->avail_in || !Z->avail_out) && ++round < 100);
 
 	if (status == Z_STREAM_END) {
 		buffer.data = erealloc(buffer.data, buffer.used + 1);
@@ -466,7 +467,7 @@ static inline int php_zlib_inflate_rounds(z_stream *Z, size_t max, char **buf, s
 		}
 		/* HACK: See zlib/examples/zpipe.c inf() function for explanation. */
 		/* This works as long as this function is not used for streaming. Required to catch very short invalid data. */
-		status = (status == Z_OK) ? Z_DATA_ERROR : status;
+		status = (status == Z_OK || (status == Z_BUF_ERROR && !Z->avail_in)) ? Z_DATA_ERROR : status;
 	}
 	return status;
 }
@@ -487,7 +488,7 @@ retry_raw_inflate:
 		status = inflateInit2(&Z, encoding);
 		if (Z_OK == status) {
 			Z.next_in = (Bytef *) in_buf;
-			Z.avail_in = in_len + 1; /* NOTE: data must be zero terminated */
+			Z.avail_in = in_len;
 
 			switch (status = php_zlib_inflate_rounds(&Z, max_len, out_buf, out_len)) {
 				case Z_STREAM_END:
