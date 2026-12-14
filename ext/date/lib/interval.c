@@ -112,6 +112,9 @@ static timelib_rel_time *timelib_diff_with_tzid(timelib_time *one, timelib_time 
 			if ((two->sse - one->sse + dst_corr) < SECS_PER_DAY) {
 				rt->h -= dst_h_corr;
 				rt->i -= dst_m_corr;
+				if (rt->i < 0 || rt->i >= 60) {
+					timelib_do_rel_normalize(rt->invert ? one : two, rt);
+				}
 			}
 		}
 	} else if (one->dst == 0 && two->dst == 1) { /* Spring Forward */
@@ -126,6 +129,9 @@ static timelib_rel_time *timelib_diff_with_tzid(timelib_time *one, timelib_time 
 			) {
 				rt->h -= dst_h_corr;
 				rt->i -= dst_m_corr;
+				if (rt->i < 0 || rt->i >= 60) {
+					timelib_do_rel_normalize(rt->invert ? one : two, rt);
+				}
 			}
 		}
 	} else if (two->sse - one->sse >= SECS_PER_DAY) {
