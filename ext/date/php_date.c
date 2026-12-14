@@ -730,7 +730,7 @@ static zend_string *date_format(const char *format, size_t format_len, const tim
 				length = slprintf(buffer, sizeof(buffer), "%02d", (int) isoweek); break; /* iso weeknr */
 			case 'o':
 				if(!weekYearSet) { timelib_isoweek_from_date(t->y, t->m, t->d, &isoweek, &isoyear); weekYearSet = 1; }
-				length = slprintf(buffer, sizeof(buffer), ZEND_LONG_FMT, (zend_long) isoyear); break; /* iso year */
+				length = slprintf(buffer, sizeof(buffer), "%s%04" PRIu64, isoyear < 0 ? "-" : "", php_date_llabs((timelib_sll) isoyear)); break; /* iso year */
 
 			/* month */
 			case 'F': length = slprintf(buffer, sizeof(buffer), "%s", mon_full_names[t->m - 1]); break;
