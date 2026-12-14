@@ -2890,6 +2890,8 @@ PHP_METHOD(DateTimeImmutable, createFromTimestamp)
 }
 /* }}} */
 
+static bool timezone_initialize(php_timezone_obj *tzobj, const char *tz, size_t tz_len, char **warning_message);
+
 static bool php_date_initialize_from_hash(php_date_obj **dateobj, HashTable *myht)
 {
 	zval             *z_date;
@@ -2914,7 +2916,16 @@ static bool php_date_initialize_from_hash(php_date_obj **dateobj, HashTable *myh
 	}
 
 	switch (Z_LVAL_P(z_timezone_type)) {
-		case TIMELIB_ZONETYPE_OFFSET:
+		case TIMELIB_ZONETYPE_OFFSET: {
+			/* Offsets go up to 99:59, which the date string grammar cannot parse */
+			php_timezone_obj *tzobj = Z_PHPTIMEZONE_P(php_date_instantiate(date_ce_timezone, &tmp_obj));
+			bool ret = timezone_initialize(tzobj, Z_STRVAL_P(z_timezone), Z_STRLEN_P(z_timezone), NULL)
+				&& php_date_initialize(*dateobj, Z_STRVAL_P(z_date), Z_STRLEN_P(z_date), NULL, &tmp_obj, 0);
+
+			zval_ptr_dtor(&tmp_obj);
+			return ret;
+		}
+
 		case TIMELIB_ZONETYPE_ABBR: {
 			zend_string *tmp = zend_string_concat3(
 				Z_STRVAL_P(z_date), Z_STRLEN_P(z_date), " ", 1,
