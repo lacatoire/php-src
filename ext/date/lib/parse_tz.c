@@ -578,7 +578,7 @@ void timelib_dump_tzinfo(timelib_tzinfo *tz)
 	}
 }
 
-static int seek_to_tz_position(const unsigned char **tzf, const char *timezone, const timelib_tzdb *tzdb)
+static int seek_to_tz_position(const unsigned char **tzf, const char **name, const char *timezone, const timelib_tzdb *tzdb)
 {
 	int left = 0, right = tzdb->index_size - 1;
 
@@ -596,6 +596,7 @@ static int seek_to_tz_position(const unsigned char **tzf, const char *timezone, 
 			left = mid + 1;
 		} else { /* (cmp == 0) */
 			(*tzf) = &(tzdb->data[tzdb->index[mid].pos]);
+			(*name) = tzdb->index[mid].id;
 			return 1;
 		}
 
@@ -618,7 +619,8 @@ const timelib_tzdb_index_entry *timelib_timezone_identifiers_list(const timelib_
 int timelib_timezone_id_is_valid(const char *timezone, const timelib_tzdb *tzdb)
 {
 	const unsigned char *tzf;
-	return (seek_to_tz_position(&tzf, timezone, tzdb));
+	const char *name;
+	return (seek_to_tz_position(&tzf, &name, timezone, tzdb));
 }
 
 static int skip_64bit_preamble(const unsigned char **tzf, timelib_tzinfo *tz)
@@ -663,6 +665,7 @@ static timelib_tzinfo* timelib_tzinfo_ctor(const char *name)
 timelib_tzinfo *timelib_parse_tzfile(const char *timezone, const timelib_tzdb *tzdb, int *error_code)
 {
 	const unsigned char *tzf;
+	const char *name;
 	timelib_tzinfo *tmp;
 	int version;
 	int transitions_result, types_result;
@@ -670,8 +673,9 @@ timelib_tzinfo *timelib_parse_tzfile(const char *timezone, const timelib_tzdb *t
 
 	*error_code = TIMELIB_ERROR_NO_ERROR;
 
-	if (seek_to_tz_position(&tzf, timezone, tzdb)) {
-		tmp = timelib_tzinfo_ctor(timezone);
+	if (seek_to_tz_position(&tzf, &name, timezone, tzdb)) {
+		/* The lookup ignores case: keep the identifier as the database spells it */
+		tmp = timelib_tzinfo_ctor(name);
 
 		version = read_preamble(&tzf, tmp, &type);
 		if (version < 2 || version > 4) {
