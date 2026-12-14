@@ -1876,9 +1876,8 @@ static zend_object *date_object_clone_date(zend_object *this_ptr) /* {{{ */
 	php_date_obj *old_obj = php_date_obj_from_obj(this_ptr);
 	php_date_obj *new_obj = php_date_obj_from_obj(date_object_new_date(old_obj->std.ce));
 
-	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 	if (!old_obj->time) {
-		return &new_obj->std;
+		goto clone_members;
 	}
 
 	/* this should probably moved to a new `timelib_time *timelime_time_clone(timelib_time *)` */
@@ -1890,6 +1889,10 @@ static zend_object *date_object_clone_date(zend_object *this_ptr) /* {{{ */
 	if (old_obj->time->tz_info) {
 		new_obj->time->tz_info = old_obj->time->tz_info;
 	}
+
+clone_members:
+	/* __clone() must see the copied data */
+	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 
 	return &new_obj->std;
 } /* }}} */
@@ -2036,9 +2039,8 @@ static zend_object *date_object_clone_timezone(zend_object *this_ptr) /* {{{ */
 	php_timezone_obj *old_obj = php_timezone_obj_from_obj(this_ptr);
 	php_timezone_obj *new_obj = php_timezone_obj_from_obj(date_object_new_timezone(old_obj->std.ce));
 
-	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 	if (!old_obj->initialized) {
-		return &new_obj->std;
+		goto clone_members;
 	}
 
 	new_obj->type = old_obj->type;
@@ -2056,6 +2058,10 @@ static zend_object *date_object_clone_timezone(zend_object *this_ptr) /* {{{ */
 			new_obj->tzi.z.abbr       = timelib_strdup(old_obj->tzi.z.abbr);
 			break;
 	}
+
+clone_members:
+	/* __clone() must see the copied data */
+	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 
 	return &new_obj->std;
 } /* }}} */
@@ -2189,7 +2195,6 @@ static zend_object *date_object_clone_interval(zend_object *this_ptr) /* {{{ */
 	php_interval_obj *old_obj = php_interval_obj_from_obj(this_ptr);
 	php_interval_obj *new_obj = php_interval_obj_from_obj(date_object_new_interval(old_obj->std.ce));
 
-	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 	new_obj->civil_or_wall = old_obj->civil_or_wall;
 	new_obj->from_string = old_obj->from_string;
 	if (old_obj->date_string) {
@@ -2199,6 +2204,9 @@ static zend_object *date_object_clone_interval(zend_object *this_ptr) /* {{{ */
 	if (old_obj->diff) {
 		new_obj->diff = timelib_rel_time_clone(old_obj->diff);
 	}
+
+	/* __clone() must see the copied data */
+	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 
 	return &new_obj->std;
 } /* }}} */
@@ -2286,7 +2294,6 @@ static zend_object *date_object_clone_period(zend_object *this_ptr) /* {{{ */
 	php_period_obj *old_obj = php_period_obj_from_obj(this_ptr);
 	php_period_obj *new_obj = php_period_obj_from_obj(date_object_new_period(old_obj->std.ce));
 
-	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 	new_obj->initialized = old_obj->initialized;
 	new_obj->recurrences = old_obj->recurrences;
 	new_obj->include_start_date = old_obj->include_start_date;
@@ -2305,6 +2312,9 @@ static zend_object *date_object_clone_period(zend_object *this_ptr) /* {{{ */
 	if (old_obj->interval) {
 		new_obj->interval = timelib_rel_time_clone(old_obj->interval);
 	}
+	/* __clone() must see the copied data */
+	zend_objects_clone_members(&new_obj->std, &old_obj->std);
+
 	return &new_obj->std;
 } /* }}} */
 
