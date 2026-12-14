@@ -2224,6 +2224,7 @@ timelib_time *timelib_parse_from_format_with_map(const char *format, const char 
 	int          iso_year = TIMELIB_UNSET;
 	int          iso_week_of_year = TIMELIB_UNSET;
 	int          iso_day_of_week = TIMELIB_UNSET;
+	timelib_sll  parsed_offset = TIMELIB_UNSET;
 	char         prefix_char = format_config->prefix_char;
 	const timelib_format_specifier *format_map = format_config->format_map;
 
@@ -2586,6 +2587,10 @@ timelib_time *timelib_parse_from_format_with_map(const char *format, const char 
 				{
 					int tz_not_found;
 
+					if (s->time->have_zone && s->time->zone_type == TIMELIB_ZONETYPE_OFFSET) {
+						parsed_offset = s->time->z;
+					}
+
 					s->time->z = timelib_parse_zone(&ptr, &s->time->dst, s->time, &tz_not_found, s->tzdb, tz_get_wrapper);
 					if (tz_not_found) {
 						add_pbf_error(s, TIMELIB_ERR_TZID_NOT_FOUND, "The timezone could not be found in the database", string, begin);
@@ -2657,6 +2662,20 @@ timelib_time *timelib_parse_from_format_with_map(const char *format, const char 
 		}
 		if (s->time->us == TIMELIB_UNSET ) {
 			s->time->us = 0;
+		}
+	}
+
+	/* An offset followed by an identifier tells which occurrence of a repeated local time is meant */
+	if (parsed_offset != TIMELIB_UNSET && s->time->zone_type == TIMELIB_ZONETYPE_ID && s->time->h != TIMELIB_UNSET &&
+		s->time->y != TIMELIB_UNSET && s->time->m != TIMELIB_UNSET && s->time->d != TIMELIB_UNSET) {
+		int32_t      offset = 0;
+		unsigned int is_dst = 0;
+		timelib_sll  local = timelib_hms_to_seconds(s->time->h, s->time->i, s->time->s) +
+			timelib_epoch_days_from_time(s->time) * SECS_PER_DAY;
+
+		timelib_get_time_zone_offset_info(local - parsed_offset, s->time->tz_info, &offset, NULL, &is_dst);
+		if (offset == parsed_offset) {
+			s->time->dst = is_dst;
 		}
 	}
 
