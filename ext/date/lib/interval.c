@@ -133,7 +133,8 @@ static timelib_rel_time *timelib_diff_with_tzid(timelib_time *one, timelib_time 
 		if (timelib_get_time_zone_offset_info(two->sse - two->z, two->tz_info, &trans_offset, &trans_transition_time, NULL)) {
 			dst_corr = one->z - trans_offset;
 
-			if (two->sse >= trans_transition_time - dst_corr && two->sse < trans_transition_time) {
+			/* Only when the hours wrapped to 0, any other value is already right */
+			if (rt->h == 0 && two->sse >= trans_transition_time - dst_corr && two->sse < trans_transition_time) {
 				rt->d--;
 				rt->h = 24;
 			}
