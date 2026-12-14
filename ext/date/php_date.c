@@ -845,13 +845,11 @@ static zend_string *date_format(const char *format, size_t format_len, const tim
 		smart_str_appendl(&string, buffer, length);
 	}
 
-	smart_str_0(&string);
-
 	if (localtime) {
 		timelib_time_offset_dtor(offset);
 	}
 
-	return string.s;
+	return smart_str_extract(&string);
 }
 
 PHPAPI zend_string *php_format_date_obj(const char *format, size_t format_len, const php_date_obj *date_obj)
@@ -5025,13 +5023,7 @@ static zend_string *date_interval_format(const char *format, size_t format_len, 
 		}
 	}
 
-	smart_str_0(&string);
-
-	if (string.s == NULL) {
-		return ZSTR_EMPTY_ALLOC();
-	}
-
-	return string.s;
+	return smart_str_extract(&string);
 }
 /* }}} */
 
