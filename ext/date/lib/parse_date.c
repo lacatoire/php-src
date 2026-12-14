@@ -480,14 +480,20 @@ static timelib_sll timelib_meridian(const char **ptr, timelib_sll h)
 	return retval;
 }
 
+static void timelib_eat_spaces(const char **ptr);
+
 static timelib_sll timelib_meridian_with_check(const char **ptr, timelib_sll h)
 {
 	timelib_sll retval = 0;
+	const char *meridian;
 
+	timelib_eat_spaces(ptr);
+	meridian = *ptr;
 	while (**ptr && !strchr("AaPp", **ptr)) {
 		++*ptr;
 	}
-	if(!**ptr) {
+	/* Only blanks may come before the meridian */
+	if (!**ptr || *ptr != meridian) {
 		return TIMELIB_UNSET;
 	}
 	if (**ptr == 'a' || **ptr == 'A') {
@@ -621,13 +627,12 @@ static timelib_ull timelib_get_signed_nr(Scanner *s, const char **ptr, int max_l
 		++*ptr;
 	}
 
-	while (((**ptr < '0') || (**ptr > '9'))) {
-		if (**ptr == '\0') {
-			timelib_free(str);
-			add_error(s, TIMELIB_ERR_UNEXPECTED_DATA, "Found unexpected data");
-			return 0;
-		}
-		++*ptr;
+	/* Only blanks may separate the sign from the digits */
+	timelib_eat_spaces(ptr);
+	if ((**ptr < '0') || (**ptr > '9')) {
+		timelib_free(str);
+		add_error(s, TIMELIB_ERR_UNEXPECTED_DATA, "Found unexpected data");
+		return 0;
 	}
 
 	while ((**ptr >= '0') && (**ptr <= '9') && len < max_length) {
