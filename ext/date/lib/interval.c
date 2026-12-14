@@ -107,14 +107,15 @@ static timelib_rel_time *timelib_diff_with_tzid(timelib_time *one, timelib_time 
 
 	timelib_do_rel_normalize(rt->invert ? one : two, rt);
 
-	if (one->dst == 1 && two->dst == 0) { /* Fall Back */
+	/* The offsets give the direction, the dst flags are inverted in zones with a negative DST */
+	if (one->dst != two->dst && dst_corr < 0) { /* Fall Back */
 		if (two->tz_info) {
 			if ((two->sse - one->sse + dst_corr) < SECS_PER_DAY) {
 				rt->h -= dst_h_corr;
 				rt->i -= dst_m_corr;
 			}
 		}
-	} else if (one->dst == 0 && two->dst == 1) { /* Spring Forward */
+	} else if (one->dst != two->dst && dst_corr > 0) { /* Spring Forward */
 		if (two->tz_info) {
 			int success = timelib_get_time_zone_offset_info(two->sse, two->tz_info, &trans_offset, &trans_transition_time, NULL);
 
