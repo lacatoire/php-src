@@ -101,6 +101,7 @@ static timelib_rel_time *timelib_diff_with_tzid(timelib_time *one, timelib_time 
 		rt->h = flipped / SECS_PER_HOUR;
 		rt->i = (flipped - rt->h * SECS_PER_HOUR) / 60;
 		rt->s = flipped % 60;
+		rt->us = -rt->us;
 
 		rt->invert = 1 - rt->invert;
 	}
