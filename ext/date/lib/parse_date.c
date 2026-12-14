@@ -7877,6 +7877,7 @@ yy293:
 		s->time->relative.h = 0 - s->time->relative.h;
 		s->time->relative.i = 0 - s->time->relative.i;
 		s->time->relative.s = 0 - s->time->relative.s;
+		s->time->relative.us = 0 - s->time->relative.us;
 		s->time->relative.weekday = 0 - s->time->relative.weekday;
 		if (s->time->relative.weekday == 0) {
 			s->time->relative.weekday = -7;
