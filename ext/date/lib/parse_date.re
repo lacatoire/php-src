@@ -1155,6 +1155,7 @@ timestamp        = "@" "-"? [0-9]+;
 timestampms      = "@" "-"? [0-9]+ "." [0-9]{0,6};
 
 /* To fix some ambiguities */
+dateshortwithtimetiny12   = datenoyear timetiny12;
 dateshortwithtimeshort12  = datenoyear timeshort12;
 dateshortwithtimelong12   = datenoyear timelong12;
 dateshortwithtimeshort  = datenoyear timeshort24;
@@ -1927,9 +1928,9 @@ weekdayof        = (reltextnumber|reltexttext) space (dayfulls|dayfull|dayabbr) 
 		return TIMELIB_TIMEZONE;
 	}
 
-	dateshortwithtimeshort12 | dateshortwithtimelong12
+	dateshortwithtimetiny12 | dateshortwithtimeshort12 | dateshortwithtimelong12
 	{
-		DEBUG_OUTPUT("dateshortwithtimeshort12 | dateshortwithtimelong12");
+		DEBUG_OUTPUT("dateshortwithtimetiny12 | dateshortwithtimeshort12 | dateshortwithtimelong12");
 		TIMELIB_INIT;
 		TIMELIB_HAVE_DATE();
 		s->time->m = timelib_get_month(&ptr);
@@ -1937,12 +1938,14 @@ weekdayof        = (reltextnumber|reltexttext) space (dayfulls|dayfull|dayabbr) 
 
 		TIMELIB_HAVE_TIME();
 		s->time->h = timelib_get_nr(&ptr, 2);
-		s->time->i = timelib_get_nr(&ptr, 2);
 		if (*ptr == ':' || *ptr == '.') {
-			s->time->s = timelib_get_nr(&ptr, 2);
+			s->time->i = timelib_get_nr(&ptr, 2);
+			if (*ptr == ':' || *ptr == '.') {
+				s->time->s = timelib_get_nr(&ptr, 2);
 
-			if (*ptr == '.') {
-				s->time->us = timelib_get_frac_nr(&ptr);
+				if (*ptr == '.') {
+					s->time->us = timelib_get_frac_nr(&ptr);
+				}
 			}
 		}
 
