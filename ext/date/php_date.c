@@ -4638,7 +4638,7 @@ static zval *date_interval_write_property(zend_object *object, zend_string *name
 		SET_VALUE_FROM_STRUCT(i, "i");
 		SET_VALUE_FROM_STRUCT(s, "s");
 		if (zend_string_equals_literal(name, "f")) {
-			obj->diff->us = zend_dval_to_lval(zval_get_double(value) * 1000000.0);
+			obj->diff->us = zend_dval_to_lval(round(zval_get_double(value) * 1000000.0));
 			break;
 		}
 		SET_VALUE_FROM_STRUCT(invert, "invert");
@@ -4801,7 +4801,7 @@ static void php_date_interval_initialize_from_hash(zval **return_value, php_inte
 	{
 		zval *z_arg = zend_hash_str_find(myht, "f", sizeof("f") - 1);
 		if (z_arg) {
-			(*intobj)->diff->us = zend_dval_to_lval(zval_get_double(z_arg) * 1000000.0);
+			(*intobj)->diff->us = zend_dval_to_lval(round(zval_get_double(z_arg) * 1000000.0));
 		}
 	}
 	PHP_DATE_INTERVAL_READ_PROPERTY("weekday", weekday, int, -1)
