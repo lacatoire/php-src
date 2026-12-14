@@ -1045,7 +1045,7 @@ static int scan(Scanner *s, timelib_tz_get_wrapper tz_get_wrapper)
 std:
 	s->tok = cursor;
 	s->len = 0;
-#line 1178 "ext/date/lib/parse_date.re"
+#line 1179 "ext/date/lib/parse_date.re"
 
 
 
@@ -1230,7 +1230,7 @@ yy2:
 	YYDEBUG(2, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(3, *YYCURSOR);
-#line 2011 "ext/date/lib/parse_date.re"
+#line 2014 "ext/date/lib/parse_date.re"
 	{
 		s->pos = cursor; s->line++;
 		goto std;
@@ -1241,7 +1241,7 @@ yy4:
 	++YYCURSOR;
 yy5:
 	YYDEBUG(5, *YYCURSOR);
-#line 2017 "ext/date/lib/parse_date.re"
+#line 2020 "ext/date/lib/parse_date.re"
 	{
 		add_error(s, TIMELIB_ERR_UNEXPECTED_CHARACTER, "Unexpected character");
 		goto std;
@@ -1261,7 +1261,7 @@ yy6:
 	if (yych <= '9') goto yy58;
 yy8:
 	YYDEBUG(8, *YYCURSOR);
-#line 2006 "ext/date/lib/parse_date.re"
+#line 2009 "ext/date/lib/parse_date.re"
 	{
 		goto std;
 	}
@@ -1299,7 +1299,7 @@ yy11:
 	YYDEBUG(11, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(12, *YYCURSOR);
-#line 2001 "ext/date/lib/parse_date.re"
+#line 2004 "ext/date/lib/parse_date.re"
 	{
 		goto std;
 	}
@@ -1804,7 +1804,7 @@ yy19:
 	}
 yy20:
 	YYDEBUG(20, *YYCURSOR);
-#line 1916 "ext/date/lib/parse_date.re"
+#line 1917 "ext/date/lib/parse_date.re"
 	{
 		int tz_not_found;
 		DEBUG_OUTPUT("tzcorrection | tz");
@@ -2934,7 +2934,7 @@ yy59:
 					if (yyaccept == 15) {
 						goto yy567;
 					} else {
-						goto yy722;
+						goto yy727;
 					}
 				}
 			}
@@ -2945,18 +2945,18 @@ yy59:
 				if (yyaccept <= 19) {
 					if (yyaccept <= 18) {
 						if (yyaccept == 17) {
-							goto yy739;
+							goto yy744;
 						} else {
-							goto yy752;
+							goto yy757;
 						}
 					} else {
-						goto yy777;
+						goto yy782;
 					}
 				} else {
 					if (yyaccept == 20) {
-						goto yy849;
+						goto yy854;
 					} else {
-						goto yy926;
+						goto yy935;
 					}
 				}
 			} else {
@@ -2964,13 +2964,13 @@ yy59:
 					if (yyaccept == 22) {
 						goto yy600;
 					} else {
-						goto yy942;
+						goto yy951;
 					}
 				} else {
 					if (yyaccept == 24) {
-						goto yy982;
+						goto yy995;
 					} else {
-						goto yy1025;
+						goto yy1038;
 					}
 				}
 			}
@@ -2978,23 +2978,23 @@ yy59:
 			if (yyaccept <= 29) {
 				if (yyaccept <= 27) {
 					if (yyaccept == 26) {
-						goto yy1043;
+						goto yy1056;
 					} else {
-						goto yy1048;
+						goto yy1061;
 					}
 				} else {
 					if (yyaccept == 28) {
-						goto yy1107;
+						goto yy1115;
 					} else {
-						goto yy1145;
+						goto yy1153;
 					}
 				}
 			} else {
 				if (yyaccept <= 31) {
 					if (yyaccept == 30) {
-						goto yy1172;
+						goto yy1176;
 					} else {
-						goto yy1175;
+						goto yy1179;
 					}
 				} else {
 					if (yyaccept == 32) {
@@ -3623,7 +3623,7 @@ yy80:
 	}
 yy81:
 	YYDEBUG(81, *YYCURSOR);
-#line 1663 "ext/date/lib/parse_date.re"
+#line 1664 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("datenoyearrev");
 		TIMELIB_INIT;
@@ -4149,7 +4149,7 @@ yy112:
 	}
 	if (yych == '.') goto yy289;
 	YYDEBUG(114, *YYCURSOR);
-#line 1238 "ext/date/lib/parse_date.re"
+#line 1239 "ext/date/lib/parse_date.re"
 	{
 		timelib_ull i;
 
@@ -5900,7 +5900,7 @@ yy176:
 	}
 yy177:
 	YYDEBUG(177, *YYCURSOR);
-#line 1404 "ext/date/lib/parse_date.re"
+#line 1405 "ext/date/lib/parse_date.re"
 	{
 		int tz_not_found;
 		DEBUG_OUTPUT("timetiny24 | timeshort24 | timelong24 | iso8601long");
@@ -6956,7 +6956,7 @@ yy223:
 	}
 yy224:
 	YYDEBUG(224, *YYCURSOR);
-#line 1498 "ext/date/lib/parse_date.re"
+#line 1499 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("americanshort | american");
@@ -7214,7 +7214,7 @@ yy250:
 	if (yych <= '9') goto yy431;
 yy251:
 	YYDEBUG(251, *YYCURSOR);
-#line 1580 "ext/date/lib/parse_date.re"
+#line 1581 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("datefull");
@@ -7342,7 +7342,7 @@ yy259:
 	if (yych == 'e') goto yy440;
 yy260:
 	YYDEBUG(260, *YYCURSOR);
-#line 1985 "ext/date/lib/parse_date.re"
+#line 1988 "ext/date/lib/parse_date.re"
 	{
 		timelib_ull i;
 		DEBUG_OUTPUT("relative");
@@ -7803,7 +7803,7 @@ yy289:
 	if (yych <= '9') goto yy471;
 yy290:
 	YYDEBUG(290, *YYCURSOR);
-#line 1264 "ext/date/lib/parse_date.re"
+#line 1265 "ext/date/lib/parse_date.re"
 	{
 		timelib_sll i;
 		timelib_ull us;
@@ -7867,7 +7867,7 @@ yy292:
 	}
 yy293:
 	YYDEBUG(293, *YYCURSOR);
-#line 1826 "ext/date/lib/parse_date.re"
+#line 1827 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("ago");
 		TIMELIB_INIT;
@@ -7926,7 +7926,7 @@ yy294:
 	}
 yy295:
 	YYDEBUG(295, *YYCURSOR);
-#line 1906 "ext/date/lib/parse_date.re"
+#line 1907 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("monthtext");
 		TIMELIB_INIT;
@@ -8510,7 +8510,7 @@ yy314:
 	}
 yy315:
 	YYDEBUG(315, *YYCURSOR);
-#line 1847 "ext/date/lib/parse_date.re"
+#line 1848 "ext/date/lib/parse_date.re"
 	{
 		const timelib_relunit* relunit;
 		DEBUG_OUTPUT("daytext");
@@ -8795,7 +8795,7 @@ yy324:
 	}
 yy325:
 	YYDEBUG(325, *YYCURSOR);
-#line 1649 "ext/date/lib/parse_date.re"
+#line 1650 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("datetextual | datenoyear");
@@ -9502,7 +9502,7 @@ yy350:
 	}
 yy351:
 	YYDEBUG(351, *YYCURSOR);
-#line 1195 "ext/date/lib/parse_date.re"
+#line 1196 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("now");
 		TIMELIB_INIT;
@@ -11013,7 +11013,7 @@ yy419:
 	}
 yy420:
 	YYDEBUG(420, *YYCURSOR);
-#line 1432 "ext/date/lib/parse_date.re"
+#line 1433 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("gnunocolon");
 		TIMELIB_INIT;
@@ -11116,7 +11116,7 @@ yy421:
 	}
 yy422:
 	YYDEBUG(422, *YYCURSOR);
-#line 1817 "ext/date/lib/parse_date.re"
+#line 1818 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("year4");
 		TIMELIB_INIT;
@@ -11731,7 +11731,7 @@ yy456:
 	YYDEBUG(456, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(457, *YYCURSOR);
-#line 1366 "ext/date/lib/parse_date.re"
+#line 1367 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("timetiny12 | timeshort12 | timelong12");
 		TIMELIB_INIT;
@@ -12662,38 +12662,69 @@ yy503:
 yy504:
 	YYDEBUG(504, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') {
-		if (yych == '.') goto yy690;
-		goto yy59;
+	if (yych <= '9') {
+		if (yych <= '.') {
+			if (yych <= '-') goto yy691;
+			goto yy692;
+		} else {
+			if (yych <= '/') goto yy691;
+			if (yych <= '2') goto yy506;
+			goto yy689;
+		}
 	} else {
-		if (yych <= '2') goto yy506;
-		if (yych <= '9') goto yy689;
-		if (yych <= ':') goto yy690;
-		goto yy59;
+		if (yych <= 0xC2) {
+			if (yych <= ':') goto yy692;
+			if (yych <= 0xC1) goto yy691;
+			goto yy694;
+		} else {
+			if (yych == 0xE2) goto yy695;
+			goto yy691;
+		}
 	}
 yy505:
 	YYDEBUG(505, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') {
-		if (yych == '.') goto yy690;
-		goto yy59;
+	if (yych <= '9') {
+		if (yych <= '.') {
+			if (yych <= '-') goto yy691;
+			goto yy692;
+		} else {
+			if (yych <= '/') goto yy691;
+			if (yych <= '4') goto yy689;
+			goto yy691;
+		}
 	} else {
-		if (yych <= '4') goto yy689;
-		if (yych == ':') goto yy690;
-		goto yy59;
+		if (yych <= 0xC2) {
+			if (yych <= ':') goto yy692;
+			if (yych <= 0xC1) goto yy691;
+			goto yy694;
+		} else {
+			if (yych == 0xE2) goto yy695;
+			goto yy691;
+		}
 	}
 yy506:
 	YYDEBUG(506, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '.') goto yy690;
-	if (yych == ':') goto yy690;
-	goto yy59;
+	if (yych <= ':') {
+		if (yych == '.') goto yy692;
+		if (yych <= '9') goto yy691;
+		goto yy692;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy691;
+			goto yy694;
+		} else {
+			if (yych == 0xE2) goto yy695;
+			goto yy691;
+		}
+	}
 yy507:
 	YYDEBUG(507, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '1') goto yy691;
-	if (yych <= '2') goto yy692;
+	if (yych <= '1') goto yy696;
+	if (yych <= '2') goto yy697;
 	if (yych <= '9') goto yy689;
 	goto yy59;
 yy508:
@@ -12704,8 +12735,8 @@ yy508:
 		if (yych == '.') goto yy688;
 		goto yy325;
 	} else {
-		if (yych <= '0') goto yy693;
-		if (yych <= '9') goto yy694;
+		if (yych <= '0') goto yy698;
+		if (yych <= '9') goto yy699;
 		if (yych <= ':') goto yy688;
 		goto yy325;
 	}
@@ -12713,45 +12744,141 @@ yy509:
 	YYDEBUG(509, *YYCURSOR);
 	yyaccept = 10;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych == '.') goto yy690;
-		goto yy325;
+	if (yych <= '@') {
+		if (yych <= '-') {
+			if (yych <= '\t') {
+				if (yych <= 0x08) goto yy325;
+				goto yy690;
+			} else {
+				if (yych == ' ') goto yy690;
+				goto yy325;
+			}
+		} else {
+			if (yych <= '2') {
+				if (yych <= '.') goto yy692;
+				if (yych <= '/') goto yy325;
+				goto yy699;
+			} else {
+				if (yych <= '9') goto yy698;
+				if (yych <= ':') goto yy692;
+				goto yy325;
+			}
+		}
 	} else {
-		if (yych <= '2') goto yy694;
-		if (yych <= '9') goto yy693;
-		if (yych <= ':') goto yy690;
-		goto yy325;
+		if (yych <= 'o') {
+			if (yych <= 'P') {
+				if (yych <= 'A') goto yy693;
+				if (yych <= 'O') goto yy325;
+				goto yy693;
+			} else {
+				if (yych == 'a') goto yy693;
+				goto yy325;
+			}
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 'p') goto yy693;
+				if (yych <= 0xC1) goto yy325;
+				goto yy694;
+			} else {
+				if (yych == 0xE2) goto yy695;
+				goto yy325;
+			}
+		}
 	}
 yy510:
 	YYDEBUG(510, *YYCURSOR);
 	yyaccept = 10;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych == '.') goto yy690;
-		goto yy325;
+	if (yych <= '@') {
+		if (yych <= '-') {
+			if (yych <= '\t') {
+				if (yych <= 0x08) goto yy325;
+				goto yy690;
+			} else {
+				if (yych == ' ') goto yy690;
+				goto yy325;
+			}
+		} else {
+			if (yych <= '4') {
+				if (yych <= '.') goto yy692;
+				if (yych <= '/') goto yy325;
+				goto yy698;
+			} else {
+				if (yych <= '9') goto yy700;
+				if (yych <= ':') goto yy692;
+				goto yy325;
+			}
+		}
 	} else {
-		if (yych <= '4') goto yy693;
-		if (yych <= '9') goto yy695;
-		if (yych <= ':') goto yy690;
-		goto yy325;
+		if (yych <= 'o') {
+			if (yych <= 'P') {
+				if (yych <= 'A') goto yy693;
+				if (yych <= 'O') goto yy325;
+				goto yy693;
+			} else {
+				if (yych == 'a') goto yy693;
+				goto yy325;
+			}
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 'p') goto yy693;
+				if (yych <= 0xC1) goto yy325;
+				goto yy694;
+			} else {
+				if (yych == 0xE2) goto yy695;
+				goto yy325;
+			}
+		}
 	}
 yy511:
 	YYDEBUG(511, *YYCURSOR);
 	yyaccept = 10;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych == '.') goto yy690;
-		goto yy325;
+	if (yych <= 'A') {
+		if (yych <= '-') {
+			if (yych <= '\t') {
+				if (yych <= 0x08) goto yy325;
+				goto yy690;
+			} else {
+				if (yych == ' ') goto yy690;
+				goto yy325;
+			}
+		} else {
+			if (yych <= '9') {
+				if (yych <= '.') goto yy692;
+				if (yych <= '/') goto yy325;
+				goto yy700;
+			} else {
+				if (yych <= ':') goto yy692;
+				if (yych <= '@') goto yy325;
+				goto yy693;
+			}
+		}
 	} else {
-		if (yych <= '9') goto yy695;
-		if (yych <= ':') goto yy690;
-		goto yy325;
+		if (yych <= 'o') {
+			if (yych <= 'P') {
+				if (yych <= 'O') goto yy325;
+				goto yy693;
+			} else {
+				if (yych == 'a') goto yy693;
+				goto yy325;
+			}
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 'p') goto yy693;
+				if (yych <= 0xC1) goto yy325;
+				goto yy694;
+			} else {
+				if (yych == 0xE2) goto yy695;
+				goto yy325;
+			}
+		}
 	}
 yy512:
 	YYDEBUG(512, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy696;
+	if (yych <= '9') goto yy701;
 	goto yy59;
 yy513:
 	YYDEBUG(513, *YYCURSOR);
@@ -12765,13 +12892,13 @@ yy514:
 	if (yych <= 'A') {
 		if (yych == ')') goto yy115;
 		if (yych <= '@') goto yy20;
-		goto yy698;
+		goto yy703;
 	} else {
 		if (yych <= '`') {
 			if (yych <= 'Z') goto yy658;
 			goto yy20;
 		} else {
-			if (yych <= 'a') goto yy698;
+			if (yych <= 'a') goto yy703;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -12816,13 +12943,13 @@ yy516:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'A') goto yy698;
+			if (yych <= 'A') goto yy703;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= '`') goto yy20;
-			if (yych <= 'a') goto yy699;
+			if (yych <= 'a') goto yy704;
 			if (yych <= 'z') goto yy663;
 			goto yy20;
 		}
@@ -12842,7 +12969,7 @@ yy517:
 				goto yy115;
 			} else {
 				if (yych <= ',') goto yy295;
-				if (yych <= '-') goto yy700;
+				if (yych <= '-') goto yy705;
 				goto yy142;
 			}
 		}
@@ -12869,10 +12996,10 @@ yy518:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '@') {
 		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy701;
+			if (yych == '\t') goto yy706;
 			goto yy20;
 		} else {
-			if (yych <= ' ') goto yy703;
+			if (yych <= ' ') goto yy708;
 			if (yych == ')') goto yy115;
 			goto yy20;
 		}
@@ -12883,8 +13010,8 @@ yy518:
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		} else {
-			if (yych <= 0xC2) goto yy704;
-			if (yych == 0xE2) goto yy705;
+			if (yych <= 0xC2) goto yy709;
+			if (yych == 0xE2) goto yy710;
 			goto yy20;
 		}
 	}
@@ -12896,9 +13023,9 @@ yy519:
 		if (yych <= '(') {
 			if (yych <= '\t') {
 				if (yych <= 0x08) goto yy20;
-				goto yy701;
+				goto yy706;
 			} else {
-				if (yych == ' ') goto yy703;
+				if (yych == ' ') goto yy708;
 				goto yy20;
 			}
 		} else {
@@ -12923,9 +13050,9 @@ yy519:
 			if (yych <= 0xC2) {
 				if (yych <= 'z') goto yy663;
 				if (yych <= 0xC1) goto yy20;
-				goto yy704;
+				goto yy709;
 			} else {
-				if (yych == 0xE2) goto yy705;
+				if (yych == 0xE2) goto yy710;
 				goto yy20;
 			}
 		}
@@ -12963,7 +13090,7 @@ yy521:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'H') goto yy658;
-			goto yy706;
+			goto yy711;
 		}
 	} else {
 		if (yych <= 'h') {
@@ -12971,7 +13098,7 @@ yy521:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'i') goto yy706;
+			if (yych <= 'i') goto yy711;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13023,7 +13150,7 @@ yy523:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'I') goto yy706;
+			if (yych <= 'I') goto yy711;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13032,7 +13159,7 @@ yy523:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'i') goto yy707;
+				if (yych <= 'i') goto yy712;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13044,10 +13171,10 @@ yy524:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '@') {
 		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy701;
+			if (yych == '\t') goto yy706;
 			goto yy20;
 		} else {
-			if (yych <= ' ') goto yy701;
+			if (yych <= ' ') goto yy706;
 			if (yych == ')') goto yy115;
 			goto yy20;
 		}
@@ -13058,8 +13185,8 @@ yy524:
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		} else {
-			if (yych <= 0xC2) goto yy704;
-			if (yych == 0xE2) goto yy705;
+			if (yych <= 0xC2) goto yy709;
+			if (yych == 0xE2) goto yy710;
 			goto yy20;
 		}
 	}
@@ -13075,7 +13202,7 @@ yy525:
 	}
 yy526:
 	YYDEBUG(526, *YYCURSOR);
-#line 1204 "ext/date/lib/parse_date.re"
+#line 1205 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("noon");
 		TIMELIB_INIT;
@@ -13086,7 +13213,7 @@ yy526:
 		TIMELIB_DEINIT;
 		return TIMELIB_RELATIVE;
 	}
-#line 13090 "ext/date/lib/parse_date.c"
+#line 13217 "ext/date/lib/parse_date.c"
 yy527:
 	YYDEBUG(527, *YYCURSOR);
 	yyaccept = 2;
@@ -13095,9 +13222,9 @@ yy527:
 		if (yych <= '(') {
 			if (yych <= '\t') {
 				if (yych <= 0x08) goto yy20;
-				goto yy701;
+				goto yy706;
 			} else {
-				if (yych == ' ') goto yy701;
+				if (yych == ' ') goto yy706;
 				goto yy20;
 			}
 		} else {
@@ -13122,9 +13249,9 @@ yy527:
 			if (yych <= 0xC2) {
 				if (yych <= 'z') goto yy663;
 				if (yych <= 0xC1) goto yy20;
-				goto yy704;
+				goto yy709;
 			} else {
-				if (yych == 0xE2) goto yy705;
+				if (yych == 0xE2) goto yy710;
 				goto yy20;
 			}
 		}
@@ -13163,7 +13290,7 @@ yy529:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'A') goto yy658;
-			goto yy708;
+			goto yy713;
 		}
 	} else {
 		if (yych <= 'a') {
@@ -13171,7 +13298,7 @@ yy529:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'b') goto yy708;
+			if (yych <= 'b') goto yy713;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13192,7 +13319,7 @@ yy530:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'B') goto yy708;
+			if (yych <= 'B') goto yy713;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13201,7 +13328,7 @@ yy530:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'b') goto yy709;
+				if (yych <= 'b') goto yy714;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13217,7 +13344,7 @@ yy531:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'H') goto yy658;
-			goto yy710;
+			goto yy715;
 		}
 	} else {
 		if (yych <= 'h') {
@@ -13225,7 +13352,7 @@ yy531:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'i') goto yy710;
+			if (yych <= 'i') goto yy715;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13246,7 +13373,7 @@ yy532:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'I') goto yy710;
+			if (yych <= 'I') goto yy715;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13255,7 +13382,7 @@ yy532:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'i') goto yy711;
+				if (yych <= 'i') goto yy716;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13271,7 +13398,7 @@ yy533:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'Q') goto yy658;
-			goto yy712;
+			goto yy717;
 		}
 	} else {
 		if (yych <= 'q') {
@@ -13279,7 +13406,7 @@ yy533:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'r') goto yy712;
+			if (yych <= 'r') goto yy717;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13294,7 +13421,7 @@ yy534:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'M') goto yy658;
-			goto yy713;
+			goto yy718;
 		}
 	} else {
 		if (yych <= 'm') {
@@ -13302,7 +13429,7 @@ yy534:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'n') goto yy713;
+			if (yych <= 'n') goto yy718;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13336,7 +13463,7 @@ yy535:
 				if (yych <= '9') goto yy142;
 				goto yy295;
 			} else {
-				if (yych == 'E') goto yy714;
+				if (yych == 'E') goto yy719;
 				goto yy658;
 			}
 		} else {
@@ -13344,7 +13471,7 @@ yy535:
 				if (yych <= '`') goto yy295;
 				goto yy658;
 			} else {
-				if (yych <= 'e') goto yy714;
+				if (yych <= 'e') goto yy719;
 				if (yych <= 'z') goto yy658;
 				goto yy295;
 			}
@@ -13360,7 +13487,7 @@ yy536:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'M') goto yy658;
-			goto yy715;
+			goto yy720;
 		}
 	} else {
 		if (yych <= 'm') {
@@ -13368,7 +13495,7 @@ yy536:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'n') goto yy715;
+			if (yych <= 'n') goto yy720;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13389,7 +13516,7 @@ yy537:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'R') goto yy712;
+			if (yych <= 'R') goto yy717;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13398,7 +13525,7 @@ yy537:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'r') goto yy716;
+				if (yych <= 'r') goto yy721;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13420,7 +13547,7 @@ yy538:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'N') goto yy713;
+			if (yych <= 'N') goto yy718;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13429,7 +13556,7 @@ yy538:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'n') goto yy717;
+				if (yych <= 'n') goto yy722;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13464,7 +13591,7 @@ yy539:
 				if (yych <= '@') goto yy295;
 				goto yy658;
 			} else {
-				if (yych <= 'E') goto yy714;
+				if (yych <= 'E') goto yy719;
 				if (yych <= 'Z') goto yy658;
 				goto yy295;
 			}
@@ -13474,7 +13601,7 @@ yy539:
 				if (yych <= '`') goto yy295;
 				goto yy663;
 			} else {
-				if (yych <= 'e') goto yy718;
+				if (yych <= 'e') goto yy723;
 				if (yych <= 'z') goto yy663;
 				goto yy295;
 			}
@@ -13496,7 +13623,7 @@ yy540:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'N') goto yy715;
+			if (yych <= 'N') goto yy720;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13505,7 +13632,7 @@ yy540:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'n') goto yy719;
+				if (yych <= 'n') goto yy724;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13515,7 +13642,7 @@ yy541:
 	YYDEBUG(541, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy720;
+	if (yych <= '9') goto yy725;
 	goto yy59;
 yy542:
 	YYDEBUG(542, *YYCURSOR);
@@ -13550,7 +13677,7 @@ yy543:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'R') goto yy658;
-			goto yy712;
+			goto yy717;
 		}
 	} else {
 		if (yych <= 'r') {
@@ -13558,7 +13685,7 @@ yy543:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 's') goto yy712;
+			if (yych <= 's') goto yy717;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13573,7 +13700,7 @@ yy544:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'X') goto yy658;
-			goto yy721;
+			goto yy726;
 		}
 	} else {
 		if (yych <= 'x') {
@@ -13581,7 +13708,7 @@ yy544:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'y') goto yy721;
+			if (yych <= 'y') goto yy726;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13596,7 +13723,7 @@ yy545:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'Q') goto yy658;
-			goto yy723;
+			goto yy728;
 		}
 	} else {
 		if (yych <= 'q') {
@@ -13604,7 +13731,7 @@ yy545:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'r') goto yy723;
+			if (yych <= 'r') goto yy728;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13619,7 +13746,7 @@ yy546:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'C') goto yy658;
-			goto yy724;
+			goto yy729;
 		}
 	} else {
 		if (yych <= 'c') {
@@ -13627,7 +13754,7 @@ yy546:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'd') goto yy724;
+			if (yych <= 'd') goto yy729;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13642,7 +13769,7 @@ yy547:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'E') goto yy658;
-			goto yy715;
+			goto yy720;
 		}
 	} else {
 		if (yych <= 'e') {
@@ -13650,7 +13777,7 @@ yy547:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'f') goto yy715;
+			if (yych <= 'f') goto yy720;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13702,7 +13829,7 @@ yy549:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'S') goto yy712;
+			if (yych <= 'S') goto yy717;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13711,7 +13838,7 @@ yy549:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 's') goto yy716;
+				if (yych <= 's') goto yy721;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13733,7 +13860,7 @@ yy550:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'Y') goto yy721;
+			if (yych <= 'Y') goto yy726;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13742,7 +13869,7 @@ yy550:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'y') goto yy725;
+				if (yych <= 'y') goto yy730;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13764,7 +13891,7 @@ yy551:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'R') goto yy723;
+			if (yych <= 'R') goto yy728;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13773,7 +13900,7 @@ yy551:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'r') goto yy726;
+				if (yych <= 'r') goto yy731;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13795,7 +13922,7 @@ yy552:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'D') goto yy724;
+			if (yych <= 'D') goto yy729;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13804,7 +13931,7 @@ yy552:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'd') goto yy727;
+				if (yych <= 'd') goto yy732;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13826,7 +13953,7 @@ yy553:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'F') goto yy715;
+			if (yych <= 'F') goto yy720;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13835,7 +13962,7 @@ yy553:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'f') goto yy719;
+				if (yych <= 'f') goto yy724;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13876,7 +14003,7 @@ yy555:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'D') goto yy658;
-			goto yy728;
+			goto yy733;
 		}
 	} else {
 		if (yych <= 'd') {
@@ -13884,7 +14011,7 @@ yy555:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'e') goto yy728;
+			if (yych <= 'e') goto yy733;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13905,7 +14032,7 @@ yy556:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'E') goto yy728;
+			if (yych <= 'E') goto yy733;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13914,7 +14041,7 @@ yy556:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'e') goto yy729;
+				if (yych <= 'e') goto yy734;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -13930,7 +14057,7 @@ yy557:
 		} else {
 			if (yych <= '@') goto yy20;
 			if (yych <= 'D') goto yy658;
-			goto yy730;
+			goto yy735;
 		}
 	} else {
 		if (yych <= 'd') {
@@ -13938,7 +14065,7 @@ yy557:
 			if (yych <= '`') goto yy20;
 			goto yy658;
 		} else {
-			if (yych <= 'e') goto yy730;
+			if (yych <= 'e') goto yy735;
 			if (yych <= 'z') goto yy658;
 			goto yy20;
 		}
@@ -13959,7 +14086,7 @@ yy558:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'E') goto yy730;
+			if (yych <= 'E') goto yy735;
 			if (yych <= 'Z') goto yy658;
 			if (yych <= '^') goto yy20;
 			goto yy297;
@@ -13968,7 +14095,7 @@ yy558:
 				if (yych <= '`') goto yy20;
 				goto yy663;
 			} else {
-				if (yych <= 'e') goto yy731;
+				if (yych <= 'e') goto yy736;
 				if (yych <= 'z') goto yy663;
 				goto yy20;
 			}
@@ -14009,12 +14136,12 @@ yy561:
 				}
 			} else {
 				if (yych <= '/') {
-					if (yych <= '-') goto yy732;
+					if (yych <= '-') goto yy737;
 					goto yy20;
 				} else {
-					if (yych <= '5') goto yy733;
-					if (yych <= '6') goto yy734;
-					goto yy735;
+					if (yych <= '5') goto yy738;
+					if (yych <= '6') goto yy739;
+					goto yy740;
 				}
 			}
 		} else {
@@ -14084,9 +14211,9 @@ yy562:
 	YYDEBUG(562, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy732;
+		if (yych == '-') goto yy737;
 		if (yych <= '/') goto yy196;
-		goto yy735;
+		goto yy740;
 	} else {
 		if (yych <= 0xC2) {
 			if (yych <= 0xC1) goto yy196;
@@ -14100,19 +14227,19 @@ yy563:
 	YYDEBUG(563, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy20;
-	if (yych <= '9') goto yy736;
+	if (yych <= '9') goto yy741;
 	goto yy20;
 yy564:
 	YYDEBUG(564, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy737;
+	if (yych <= '9') goto yy742;
 	goto yy59;
 yy565:
 	YYDEBUG(565, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy738;
+	if (yych <= '9') goto yy743;
 	goto yy59;
 yy566:
 	YYDEBUG(566, *YYCURSOR);
@@ -14120,19 +14247,19 @@ yy566:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '/') goto yy567;
-		if (yych <= '9') goto yy740;
-		if (yych >= 'n') goto yy741;
+		if (yych <= '9') goto yy745;
+		if (yych >= 'n') goto yy746;
 	} else {
 		if (yych <= 'r') {
-			if (yych >= 'r') goto yy741;
+			if (yych >= 'r') goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 		}
 	}
 yy567:
 	YYDEBUG(567, *YYCURSOR);
-#line 1566 "ext/date/lib/parse_date.re"
+#line 1567 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("gnudateshort");
@@ -14145,7 +14272,7 @@ yy567:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_DATE;
 	}
-#line 14149 "ext/date/lib/parse_date.c"
+#line 14276 "ext/date/lib/parse_date.c"
 yy568:
 	YYDEBUG(568, *YYCURSOR);
 	yyaccept = 15;
@@ -14153,19 +14280,19 @@ yy568:
 	if (yych <= 'n') {
 		if (yych <= '1') {
 			if (yych <= '/') goto yy567;
-			goto yy740;
+			goto yy745;
 		} else {
-			if (yych <= '9') goto yy737;
+			if (yych <= '9') goto yy742;
 			if (yych <= 'm') goto yy567;
-			goto yy741;
+			goto yy746;
 		}
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
-			goto yy741;
+			goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
@@ -14175,16 +14302,16 @@ yy569:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '/') goto yy567;
-		if (yych <= '9') goto yy737;
+		if (yych <= '9') goto yy742;
 		if (yych <= 'm') goto yy567;
-		goto yy741;
+		goto yy746;
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
-			goto yy741;
+			goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
@@ -14192,35 +14319,35 @@ yy570:
 	YYDEBUG(570, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy745;
+	if (yych <= '9') goto yy750;
 	goto yy177;
 yy571:
 	YYDEBUG(571, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
-		if (yych == '.') goto yy744;
+		if (yych == '.') goto yy749;
 		goto yy177;
 	} else {
-		if (yych <= '0') goto yy745;
-		if (yych <= '9') goto yy738;
+		if (yych <= '0') goto yy750;
+		if (yych <= '9') goto yy743;
 		goto yy177;
 	}
 yy572:
 	YYDEBUG(572, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy738;
+	if (yych <= '9') goto yy743;
 	goto yy177;
 yy573:
 	YYDEBUG(573, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	if (yych <= '/') goto yy177;
 	if (yych <= '9') goto yy575;
 	goto yy177;
@@ -14228,19 +14355,19 @@ yy574:
 	YYDEBUG(574, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	if (yych != '0') goto yy177;
 yy575:
 	YYDEBUG(575, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	goto yy177;
 yy576:
 	YYDEBUG(576, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy224;
-	if (yych <= '9') goto yy746;
+	if (yych <= '9') goto yy751;
 	goto yy224;
 yy577:
 	YYDEBUG(577, *YYCURSOR);
@@ -14251,13 +14378,13 @@ yy577:
 yy578:
 	YYDEBUG(578, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '/') goto yy747;
+	if (yych == '/') goto yy752;
 	goto yy59;
 yy579:
 	YYDEBUG(579, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'S') {
-		if (yych == '/') goto yy747;
+		if (yych == '/') goto yy752;
 		goto yy59;
 	} else {
 		if (yych <= 'T') goto yy578;
@@ -14268,7 +14395,7 @@ yy580:
 	YYDEBUG(580, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= ',') goto yy59;
-	if (yych <= '-') goto yy748;
+	if (yych <= '-') goto yy753;
 	if (yych <= '.') goto yy396;
 	goto yy59;
 yy581:
@@ -14301,7 +14428,7 @@ yy584:
 				} else {
 					if (yych <= ' ') goto yy583;
 					if (yych <= ',') goto yy59;
-					goto yy749;
+					goto yy754;
 				}
 			} else {
 				if (yych <= 'C') {
@@ -14387,58 +14514,58 @@ yy585:
 	YYDEBUG(585, *YYCURSOR);
 	yych = *++YYCURSOR;
 	switch (yych) {
-	case '0':	goto yy751;
-	case '1':	goto yy753;
-	case '2':	goto yy754;
-	case '3':	goto yy755;
+	case '0':	goto yy756;
+	case '1':	goto yy758;
+	case '2':	goto yy759;
+	case '3':	goto yy760;
 	case '4':
 	case '5':
 	case '6':
 	case '7':
 	case '8':
-	case '9':	goto yy756;
+	case '9':	goto yy761;
 	case 'A':
-	case 'a':	goto yy757;
+	case 'a':	goto yy762;
 	case 'D':
-	case 'd':	goto yy758;
+	case 'd':	goto yy763;
 	case 'F':
-	case 'f':	goto yy759;
+	case 'f':	goto yy764;
 	case 'J':
-	case 'j':	goto yy760;
+	case 'j':	goto yy765;
 	case 'M':
-	case 'm':	goto yy761;
+	case 'm':	goto yy766;
 	case 'N':
-	case 'n':	goto yy762;
+	case 'n':	goto yy767;
 	case 'O':
-	case 'o':	goto yy763;
+	case 'o':	goto yy768;
 	case 'S':
-	case 's':	goto yy764;
-	case 'W':	goto yy765;
-	default:	goto yy750;
+	case 's':	goto yy769;
+	case 'W':	goto yy770;
+	default:	goto yy755;
 	}
 yy586:
 	YYDEBUG(586, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy750;
-	if (yych <= '0') goto yy766;
-	if (yych <= '2') goto yy767;
-	if (yych <= '3') goto yy768;
-	goto yy750;
+	if (yych <= '/') goto yy755;
+	if (yych <= '0') goto yy771;
+	if (yych <= '2') goto yy772;
+	if (yych <= '3') goto yy773;
+	goto yy755;
 yy587:
 	YYDEBUG(587, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '0') goto yy773;
-	if (yych <= '1') goto yy774;
-	if (yych <= '9') goto yy775;
+	if (yych <= '0') goto yy778;
+	if (yych <= '1') goto yy779;
+	if (yych <= '9') goto yy780;
 	goto yy59;
 yy588:
 	YYDEBUG(588, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '0') goto yy776;
-		if (yych <= '9') goto yy778;
+		if (yych <= '0') goto yy781;
+		if (yych <= '9') goto yy783;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14450,8 +14577,8 @@ yy589:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '2') goto yy778;
-		if (yych <= '9') goto yy779;
+		if (yych <= '2') goto yy783;
+		if (yych <= '9') goto yy784;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14463,7 +14590,7 @@ yy590:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy779;
+		if (yych <= '9') goto yy784;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14475,9 +14602,9 @@ yy591:
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
 		if (yych <= '/') goto yy196;
-		if (yych <= '5') goto yy779;
-		if (yych <= '6') goto yy780;
-		goto yy781;
+		if (yych <= '5') goto yy784;
+		if (yych <= '6') goto yy785;
+		goto yy786;
 	} else {
 		if (yych <= 0xC2) {
 			if (yych <= 0xC1) goto yy196;
@@ -14492,7 +14619,7 @@ yy592:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy781;
+		if (yych <= '9') goto yy786;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14504,8 +14631,8 @@ yy593:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '0') goto yy781;
-		if (yych <= '9') goto yy782;
+		if (yych <= '0') goto yy786;
+		if (yych <= '9') goto yy787;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14517,7 +14644,7 @@ yy594:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy782;
+		if (yych <= '9') goto yy787;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14528,22 +14655,22 @@ yy595:
 	YYDEBUG(595, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '0') goto yy783;
-	if (yych <= '1') goto yy784;
+	if (yych <= '0') goto yy788;
+	if (yych <= '1') goto yy789;
 	goto yy59;
 yy596:
 	YYDEBUG(596, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'U') {
-		if (yych == 'P') goto yy785;
+		if (yych == 'P') goto yy790;
 		if (yych <= 'T') goto yy59;
-		goto yy786;
+		goto yy791;
 	} else {
 		if (yych <= 'p') {
 			if (yych <= 'o') goto yy59;
-			goto yy785;
+			goto yy790;
 		} else {
-			if (yych == 'u') goto yy786;
+			if (yych == 'u') goto yy791;
 			goto yy59;
 		}
 	}
@@ -14553,13 +14680,13 @@ yy597:
 	if (yych <= 'E') {
 		if (yych == 'A') goto yy242;
 		if (yych <= 'D') goto yy59;
-		goto yy787;
+		goto yy792;
 	} else {
 		if (yych <= 'a') {
 			if (yych <= '`') goto yy59;
 			goto yy242;
 		} else {
-			if (yych == 'e') goto yy787;
+			if (yych == 'e') goto yy792;
 			goto yy59;
 		}
 	}
@@ -14568,7 +14695,7 @@ yy598:
 	yych = *++YYCURSOR;
 	if (yych <= 'R') {
 		if (yych <= 'N') {
-			if (yych == 'E') goto yy788;
+			if (yych == 'E') goto yy793;
 			goto yy59;
 		} else {
 			if (yych <= 'O') goto yy245;
@@ -14577,7 +14704,7 @@ yy598:
 		}
 	} else {
 		if (yych <= 'n') {
-			if (yych == 'e') goto yy788;
+			if (yych == 'e') goto yy793;
 			goto yy59;
 		} else {
 			if (yych <= 'o') goto yy245;
@@ -14589,14 +14716,14 @@ yy599:
 	YYDEBUG(599, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'U') {
-		if (yych == 'I') goto yy789;
+		if (yych == 'I') goto yy794;
 	} else {
 		if (yych == 'W') goto yy600;
-		if (yych <= 'X') goto yy790;
+		if (yych <= 'X') goto yy795;
 	}
 yy600:
 	YYDEBUG(600, *YYCURSOR);
-#line 1635 "ext/date/lib/parse_date.re"
+#line 1636 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("datenodayrev");
@@ -14609,20 +14736,20 @@ yy600:
 		TIMELIB_DEINIT;
 		return TIMELIB_DATE_NO_DAY;
 	}
-#line 14613 "ext/date/lib/parse_date.c"
+#line 14740 "ext/date/lib/parse_date.c"
 yy601:
 	YYDEBUG(601, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'U') {
-		if (yych == 'A') goto yy791;
+		if (yych == 'A') goto yy796;
 		if (yych <= 'T') goto yy59;
-		goto yy792;
+		goto yy797;
 	} else {
 		if (yych <= 'a') {
 			if (yych <= '`') goto yy59;
-			goto yy791;
+			goto yy796;
 		} else {
-			if (yych == 'u') goto yy792;
+			if (yych == 'u') goto yy797;
 			goto yy59;
 		}
 	}
@@ -14631,7 +14758,7 @@ yy602:
 	yych = *++YYCURSOR;
 	if (yych <= 'S') {
 		if (yych <= 'I') {
-			if (yych == 'A') goto yy793;
+			if (yych == 'A') goto yy798;
 			if (yych <= 'H') goto yy59;
 			goto yy257;
 		} else {
@@ -14641,7 +14768,7 @@ yy602:
 		}
 	} else {
 		if (yych <= 'i') {
-			if (yych == 'a') goto yy793;
+			if (yych == 'a') goto yy798;
 			if (yych <= 'h') goto yy59;
 			goto yy257;
 		} else {
@@ -14657,14 +14784,14 @@ yy602:
 yy603:
 	YYDEBUG(603, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'O') goto yy794;
-	if (yych == 'o') goto yy794;
+	if (yych == 'O') goto yy799;
+	if (yych == 'o') goto yy799;
 	goto yy59;
 yy604:
 	YYDEBUG(604, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy795;
-	if (yych == 'c') goto yy795;
+	if (yych == 'C') goto yy800;
+	if (yych == 'c') goto yy800;
 	goto yy59;
 yy605:
 	YYDEBUG(605, *YYCURSOR);
@@ -14674,7 +14801,7 @@ yy605:
 			if (yych == 'A') goto yy263;
 			goto yy59;
 		} else {
-			if (yych <= 'E') goto yy796;
+			if (yych <= 'E') goto yy801;
 			if (yych <= 'T') goto yy59;
 			goto yy265;
 		}
@@ -14683,7 +14810,7 @@ yy605:
 			if (yych == 'a') goto yy263;
 			goto yy59;
 		} else {
-			if (yych <= 'e') goto yy796;
+			if (yych <= 'e') goto yy801;
 			if (yych == 'u') goto yy265;
 			goto yy59;
 		}
@@ -14698,9 +14825,9 @@ yy607:
 	yych = *++YYCURSOR;
 	if (yych <= '5') {
 		if (yych <= '/') goto yy59;
-		if (yych <= '0') goto yy797;
-		if (yych <= '4') goto yy798;
-		goto yy799;
+		if (yych <= '0') goto yy802;
+		if (yych <= '4') goto yy803;
+		goto yy804;
 	} else {
 		if (yych <= 'E') {
 			if (yych <= 'D') goto yy59;
@@ -14713,15 +14840,15 @@ yy607:
 yy608:
 	YYDEBUG(608, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'I') goto yy789;
+	if (yych == 'I') goto yy794;
 	goto yy600;
 yy609:
 	YYDEBUG(609, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '0') goto yy800;
-		if (yych <= '9') goto yy801;
+		if (yych <= '0') goto yy805;
+		if (yych <= '9') goto yy806;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14733,8 +14860,8 @@ yy610:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '2') goto yy801;
-		if (yych <= '9') goto yy802;
+		if (yych <= '2') goto yy806;
+		if (yych <= '9') goto yy807;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14746,7 +14873,7 @@ yy611:
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy802;
+		if (yych <= '9') goto yy807;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
@@ -14758,9 +14885,9 @@ yy612:
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
 		if (yych <= '/') goto yy196;
-		if (yych <= '5') goto yy802;
-		if (yych <= '6') goto yy803;
-		goto yy782;
+		if (yych <= '5') goto yy807;
+		if (yych <= '6') goto yy808;
+		goto yy787;
 	} else {
 		if (yych <= 0xC2) {
 			if (yych <= 0xC1) goto yy196;
@@ -14779,8 +14906,8 @@ yy613:
 yy614:
 	YYDEBUG(614, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy804;
-	if (yych == 's') goto yy804;
+	if (yych == 'S') goto yy809;
+	if (yych == 's') goto yy809;
 	goto yy59;
 yy615:
 	YYDEBUG(615, *YYCURSOR);
@@ -14802,15 +14929,15 @@ yy618:
 	YYDEBUG(618, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'N') {
-		if (yych == 'H') goto yy805;
+		if (yych == 'H') goto yy810;
 		if (yych <= 'M') goto yy59;
-		goto yy806;
+		goto yy811;
 	} else {
 		if (yych <= 'h') {
 			if (yych <= 'g') goto yy59;
-			goto yy805;
+			goto yy810;
 		} else {
-			if (yych == 'n') goto yy806;
+			if (yych == 'n') goto yy811;
 			goto yy59;
 		}
 	}
@@ -14818,13 +14945,13 @@ yy619:
 	YYDEBUG(619, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy251;
-	if (yych <= '9') goto yy807;
+	if (yych <= '9') goto yy812;
 	goto yy251;
 yy620:
 	YYDEBUG(620, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy808;
-	if (yych == 'a') goto yy808;
+	if (yych == 'A') goto yy813;
+	if (yych == 'a') goto yy813;
 	goto yy59;
 yy621:
 	YYDEBUG(621, *YYCURSOR);
@@ -14835,20 +14962,20 @@ yy621:
 yy622:
 	YYDEBUG(622, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'O') goto yy809;
-	if (yych == 'o') goto yy809;
+	if (yych == 'O') goto yy814;
+	if (yych == 'o') goto yy814;
 	goto yy59;
 yy623:
 	YYDEBUG(623, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'I') goto yy809;
-	if (yych == 'i') goto yy809;
+	if (yych == 'I') goto yy814;
+	if (yych == 'i') goto yy814;
 	goto yy59;
 yy624:
 	YYDEBUG(624, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy810;
-	if (yych == 't') goto yy810;
+	if (yych == 'T') goto yy815;
+	if (yych == 't') goto yy815;
 	goto yy59;
 yy625:
 	YYDEBUG(625, *YYCURSOR);
@@ -14859,8 +14986,8 @@ yy625:
 yy626:
 	YYDEBUG(626, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'B') goto yy811;
-	if (yych == 'b') goto yy811;
+	if (yych == 'B') goto yy816;
+	if (yych == 'b') goto yy816;
 	goto yy59;
 yy627:
 	YYDEBUG(627, *YYCURSOR);
@@ -14871,8 +14998,8 @@ yy627:
 yy628:
 	YYDEBUG(628, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy812;
-	if (yych == 'n') goto yy812;
+	if (yych == 'N') goto yy817;
+	if (yych == 'n') goto yy817;
 	goto yy59;
 yy629:
 	YYDEBUG(629, *YYCURSOR);
@@ -14933,20 +15060,20 @@ yy636:
 	YYDEBUG(636, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy813;
+	if (yych <= '9') goto yy818;
 	goto yy177;
 yy637:
 	YYDEBUG(637, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
-		if (yych == '.') goto yy744;
+		if (yych == '.') goto yy749;
 		goto yy177;
 	} else {
-		if (yych <= '0') goto yy813;
-		if (yych <= '9') goto yy738;
+		if (yych <= '0') goto yy818;
+		if (yych <= '9') goto yy743;
 		goto yy177;
 	}
 yy638:
@@ -14979,94 +15106,94 @@ yy640:
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0xA0) goto yy814;
+	if (yych == 0xA0) goto yy819;
 	goto yy59;
 yy641:
 	YYDEBUG(641, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0x80) goto yy815;
+	if (yych == 0x80) goto yy820;
 	goto yy59;
 yy642:
 	YYDEBUG(642, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
+	if (yych == '.') goto yy749;
 	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy816;
+	if (yych <= '9') goto yy821;
 	goto yy177;
 yy643:
 	YYDEBUG(643, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
-	if (yych == '0') goto yy816;
+	if (yych == '.') goto yy749;
+	if (yych == '0') goto yy821;
 	goto yy177;
 yy644:
 	YYDEBUG(644, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy817;
-	if (yych <= '6') goto yy818;
+	if (yych <= '5') goto yy822;
+	if (yych <= '6') goto yy823;
 	if (yych <= '9') goto yy575;
 	goto yy59;
 yy645:
 	YYDEBUG(645, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy819;
-	if (yych <= '3') goto yy820;
-	if (yych <= '9') goto yy821;
+	if (yych <= '2') goto yy824;
+	if (yych <= '3') goto yy825;
+	if (yych <= '9') goto yy826;
 	goto yy59;
 yy646:
 	YYDEBUG(646, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy822;
+	if (yych == '-') goto yy827;
 	goto yy59;
 yy647:
 	YYDEBUG(647, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy823;
-	if (yych == 'r') goto yy823;
+	if (yych == 'R') goto yy828;
+	if (yych == 'r') goto yy828;
 	goto yy59;
 yy648:
 	YYDEBUG(648, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'G') goto yy823;
-	if (yych == 'g') goto yy823;
+	if (yych == 'G') goto yy828;
+	if (yych == 'g') goto yy828;
 	goto yy59;
 yy649:
 	YYDEBUG(649, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy823;
-	if (yych == 'c') goto yy823;
+	if (yych == 'C') goto yy828;
+	if (yych == 'c') goto yy828;
 	goto yy59;
 yy650:
 	YYDEBUG(650, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'B') goto yy823;
-	if (yych == 'b') goto yy823;
+	if (yych == 'B') goto yy828;
+	if (yych == 'b') goto yy828;
 	goto yy59;
 yy651:
 	YYDEBUG(651, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy823;
-	if (yych == 'n') goto yy823;
+	if (yych == 'N') goto yy828;
+	if (yych == 'n') goto yy828;
 	goto yy59;
 yy652:
 	YYDEBUG(652, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'N') {
-		if (yych == 'L') goto yy823;
+		if (yych == 'L') goto yy828;
 		if (yych <= 'M') goto yy59;
-		goto yy823;
+		goto yy828;
 	} else {
 		if (yych <= 'l') {
 			if (yych <= 'k') goto yy59;
-			goto yy823;
+			goto yy828;
 		} else {
-			if (yych == 'n') goto yy823;
+			if (yych == 'n') goto yy828;
 			goto yy59;
 		}
 	}
@@ -15074,41 +15201,41 @@ yy653:
 	YYDEBUG(653, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'Y') {
-		if (yych == 'R') goto yy823;
+		if (yych == 'R') goto yy828;
 		if (yych <= 'X') goto yy59;
-		goto yy823;
+		goto yy828;
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy59;
-			goto yy823;
+			goto yy828;
 		} else {
-			if (yych == 'y') goto yy823;
+			if (yych == 'y') goto yy828;
 			goto yy59;
 		}
 	}
 yy654:
 	YYDEBUG(654, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'V') goto yy823;
-	if (yych == 'v') goto yy823;
+	if (yych == 'V') goto yy828;
+	if (yych == 'v') goto yy828;
 	goto yy59;
 yy655:
 	YYDEBUG(655, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy823;
-	if (yych == 't') goto yy823;
+	if (yych == 'T') goto yy828;
+	if (yych == 't') goto yy828;
 	goto yy59;
 yy656:
 	YYDEBUG(656, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'P') goto yy824;
-	if (yych == 'p') goto yy824;
+	if (yych == 'P') goto yy829;
+	if (yych == 'p') goto yy829;
 	goto yy59;
 yy657:
 	YYDEBUG(657, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy290;
-	if (yych <= '9') goto yy825;
+	if (yych <= '9') goto yy830;
 	goto yy290;
 yy658:
 	YYDEBUG(658, *YYCURSOR);
@@ -15117,9 +15244,9 @@ yy658:
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'Z') goto yy826;
+		if (yych <= 'Z') goto yy831;
 		if (yych <= '`') goto yy20;
-		if (yych <= 'z') goto yy826;
+		if (yych <= 'z') goto yy831;
 		goto yy20;
 	}
 yy659:
@@ -15142,7 +15269,7 @@ yy659:
 			} else {
 				if (yych <= '.') goto yy326;
 				if (yych <= '/') goto yy59;
-				goto yy827;
+				goto yy832;
 			}
 		}
 	} else {
@@ -15186,7 +15313,7 @@ yy660:
 			} else {
 				if (yych <= '.') goto yy326;
 				if (yych <= '/') goto yy59;
-				goto yy827;
+				goto yy832;
 			}
 		}
 	} else {
@@ -15230,9 +15357,9 @@ yy661:
 			if (yych <= '9') goto yy142;
 			goto yy295;
 		} else {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy295;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'z') goto yy831;
 			goto yy295;
 		}
 	}
@@ -15245,17 +15372,17 @@ yy662:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'S') goto yy826;
-			goto yy828;
+			if (yych <= 'S') goto yy831;
+			goto yy833;
 		}
 	} else {
 		if (yych <= 's') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 't') goto yy828;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 't') goto yy833;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15274,12 +15401,12 @@ yy663:
 	} else {
 		if (yych <= '^') {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			goto yy20;
 		} else {
 			if (yych <= '_') goto yy297;
 			if (yych <= '`') goto yy20;
-			if (yych <= 'z') goto yy829;
+			if (yych <= 'z') goto yy834;
 			goto yy20;
 		}
 	}
@@ -15298,7 +15425,7 @@ yy664:
 				goto yy115;
 			} else {
 				if (yych <= ',') goto yy295;
-				if (yych <= '-') goto yy700;
+				if (yych <= '-') goto yy705;
 				goto yy142;
 			}
 		}
@@ -15307,14 +15434,14 @@ yy664:
 			if (yych <= '/') goto yy297;
 			if (yych <= '9') goto yy142;
 			if (yych <= '@') goto yy295;
-			goto yy826;
+			goto yy831;
 		} else {
 			if (yych <= '_') {
 				if (yych <= '^') goto yy295;
 				goto yy297;
 			} else {
 				if (yych <= '`') goto yy295;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'z') goto yy834;
 				goto yy295;
 			}
 		}
@@ -15331,21 +15458,21 @@ yy665:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'T') goto yy828;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'T') goto yy833;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 's') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 't') goto yy830;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 't') goto yy835;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
@@ -15353,8 +15480,8 @@ yy665:
 yy666:
 	YYDEBUG(666, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'O') goto yy831;
-	if (yych == 'o') goto yy831;
+	if (yych == 'O') goto yy836;
+	if (yych == 'o') goto yy836;
 	goto yy59;
 yy667:
 	YYDEBUG(667, *YYCURSOR);
@@ -15365,17 +15492,17 @@ yy667:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'A') goto yy826;
-			goto yy832;
+			if (yych <= 'A') goto yy831;
+			goto yy837;
 		}
 	} else {
 		if (yych <= 'a') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'b') goto yy832;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'b') goto yy837;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15391,21 +15518,21 @@ yy668:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'B') goto yy832;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'B') goto yy837;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'a') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'b') goto yy833;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'b') goto yy838;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
@@ -15416,34 +15543,34 @@ yy669:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'H') {
 		if (yych <= ' ') {
-			if (yych == '\t') goto yy834;
+			if (yych == '\t') goto yy839;
 			if (yych <= 0x1F) goto yy20;
-			goto yy834;
+			goto yy839;
 		} else {
 			if (yych <= ')') {
 				if (yych <= '(') goto yy20;
 				goto yy115;
 			} else {
 				if (yych <= '@') goto yy20;
-				if (yych <= 'G') goto yy826;
-				goto yy836;
+				if (yych <= 'G') goto yy831;
+				goto yy841;
 			}
 		}
 	} else {
 		if (yych <= 'z') {
 			if (yych <= '`') {
-				if (yych <= 'Z') goto yy826;
+				if (yych <= 'Z') goto yy831;
 				goto yy20;
 			} else {
-				if (yych == 'h') goto yy836;
-				goto yy826;
+				if (yych == 'h') goto yy841;
+				goto yy831;
 			}
 		} else {
 			if (yych <= 0xC2) {
 				if (yych <= 0xC1) goto yy20;
-				goto yy837;
+				goto yy842;
 			} else {
-				if (yych == 0xE2) goto yy838;
+				if (yych == 0xE2) goto yy843;
 				goto yy20;
 			}
 		}
@@ -15457,17 +15584,17 @@ yy670:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'M') goto yy826;
-			goto yy839;
+			if (yych <= 'M') goto yy831;
+			goto yy844;
 		}
 	} else {
 		if (yych <= 'm') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'n') goto yy839;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'n') goto yy844;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15478,10 +15605,10 @@ yy671:
 	if (yych <= 'G') {
 		if (yych <= ')') {
 			if (yych <= 0x1F) {
-				if (yych == '\t') goto yy834;
+				if (yych == '\t') goto yy839;
 				goto yy20;
 			} else {
-				if (yych <= ' ') goto yy834;
+				if (yych <= ' ') goto yy839;
 				if (yych <= '(') goto yy20;
 				goto yy115;
 			}
@@ -15492,28 +15619,28 @@ yy671:
 			} else {
 				if (yych <= '/') goto yy297;
 				if (yych <= '@') goto yy20;
-				goto yy826;
+				goto yy831;
 			}
 		}
 	} else {
 		if (yych <= 'g') {
 			if (yych <= '^') {
-				if (yych <= 'H') goto yy836;
-				if (yych <= 'Z') goto yy826;
+				if (yych <= 'H') goto yy841;
+				if (yych <= 'Z') goto yy831;
 				goto yy20;
 			} else {
 				if (yych <= '_') goto yy297;
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			}
 		} else {
 			if (yych <= 0xC1) {
-				if (yych <= 'h') goto yy840;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'h') goto yy845;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			} else {
-				if (yych <= 0xC2) goto yy837;
-				if (yych == 0xE2) goto yy838;
+				if (yych <= 0xC2) goto yy842;
+				if (yych == 0xE2) goto yy843;
 				goto yy20;
 			}
 		}
@@ -15530,21 +15657,21 @@ yy672:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'N') goto yy839;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'N') goto yy844;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'm') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'n') goto yy841;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'n') goto yy846;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
@@ -15555,14 +15682,14 @@ yy673:
 	if (yych <= 'A') {
 		if (yych == ')') goto yy115;
 		if (yych <= '@') goto yy20;
-		goto yy842;
+		goto yy847;
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			goto yy20;
 		} else {
-			if (yych <= 'a') goto yy842;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'a') goto yy847;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15572,22 +15699,22 @@ yy674:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '@') {
 		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy834;
+			if (yych == '\t') goto yy839;
 			goto yy20;
 		} else {
-			if (yych <= ' ') goto yy834;
+			if (yych <= ' ') goto yy839;
 			if (yych == ')') goto yy115;
 			goto yy20;
 		}
 	} else {
 		if (yych <= 0xC1) {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		} else {
-			if (yych <= 0xC2) goto yy837;
-			if (yych == 0xE2) goto yy838;
+			if (yych <= 0xC2) goto yy842;
+			if (yych == 0xE2) goto yy843;
 			goto yy20;
 		}
 	}
@@ -15597,22 +15724,22 @@ yy675:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '@') {
 		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy834;
+			if (yych == '\t') goto yy839;
 			goto yy20;
 		} else {
-			if (yych <= ' ') goto yy843;
+			if (yych <= ' ') goto yy848;
 			if (yych == ')') goto yy115;
 			goto yy20;
 		}
 	} else {
 		if (yych <= 0xC1) {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		} else {
-			if (yych <= 0xC2) goto yy837;
-			if (yych == 0xE2) goto yy838;
+			if (yych <= 0xC2) goto yy842;
+			if (yych == 0xE2) goto yy843;
 			goto yy20;
 		}
 	}
@@ -15625,17 +15752,17 @@ yy676:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'G') goto yy826;
-			goto yy836;
+			if (yych <= 'G') goto yy831;
+			goto yy841;
 		}
 	} else {
 		if (yych <= 'g') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'h') goto yy836;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'h') goto yy841;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15648,17 +15775,17 @@ yy677:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'X') goto yy826;
-			goto yy844;
+			if (yych <= 'X') goto yy831;
+			goto yy849;
 		}
 	} else {
 		if (yych <= 'x') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'y') goto yy844;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'y') goto yy849;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15673,10 +15800,10 @@ yy678:
 	} else {
 		if (yych <= 'Z') {
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
 			if (yych <= '`') goto yy20;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
@@ -15695,14 +15822,14 @@ yy679:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'A') goto yy842;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'A') goto yy847;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= '`') goto yy20;
-			if (yych <= 'a') goto yy845;
-			if (yych <= 'z') goto yy829;
+			if (yych <= 'a') goto yy850;
+			if (yych <= 'z') goto yy834;
 			goto yy20;
 		}
 	}
@@ -15714,9 +15841,9 @@ yy680:
 		if (yych <= '(') {
 			if (yych <= '\t') {
 				if (yych <= 0x08) goto yy20;
-				goto yy834;
+				goto yy839;
 			} else {
-				if (yych == ' ') goto yy834;
+				if (yych == ' ') goto yy839;
 				goto yy20;
 			}
 		} else {
@@ -15732,18 +15859,18 @@ yy680:
 		if (yych <= '`') {
 			if (yych <= 'Z') {
 				if (yych <= '@') goto yy20;
-				goto yy826;
+				goto yy831;
 			} else {
 				if (yych == '_') goto yy297;
 				goto yy20;
 			}
 		} else {
 			if (yych <= 0xC2) {
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'z') goto yy834;
 				if (yych <= 0xC1) goto yy20;
-				goto yy837;
+				goto yy842;
 			} else {
-				if (yych == 0xE2) goto yy838;
+				if (yych == 0xE2) goto yy843;
 				goto yy20;
 			}
 		}
@@ -15756,9 +15883,9 @@ yy681:
 		if (yych <= '(') {
 			if (yych <= '\t') {
 				if (yych <= 0x08) goto yy20;
-				goto yy834;
+				goto yy839;
 			} else {
-				if (yych == ' ') goto yy843;
+				if (yych == ' ') goto yy848;
 				goto yy20;
 			}
 		} else {
@@ -15774,18 +15901,18 @@ yy681:
 		if (yych <= '`') {
 			if (yych <= 'Z') {
 				if (yych <= '@') goto yy20;
-				goto yy826;
+				goto yy831;
 			} else {
 				if (yych == '_') goto yy297;
 				goto yy20;
 			}
 		} else {
 			if (yych <= 0xC2) {
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'z') goto yy834;
 				if (yych <= 0xC1) goto yy20;
-				goto yy837;
+				goto yy842;
 			} else {
-				if (yych == 0xE2) goto yy838;
+				if (yych == 0xE2) goto yy843;
 				goto yy20;
 			}
 		}
@@ -15802,21 +15929,21 @@ yy682:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'H') goto yy836;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'H') goto yy841;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'g') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'h') goto yy840;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'h') goto yy845;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
@@ -15833,21 +15960,21 @@ yy683:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'Y') goto yy844;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Y') goto yy849;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'x') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'y') goto yy846;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'y') goto yy851;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
@@ -15869,12 +15996,12 @@ yy684:
 		if (yych <= '^') {
 			if (yych <= '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			goto yy20;
 		} else {
 			if (yych <= '_') goto yy297;
 			if (yych <= '`') goto yy20;
-			if (yych <= 'z') goto yy829;
+			if (yych <= 'z') goto yy834;
 			goto yy20;
 		}
 	}
@@ -15883,7 +16010,7 @@ yy685:
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') goto yy20;
-	if (yych <= '9') goto yy847;
+	if (yych <= '9') goto yy852;
 	if (yych <= ':') goto yy203;
 	goto yy20;
 yy686:
@@ -15892,7 +16019,7 @@ yy686:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '5') {
 		if (yych <= '/') goto yy20;
-		if (yych <= '4') goto yy847;
+		if (yych <= '4') goto yy852;
 		goto yy394;
 	} else {
 		if (yych <= '9') goto yy115;
@@ -15912,8 +16039,8 @@ yy688:
 	YYDEBUG(688, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy848;
-	if (yych <= '9') goto yy850;
+	if (yych <= '5') goto yy853;
+	if (yych <= '9') goto yy855;
 	goto yy59;
 yy689:
 	YYDEBUG(689, *YYCURSOR);
@@ -15923,13 +16050,64 @@ yy689:
 	goto yy59;
 yy690:
 	YYDEBUG(690, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy851;
-	if (yych <= '9') goto yy852;
-	goto yy59;
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
+	yych = *YYCURSOR;
 yy691:
 	YYDEBUG(691, *YYCURSOR);
+	if (yych <= 'A') {
+		if (yych <= 0x1F) {
+			if (yych == '\t') goto yy690;
+			goto yy59;
+		} else {
+			if (yych <= ' ') goto yy690;
+			if (yych <= '@') goto yy59;
+			goto yy693;
+		}
+	} else {
+		if (yych <= '`') {
+			if (yych == 'P') goto yy693;
+			goto yy59;
+		} else {
+			if (yych <= 'a') goto yy693;
+			if (yych == 'p') goto yy693;
+			goto yy59;
+		}
+	}
+yy692:
+	YYDEBUG(692, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '5') goto yy856;
+	if (yych <= '9') goto yy857;
+	goto yy59;
+yy693:
+	YYDEBUG(693, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'L') {
+		if (yych == '.') goto yy858;
+		goto yy59;
+	} else {
+		if (yych <= 'M') goto yy859;
+		if (yych == 'm') goto yy859;
+		goto yy59;
+	}
+yy694:
+	YYDEBUG(694, *YYCURSOR);
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) YYFILL(1);
+	yych = *YYCURSOR;
+	if (yych == 0xA0) goto yy860;
+	goto yy59;
+yy695:
+	YYDEBUG(695, *YYCURSOR);
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) YYFILL(1);
+	yych = *YYCURSOR;
+	if (yych == 0x80) goto yy861;
+	goto yy59;
+yy696:
+	YYDEBUG(696, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') {
 		if (yych == '.') goto yy688;
@@ -15939,8 +16117,8 @@ yy691:
 		if (yych <= ':') goto yy688;
 		goto yy59;
 	}
-yy692:
-	YYDEBUG(692, *YYCURSOR);
+yy697:
+	YYDEBUG(697, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') {
 		if (yych == '.') goto yy688;
@@ -15950,41 +16128,73 @@ yy692:
 		if (yych == ':') goto yy688;
 		goto yy59;
 	}
-yy693:
-	YYDEBUG(693, *YYCURSOR);
+yy698:
+	YYDEBUG(698, *YYCURSOR);
 	yyaccept = 10;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
 		if (yych == '.') goto yy688;
 		goto yy325;
 	} else {
-		if (yych <= '9') goto yy853;
+		if (yych <= '9') goto yy862;
 		if (yych <= ':') goto yy688;
 		goto yy325;
 	}
-yy694:
-	YYDEBUG(694, *YYCURSOR);
+yy699:
+	YYDEBUG(699, *YYCURSOR);
 	yyaccept = 10;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych == '.') goto yy690;
-		goto yy325;
+	if (yych <= 'A') {
+		if (yych <= '-') {
+			if (yych <= '\t') {
+				if (yych <= 0x08) goto yy325;
+				goto yy690;
+			} else {
+				if (yych == ' ') goto yy690;
+				goto yy325;
+			}
+		} else {
+			if (yych <= '9') {
+				if (yych <= '.') goto yy692;
+				if (yych <= '/') goto yy325;
+				goto yy862;
+			} else {
+				if (yych <= ':') goto yy692;
+				if (yych <= '@') goto yy325;
+				goto yy693;
+			}
+		}
 	} else {
-		if (yych <= '9') goto yy853;
-		if (yych <= ':') goto yy690;
-		goto yy325;
+		if (yych <= 'o') {
+			if (yych <= 'P') {
+				if (yych <= 'O') goto yy325;
+				goto yy693;
+			} else {
+				if (yych == 'a') goto yy693;
+				goto yy325;
+			}
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 'p') goto yy693;
+				if (yych <= 0xC1) goto yy325;
+				goto yy694;
+			} else {
+				if (yych == 0xE2) goto yy695;
+				goto yy325;
+			}
+		}
 	}
-yy695:
-	YYDEBUG(695, *YYCURSOR);
+yy700:
+	YYDEBUG(700, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy325;
-	if (yych <= '9') goto yy853;
+	if (yych <= '9') goto yy862;
 	goto yy325;
-yy696:
-	YYDEBUG(696, *YYCURSOR);
+yy701:
+	YYDEBUG(701, *YYCURSOR);
 	++YYCURSOR;
-	YYDEBUG(697, *YYCURSOR);
-#line 1621 "ext/date/lib/parse_date.re"
+	YYDEBUG(702, *YYCURSOR);
+#line 1622 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("datenoday");
@@ -15997,9 +16207,9 @@ yy696:
 		TIMELIB_DEINIT;
 		return TIMELIB_DATE_NO_DAY;
 	}
-#line 16001 "ext/date/lib/parse_date.c"
-yy698:
-	YYDEBUG(698, *YYCURSOR);
+#line 16211 "ext/date/lib/parse_date.c"
+yy703:
+	YYDEBUG(703, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'R') {
 		if (yych <= ')') {
@@ -16007,22 +16217,22 @@ yy698:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'Q') goto yy826;
-			goto yy854;
+			if (yych <= 'Q') goto yy831;
+			goto yy863;
 		}
 	} else {
 		if (yych <= 'q') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'r') goto yy854;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'r') goto yy863;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy699:
-	YYDEBUG(699, *YYCURSOR);
+yy704:
+	YYDEBUG(704, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'Q') {
@@ -16033,70 +16243,70 @@ yy699:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'R') goto yy854;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'R') goto yy863;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'q') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'r') goto yy855;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'r') goto yy864;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy700:
-	YYDEBUG(700, *YYCURSOR);
+yy705:
+	YYDEBUG(705, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yybm[0+yych] & 64) {
 		goto yy476;
 	}
 	goto yy142;
-yy701:
-	YYDEBUG(701, *YYCURSOR);
+yy706:
+	YYDEBUG(706, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
-yy702:
-	YYDEBUG(702, *YYCURSOR);
+yy707:
+	YYDEBUG(707, *YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'G') {
 			if (yych <= ' ') {
-				if (yych == '\t') goto yy701;
+				if (yych == '\t') goto yy706;
 				if (yych <= 0x1F) goto yy59;
-				goto yy701;
+				goto yy706;
 			} else {
 				if (yych <= 'D') {
 					if (yych <= 'C') goto yy59;
-					goto yy856;
+					goto yy865;
 				} else {
-					if (yych == 'F') goto yy857;
+					if (yych == 'F') goto yy866;
 					goto yy59;
 				}
 			}
 		} else {
 			if (yych <= 'S') {
 				if (yych <= 'L') {
-					if (yych <= 'H') goto yy858;
+					if (yych <= 'H') goto yy867;
 					goto yy59;
 				} else {
-					if (yych <= 'M') goto yy859;
+					if (yych <= 'M') goto yy868;
 					if (yych <= 'R') goto yy59;
-					goto yy860;
+					goto yy869;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'T') goto yy861;
-					goto yy862;
+					if (yych <= 'T') goto yy870;
+					goto yy871;
 				} else {
-					if (yych == 'W') goto yy863;
+					if (yych == 'W') goto yy872;
 					goto yy59;
 				}
 			}
@@ -16105,63 +16315,63 @@ yy702:
 		if (yych <= 'r') {
 			if (yych <= 'f') {
 				if (yych <= 'c') {
-					if (yych <= 'Y') goto yy864;
+					if (yych <= 'Y') goto yy873;
 					goto yy59;
 				} else {
-					if (yych <= 'd') goto yy856;
+					if (yych <= 'd') goto yy865;
 					if (yych <= 'e') goto yy59;
-					goto yy857;
+					goto yy866;
 				}
 			} else {
 				if (yych <= 'h') {
 					if (yych <= 'g') goto yy59;
-					goto yy858;
+					goto yy867;
 				} else {
-					if (yych == 'm') goto yy859;
+					if (yych == 'm') goto yy868;
 					goto yy59;
 				}
 			}
 		} else {
 			if (yych <= 'w') {
 				if (yych <= 't') {
-					if (yych <= 's') goto yy860;
-					goto yy861;
+					if (yych <= 's') goto yy869;
+					goto yy870;
 				} else {
-					if (yych <= 'u') goto yy862;
+					if (yych <= 'u') goto yy871;
 					if (yych <= 'v') goto yy59;
-					goto yy863;
+					goto yy872;
 				}
 			} else {
 				if (yych <= 'y') {
 					if (yych <= 'x') goto yy59;
-					goto yy864;
+					goto yy873;
 				} else {
-					if (yych == 0xC2) goto yy865;
+					if (yych == 0xC2) goto yy874;
 					goto yy59;
 				}
 			}
 		}
 	}
-yy703:
-	YYDEBUG(703, *YYCURSOR);
+yy708:
+	YYDEBUG(708, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'D') goto yy866;
-	if (yych == 'd') goto yy866;
-	goto yy702;
-yy704:
-	YYDEBUG(704, *YYCURSOR);
+	if (yych == 'D') goto yy875;
+	if (yych == 'd') goto yy875;
+	goto yy707;
+yy709:
+	YYDEBUG(709, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 0xA0) goto yy867;
+	if (yych == 0xA0) goto yy876;
 	goto yy59;
-yy705:
-	YYDEBUG(705, *YYCURSOR);
+yy710:
+	YYDEBUG(710, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0x80) goto yy868;
+	if (yych == 0x80) goto yy877;
 	goto yy59;
-yy706:
-	YYDEBUG(706, *YYCURSOR);
+yy711:
+	YYDEBUG(711, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'G') {
 		if (yych <= ')') {
@@ -16169,22 +16379,22 @@ yy706:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'F') goto yy826;
-			goto yy869;
+			if (yych <= 'F') goto yy831;
+			goto yy878;
 		}
 	} else {
 		if (yych <= 'f') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'g') goto yy869;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'g') goto yy878;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy707:
-	YYDEBUG(707, *YYCURSOR);
+yy712:
+	YYDEBUG(712, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'F') {
@@ -16195,27 +16405,27 @@ yy707:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'G') goto yy869;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'G') goto yy878;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'f') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'g') goto yy870;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'g') goto yy879;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy708:
-	YYDEBUG(708, *YYCURSOR);
+yy713:
+	YYDEBUG(713, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'E') {
 		if (yych <= ')') {
@@ -16223,22 +16433,22 @@ yy708:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'D') goto yy826;
-			goto yy871;
+			if (yych <= 'D') goto yy831;
+			goto yy880;
 		}
 	} else {
 		if (yych <= 'd') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'e') goto yy871;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'e') goto yy880;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy709:
-	YYDEBUG(709, *YYCURSOR);
+yy714:
+	YYDEBUG(714, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'D') {
@@ -16249,27 +16459,27 @@ yy709:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'E') goto yy871;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'E') goto yy880;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'd') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'e') goto yy872;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'e') goto yy881;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy710:
-	YYDEBUG(710, *YYCURSOR);
+yy715:
+	YYDEBUG(715, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'O') {
 		if (yych <= ')') {
@@ -16277,22 +16487,22 @@ yy710:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'N') goto yy826;
-			goto yy873;
+			if (yych <= 'N') goto yy831;
+			goto yy882;
 		}
 	} else {
 		if (yych <= 'n') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'o') goto yy873;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'o') goto yy882;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy711:
-	YYDEBUG(711, *YYCURSOR);
+yy716:
+	YYDEBUG(716, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'N') {
@@ -16303,27 +16513,27 @@ yy711:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'O') goto yy873;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'O') goto yy882;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'n') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'o') goto yy874;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'o') goto yy883;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy712:
-	YYDEBUG(712, *YYCURSOR);
+yy717:
+	YYDEBUG(717, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'D') {
 		if (yych <= ')') {
@@ -16331,22 +16541,22 @@ yy712:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'C') goto yy826;
-			goto yy875;
+			if (yych <= 'C') goto yy831;
+			goto yy884;
 		}
 	} else {
 		if (yych <= 'c') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'd') goto yy875;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'd') goto yy884;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy713:
-	YYDEBUG(713, *YYCURSOR);
+yy718:
+	YYDEBUG(718, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'D') {
 		if (yych <= ')') {
@@ -16354,22 +16564,22 @@ yy713:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'C') goto yy826;
-			goto yy836;
+			if (yych <= 'C') goto yy831;
+			goto yy841;
 		}
 	} else {
 		if (yych <= 'c') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'd') goto yy836;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'd') goto yy841;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy714:
-	YYDEBUG(714, *YYCURSOR);
+yy719:
+	YYDEBUG(719, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'M') {
 		if (yych <= ')') {
@@ -16377,22 +16587,22 @@ yy714:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'L') goto yy826;
-			goto yy876;
+			if (yych <= 'L') goto yy831;
+			goto yy885;
 		}
 	} else {
 		if (yych <= 'l') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'm') goto yy876;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'm') goto yy885;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy715:
-	YYDEBUG(715, *YYCURSOR);
+yy720:
+	YYDEBUG(720, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'T') {
 		if (yych <= ')') {
@@ -16400,22 +16610,22 @@ yy715:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'S') goto yy826;
-			goto yy877;
+			if (yych <= 'S') goto yy831;
+			goto yy886;
 		}
 	} else {
 		if (yych <= 's') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 't') goto yy877;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 't') goto yy886;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
-yy716:
-	YYDEBUG(716, *YYCURSOR);
+yy721:
+	YYDEBUG(721, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'C') {
@@ -16426,27 +16636,27 @@ yy716:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'D') goto yy875;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'D') goto yy884;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'c') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'd') goto yy878;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'd') goto yy887;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy717:
-	YYDEBUG(717, *YYCURSOR);
+yy722:
+	YYDEBUG(722, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'C') {
@@ -16457,27 +16667,27 @@ yy717:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'D') goto yy836;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'D') goto yy841;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'c') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'd') goto yy840;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'd') goto yy845;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy718:
-	YYDEBUG(718, *YYCURSOR);
+yy723:
+	YYDEBUG(723, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'L') {
@@ -16488,27 +16698,27 @@ yy718:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'M') goto yy876;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'M') goto yy885;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'l') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'm') goto yy879;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'm') goto yy888;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy719:
-	YYDEBUG(719, *YYCURSOR);
+yy724:
+	YYDEBUG(724, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'S') {
@@ -16519,46 +16729,46 @@ yy719:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'T') goto yy877;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'T') goto yy886;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 's') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 't') goto yy880;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 't') goto yy889;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
-yy720:
-	YYDEBUG(720, *YYCURSOR);
+yy725:
+	YYDEBUG(725, *YYCURSOR);
 	yyaccept = 12;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') goto yy420;
-	if (yych <= '5') goto yy881;
-	if (yych <= '6') goto yy882;
+	if (yych <= '5') goto yy890;
+	if (yych <= '6') goto yy891;
 	goto yy420;
-yy721:
-	YYDEBUG(721, *YYCURSOR);
+yy726:
+	YYDEBUG(726, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
 		if (yych == ')') goto yy115;
 	} else {
-		if (yych <= 'Z') goto yy826;
-		if (yych <= '`') goto yy722;
-		if (yych <= 'z') goto yy826;
+		if (yych <= 'Z') goto yy831;
+		if (yych <= '`') goto yy727;
+		if (yych <= 'z') goto yy831;
 	}
-yy722:
-	YYDEBUG(722, *YYCURSOR);
-#line 1216 "ext/date/lib/parse_date.re"
+yy727:
+	YYDEBUG(727, *YYCURSOR);
+#line 1217 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("midnight | today");
 		TIMELIB_INIT;
@@ -16567,9 +16777,9 @@ yy722:
 		TIMELIB_DEINIT;
 		return TIMELIB_RELATIVE;
 	}
-#line 16571 "ext/date/lib/parse_date.c"
-yy723:
-	YYDEBUG(723, *YYCURSOR);
+#line 16781 "ext/date/lib/parse_date.c"
+yy728:
+	YYDEBUG(728, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'R') {
 		if (yych <= ')') {
@@ -16577,193 +16787,59 @@ yy723:
 			goto yy115;
 		} else {
 			if (yych <= '@') goto yy20;
-			if (yych <= 'Q') goto yy826;
-			goto yy883;
+			if (yych <= 'Q') goto yy831;
+			goto yy892;
 		}
 	} else {
 		if (yych <= 'q') {
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '`') goto yy20;
-			goto yy826;
+			goto yy831;
 		} else {
-			if (yych <= 'r') goto yy883;
-			if (yych <= 'z') goto yy826;
-			goto yy20;
-		}
-	}
-yy724:
-	YYDEBUG(724, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'A') {
-		if (yych == ')') goto yy115;
-		if (yych <= '@') goto yy20;
-		goto yy884;
-	} else {
-		if (yych <= '`') {
-			if (yych <= 'Z') goto yy826;
-			goto yy20;
-		} else {
-			if (yych <= 'a') goto yy884;
-			if (yych <= 'z') goto yy826;
-			goto yy20;
-		}
-	}
-yy725:
-	YYDEBUG(725, *YYCURSOR);
-	yyaccept = 16;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych <= ',') {
-			if (yych == ')') goto yy115;
-			goto yy722;
-		} else {
-			if (yych == '.') goto yy722;
-			goto yy297;
-		}
-	} else {
-		if (yych <= '^') {
-			if (yych <= '@') goto yy722;
-			if (yych <= 'Z') goto yy826;
-			goto yy722;
-		} else {
-			if (yych <= '_') goto yy297;
-			if (yych <= '`') goto yy722;
-			if (yych <= 'z') goto yy829;
-			goto yy722;
-		}
-	}
-yy726:
-	YYDEBUG(726, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'Q') {
-		if (yych <= '-') {
-			if (yych == ')') goto yy115;
-			if (yych <= ',') goto yy20;
-			goto yy297;
-		} else {
-			if (yych == '/') goto yy297;
-			if (yych <= '@') goto yy20;
-			goto yy826;
-		}
-	} else {
-		if (yych <= '_') {
-			if (yych <= 'R') goto yy883;
-			if (yych <= 'Z') goto yy826;
-			if (yych <= '^') goto yy20;
-			goto yy297;
-		} else {
-			if (yych <= 'q') {
-				if (yych <= '`') goto yy20;
-				goto yy829;
-			} else {
-				if (yych <= 'r') goto yy885;
-				if (yych <= 'z') goto yy829;
-				goto yy20;
-			}
-		}
-	}
-yy727:
-	YYDEBUG(727, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '@') {
-		if (yych <= ',') {
-			if (yych == ')') goto yy115;
-			goto yy20;
-		} else {
-			if (yych == '.') goto yy20;
-			if (yych <= '/') goto yy297;
-			goto yy20;
-		}
-	} else {
-		if (yych <= '_') {
-			if (yych <= 'A') goto yy884;
-			if (yych <= 'Z') goto yy826;
-			if (yych <= '^') goto yy20;
-			goto yy297;
-		} else {
-			if (yych <= '`') goto yy20;
-			if (yych <= 'a') goto yy886;
-			if (yych <= 'z') goto yy829;
-			goto yy20;
-		}
-	}
-yy728:
-	YYDEBUG(728, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'S') {
-		if (yych <= ')') {
-			if (yych <= '(') goto yy20;
-			goto yy115;
-		} else {
-			if (yych <= '@') goto yy20;
-			if (yych <= 'R') goto yy826;
-			goto yy887;
-		}
-	} else {
-		if (yych <= 'r') {
-			if (yych <= 'Z') goto yy826;
-			if (yych <= '`') goto yy20;
-			goto yy826;
-		} else {
-			if (yych <= 's') goto yy887;
-			if (yych <= 'z') goto yy826;
+			if (yych <= 'r') goto yy892;
+			if (yych <= 'z') goto yy831;
 			goto yy20;
 		}
 	}
 yy729:
 	YYDEBUG(729, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'R') {
-		if (yych <= '-') {
-			if (yych == ')') goto yy115;
-			if (yych <= ',') goto yy20;
-			goto yy297;
-		} else {
-			if (yych == '/') goto yy297;
-			if (yych <= '@') goto yy20;
-			goto yy826;
-		}
+	yych = *++YYCURSOR;
+	if (yych <= 'A') {
+		if (yych == ')') goto yy115;
+		if (yych <= '@') goto yy20;
+		goto yy893;
 	} else {
-		if (yych <= '_') {
-			if (yych <= 'S') goto yy887;
-			if (yych <= 'Z') goto yy826;
-			if (yych <= '^') goto yy20;
-			goto yy297;
+		if (yych <= '`') {
+			if (yych <= 'Z') goto yy831;
+			goto yy20;
 		} else {
-			if (yych <= 'r') {
-				if (yych <= '`') goto yy20;
-				goto yy829;
-			} else {
-				if (yych <= 's') goto yy888;
-				if (yych <= 'z') goto yy829;
-				goto yy20;
-			}
+			if (yych <= 'a') goto yy893;
+			if (yych <= 'z') goto yy831;
+			goto yy20;
 		}
 	}
 yy730:
 	YYDEBUG(730, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'R') {
-		if (yych <= ')') {
-			if (yych <= '(') goto yy20;
-			goto yy115;
+	yyaccept = 16;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= '/') {
+		if (yych <= ',') {
+			if (yych == ')') goto yy115;
+			goto yy727;
 		} else {
-			if (yych <= '@') goto yy20;
-			if (yych <= 'Q') goto yy826;
-			goto yy889;
+			if (yych == '.') goto yy727;
+			goto yy297;
 		}
 	} else {
-		if (yych <= 'q') {
-			if (yych <= 'Z') goto yy826;
-			if (yych <= '`') goto yy20;
-			goto yy826;
+		if (yych <= '^') {
+			if (yych <= '@') goto yy727;
+			if (yych <= 'Z') goto yy831;
+			goto yy727;
 		} else {
-			if (yych <= 'r') goto yy889;
-			if (yych <= 'z') goto yy826;
-			goto yy20;
+			if (yych <= '_') goto yy297;
+			if (yych <= '`') goto yy727;
+			if (yych <= 'z') goto yy834;
+			goto yy727;
 		}
 	}
 yy731:
@@ -16778,106 +16854,240 @@ yy731:
 		} else {
 			if (yych == '/') goto yy297;
 			if (yych <= '@') goto yy20;
-			goto yy826;
+			goto yy831;
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'R') goto yy889;
-			if (yych <= 'Z') goto yy826;
+			if (yych <= 'R') goto yy892;
+			if (yych <= 'Z') goto yy831;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= 'q') {
 				if (yych <= '`') goto yy20;
-				goto yy829;
+				goto yy834;
 			} else {
-				if (yych <= 'r') goto yy890;
-				if (yych <= 'z') goto yy829;
+				if (yych <= 'r') goto yy894;
+				if (yych <= 'z') goto yy834;
 				goto yy20;
 			}
 		}
 	}
 yy732:
 	YYDEBUG(732, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '0') goto yy891;
-	if (yych <= '1') goto yy892;
-	goto yy59;
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= '@') {
+		if (yych <= ',') {
+			if (yych == ')') goto yy115;
+			goto yy20;
+		} else {
+			if (yych == '.') goto yy20;
+			if (yych <= '/') goto yy297;
+			goto yy20;
+		}
+	} else {
+		if (yych <= '_') {
+			if (yych <= 'A') goto yy893;
+			if (yych <= 'Z') goto yy831;
+			if (yych <= '^') goto yy20;
+			goto yy297;
+		} else {
+			if (yych <= '`') goto yy20;
+			if (yych <= 'a') goto yy895;
+			if (yych <= 'z') goto yy834;
+			goto yy20;
+		}
+	}
 yy733:
 	YYDEBUG(733, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '9') {
-		if (yych == '-') goto yy893;
-		if (yych <= '/') goto yy196;
-		goto yy894;
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy196;
-			goto yy97;
+	if (yych <= 'S') {
+		if (yych <= ')') {
+			if (yych <= '(') goto yy20;
+			goto yy115;
 		} else {
-			if (yych == 0xE2) goto yy98;
-			goto yy196;
+			if (yych <= '@') goto yy20;
+			if (yych <= 'R') goto yy831;
+			goto yy896;
+		}
+	} else {
+		if (yych <= 'r') {
+			if (yych <= 'Z') goto yy831;
+			if (yych <= '`') goto yy20;
+			goto yy831;
+		} else {
+			if (yych <= 's') goto yy896;
+			if (yych <= 'z') goto yy831;
+			goto yy20;
 		}
 	}
 yy734:
 	YYDEBUG(734, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '9') {
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'R') {
 		if (yych <= '-') {
-			if (yych <= ',') goto yy196;
-			goto yy893;
+			if (yych == ')') goto yy115;
+			if (yych <= ',') goto yy20;
+			goto yy297;
 		} else {
-			if (yych <= '/') goto yy196;
-			if (yych <= '0') goto yy894;
-			goto yy895;
+			if (yych == '/') goto yy297;
+			if (yych <= '@') goto yy20;
+			goto yy831;
 		}
 	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy196;
-			goto yy97;
+		if (yych <= '_') {
+			if (yych <= 'S') goto yy896;
+			if (yych <= 'Z') goto yy831;
+			if (yych <= '^') goto yy20;
+			goto yy297;
 		} else {
-			if (yych == 0xE2) goto yy98;
-			goto yy196;
+			if (yych <= 'r') {
+				if (yych <= '`') goto yy20;
+				goto yy834;
+			} else {
+				if (yych <= 's') goto yy897;
+				if (yych <= 'z') goto yy834;
+				goto yy20;
+			}
 		}
 	}
 yy735:
 	YYDEBUG(735, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '9') {
-		if (yych == '-') goto yy893;
-		if (yych <= '/') goto yy196;
-		goto yy895;
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy196;
-			goto yy97;
+	if (yych <= 'R') {
+		if (yych <= ')') {
+			if (yych <= '(') goto yy20;
+			goto yy115;
 		} else {
-			if (yych == 0xE2) goto yy98;
-			goto yy196;
+			if (yych <= '@') goto yy20;
+			if (yych <= 'Q') goto yy831;
+			goto yy898;
+		}
+	} else {
+		if (yych <= 'q') {
+			if (yych <= 'Z') goto yy831;
+			if (yych <= '`') goto yy20;
+			goto yy831;
+		} else {
+			if (yych <= 'r') goto yy898;
+			if (yych <= 'z') goto yy831;
+			goto yy20;
 		}
 	}
 yy736:
 	YYDEBUG(736, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == ':') goto yy896;
-	goto yy20;
+	if (yych <= 'Q') {
+		if (yych <= '-') {
+			if (yych == ')') goto yy115;
+			if (yych <= ',') goto yy20;
+			goto yy297;
+		} else {
+			if (yych == '/') goto yy297;
+			if (yych <= '@') goto yy20;
+			goto yy831;
+		}
+	} else {
+		if (yych <= '_') {
+			if (yych <= 'R') goto yy898;
+			if (yych <= 'Z') goto yy831;
+			if (yych <= '^') goto yy20;
+			goto yy297;
+		} else {
+			if (yych <= 'q') {
+				if (yych <= '`') goto yy20;
+				goto yy834;
+			} else {
+				if (yych <= 'r') goto yy899;
+				if (yych <= 'z') goto yy834;
+				goto yy20;
+			}
+		}
+	}
 yy737:
 	YYDEBUG(737, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy897;
+	if (yych <= '0') goto yy900;
+	if (yych <= '1') goto yy901;
 	goto yy59;
 yy738:
 	YYDEBUG(738, *YYCURSOR);
-	yyaccept = 17;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') goto yy739;
-	if (yych <= '9') goto yy897;
+	yych = *++YYCURSOR;
+	if (yych <= '9') {
+		if (yych == '-') goto yy902;
+		if (yych <= '/') goto yy196;
+		goto yy903;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy196;
+			goto yy97;
+		} else {
+			if (yych == 0xE2) goto yy98;
+			goto yy196;
+		}
+	}
 yy739:
 	YYDEBUG(739, *YYCURSOR);
-#line 1607 "ext/date/lib/parse_date.re"
+	yych = *++YYCURSOR;
+	if (yych <= '9') {
+		if (yych <= '-') {
+			if (yych <= ',') goto yy196;
+			goto yy902;
+		} else {
+			if (yych <= '/') goto yy196;
+			if (yych <= '0') goto yy903;
+			goto yy904;
+		}
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy196;
+			goto yy97;
+		} else {
+			if (yych == 0xE2) goto yy98;
+			goto yy196;
+		}
+	}
+yy740:
+	YYDEBUG(740, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '9') {
+		if (yych == '-') goto yy902;
+		if (yych <= '/') goto yy196;
+		goto yy904;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy196;
+			goto yy97;
+		} else {
+			if (yych == 0xE2) goto yy98;
+			goto yy196;
+		}
+	}
+yy741:
+	YYDEBUG(741, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == ':') goto yy905;
+	goto yy20;
+yy742:
+	YYDEBUG(742, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy906;
+	goto yy59;
+yy743:
+	YYDEBUG(743, *YYCURSOR);
+	yyaccept = 17;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= '/') goto yy744;
+	if (yych <= '9') goto yy906;
+yy744:
+	YYDEBUG(744, *YYCURSOR);
+#line 1608 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("pointed date YY");
@@ -16890,119 +17100,119 @@ yy739:
 		TIMELIB_DEINIT;
 		return TIMELIB_DATE_FULL_POINTED;
 	}
-#line 16894 "ext/date/lib/parse_date.c"
-yy740:
-	YYDEBUG(740, *YYCURSOR);
+#line 17104 "ext/date/lib/parse_date.c"
+yy745:
+	YYDEBUG(745, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '/') goto yy567;
-		if (yych <= '9') goto yy897;
+		if (yych <= '9') goto yy906;
 		if (yych <= 'm') goto yy567;
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
-yy741:
-	YYDEBUG(741, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy898;
-	goto yy59;
-yy742:
-	YYDEBUG(742, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 't') goto yy898;
-	goto yy59;
-yy743:
-	YYDEBUG(743, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy898;
-	goto yy59;
-yy744:
-	YYDEBUG(744, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy899;
-	goto yy59;
-yy745:
-	YYDEBUG(745, *YYCURSOR);
-	yyaccept = 4;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
-	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy897;
-	goto yy177;
 yy746:
 	YYDEBUG(746, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy224;
-	if (yych <= '9') goto yy901;
-	goto yy224;
+	if (yych == 'd') goto yy907;
+	goto yy59;
 yy747:
 	YYDEBUG(747, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy902;
+	if (yych == 't') goto yy907;
 	goto yy59;
 yy748:
 	YYDEBUG(748, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy903;
-	if (yych <= '3') goto yy904;
-	if (yych <= '9') goto yy569;
+	if (yych == 'h') goto yy907;
 	goto yy59;
 yy749:
 	YYDEBUG(749, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy908;
+	goto yy59;
+yy750:
+	YYDEBUG(750, *YYCURSOR);
+	yyaccept = 4;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '.') goto yy749;
+	if (yych <= '/') goto yy177;
+	if (yych <= '9') goto yy906;
+	goto yy177;
+yy751:
+	YYDEBUG(751, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy224;
+	if (yych <= '9') goto yy910;
+	goto yy224;
+yy752:
+	YYDEBUG(752, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy911;
+	goto yy59;
+yy753:
+	YYDEBUG(753, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '2') goto yy912;
+	if (yych <= '3') goto yy913;
+	if (yych <= '9') goto yy569;
+	goto yy59;
+yy754:
+	YYDEBUG(754, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 9) YYFILL(9);
 	yych = *YYCURSOR;
-yy750:
-	YYDEBUG(750, *YYCURSOR);
+yy755:
+	YYDEBUG(755, *YYCURSOR);
 	switch (yych) {
 	case '\t':
 	case ' ':
 	case '-':
-	case '.':	goto yy749;
+	case '.':	goto yy754;
 	case 'A':
 	case 'a':	goto yy596;
 	case 'D':
-	case 'd':	goto yy769;
+	case 'd':	goto yy774;
 	case 'F':
-	case 'f':	goto yy770;
+	case 'f':	goto yy775;
 	case 'I':	goto yy599;
 	case 'J':
 	case 'j':	goto yy601;
 	case 'M':
-	case 'm':	goto yy771;
+	case 'm':	goto yy776;
 	case 'N':
 	case 'n':	goto yy603;
 	case 'O':
 	case 'o':	goto yy604;
 	case 'S':
-	case 's':	goto yy772;
+	case 's':	goto yy777;
 	case 'V':	goto yy606;
 	case 'X':	goto yy608;
 	default:	goto yy59;
 	}
-yy751:
-	YYDEBUG(751, *YYCURSOR);
+yy756:
+	YYDEBUG(756, *YYCURSOR);
 	yyaccept = 18;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
-		if (yych == '-') goto yy905;
+		if (yych == '-') goto yy914;
 	} else {
-		if (yych <= '0') goto yy906;
-		if (yych <= '9') goto yy907;
+		if (yych <= '0') goto yy915;
+		if (yych <= '9') goto yy916;
 	}
-yy752:
-	YYDEBUG(752, *YYCURSOR);
-#line 1552 "ext/date/lib/parse_date.re"
+yy757:
+	YYDEBUG(757, *YYCURSOR);
+#line 1553 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("gnudateshorter");
@@ -17015,186 +17225,186 @@ yy752:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_DATE;
 	}
-#line 17019 "ext/date/lib/parse_date.c"
-yy753:
-	YYDEBUG(753, *YYCURSOR);
-	yyaccept = 18;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych == '-') goto yy905;
-		goto yy752;
-	} else {
-		if (yych <= '2') goto yy907;
-		if (yych <= '9') goto yy908;
-		goto yy752;
-	}
-yy754:
-	YYDEBUG(754, *YYCURSOR);
-	yyaccept = 18;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '-') goto yy905;
-	if (yych <= '/') goto yy752;
-	if (yych <= '9') goto yy908;
-	goto yy752;
-yy755:
-	YYDEBUG(755, *YYCURSOR);
-	yyaccept = 18;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') {
-		if (yych == '-') goto yy905;
-		goto yy752;
-	} else {
-		if (yych <= '5') goto yy908;
-		if (yych <= '6') goto yy909;
-		goto yy752;
-	}
-yy756:
-	YYDEBUG(756, *YYCURSOR);
-	yyaccept = 18;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '-') goto yy905;
-	goto yy752;
-yy757:
-	YYDEBUG(757, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'U') {
-		if (yych == 'P') goto yy910;
-		if (yych <= 'T') goto yy59;
-		goto yy911;
-	} else {
-		if (yych <= 'p') {
-			if (yych <= 'o') goto yy59;
-			goto yy910;
-		} else {
-			if (yych == 'u') goto yy911;
-			goto yy59;
-		}
-	}
+#line 17229 "ext/date/lib/parse_date.c"
 yy758:
 	YYDEBUG(758, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy912;
-	if (yych == 'e') goto yy912;
-	goto yy59;
+	yyaccept = 18;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= '/') {
+		if (yych == '-') goto yy914;
+		goto yy757;
+	} else {
+		if (yych <= '2') goto yy916;
+		if (yych <= '9') goto yy917;
+		goto yy757;
+	}
 yy759:
 	YYDEBUG(759, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy913;
-	if (yych == 'e') goto yy913;
-	goto yy59;
+	yyaccept = 18;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '-') goto yy914;
+	if (yych <= '/') goto yy757;
+	if (yych <= '9') goto yy917;
+	goto yy757;
 yy760:
 	YYDEBUG(760, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'U') {
-		if (yych == 'A') goto yy914;
-		if (yych <= 'T') goto yy59;
-		goto yy915;
+	yyaccept = 18;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= '/') {
+		if (yych == '-') goto yy914;
+		goto yy757;
 	} else {
-		if (yych <= 'a') {
-			if (yych <= '`') goto yy59;
-			goto yy914;
-		} else {
-			if (yych == 'u') goto yy915;
-			goto yy59;
-		}
+		if (yych <= '5') goto yy917;
+		if (yych <= '6') goto yy918;
+		goto yy757;
 	}
 yy761:
 	YYDEBUG(761, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy916;
-	if (yych == 'a') goto yy916;
-	goto yy59;
+	yyaccept = 18;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '-') goto yy914;
+	goto yy757;
 yy762:
 	YYDEBUG(762, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'O') goto yy917;
-	if (yych == 'o') goto yy917;
-	goto yy59;
+	if (yych <= 'U') {
+		if (yych == 'P') goto yy919;
+		if (yych <= 'T') goto yy59;
+		goto yy920;
+	} else {
+		if (yych <= 'p') {
+			if (yych <= 'o') goto yy59;
+			goto yy919;
+		} else {
+			if (yych == 'u') goto yy920;
+			goto yy59;
+		}
+	}
 yy763:
 	YYDEBUG(763, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy918;
-	if (yych == 'c') goto yy918;
-	goto yy59;
-yy764:
-	YYDEBUG(764, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy919;
-	if (yych == 'e') goto yy919;
-	goto yy59;
-yy765:
-	YYDEBUG(765, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '0') goto yy797;
-	if (yych <= '4') goto yy798;
-	if (yych <= '5') goto yy799;
-	goto yy59;
-yy766:
-	YYDEBUG(766, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '0') goto yy920;
-	if (yych <= '9') goto yy908;
-	goto yy59;
-yy767:
-	YYDEBUG(767, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy908;
-	goto yy59;
-yy768:
-	YYDEBUG(768, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy908;
-	if (yych <= '6') goto yy909;
-	goto yy59;
-yy769:
-	YYDEBUG(769, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy787;
-	if (yych == 'e') goto yy787;
-	goto yy59;
-yy770:
-	YYDEBUG(770, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy788;
-	if (yych == 'e') goto yy788;
-	goto yy59;
-yy771:
-	YYDEBUG(771, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy793;
-	if (yych == 'a') goto yy793;
-	goto yy59;
-yy772:
-	YYDEBUG(772, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'E') goto yy921;
 	if (yych == 'e') goto yy921;
 	goto yy59;
+yy764:
+	YYDEBUG(764, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy922;
+	if (yych == 'e') goto yy922;
+	goto yy59;
+yy765:
+	YYDEBUG(765, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'U') {
+		if (yych == 'A') goto yy923;
+		if (yych <= 'T') goto yy59;
+		goto yy924;
+	} else {
+		if (yych <= 'a') {
+			if (yych <= '`') goto yy59;
+			goto yy923;
+		} else {
+			if (yych == 'u') goto yy924;
+			goto yy59;
+		}
+	}
+yy766:
+	YYDEBUG(766, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'A') goto yy925;
+	if (yych == 'a') goto yy925;
+	goto yy59;
+yy767:
+	YYDEBUG(767, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'O') goto yy926;
+	if (yych == 'o') goto yy926;
+	goto yy59;
+yy768:
+	YYDEBUG(768, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'C') goto yy927;
+	if (yych == 'c') goto yy927;
+	goto yy59;
+yy769:
+	YYDEBUG(769, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy928;
+	if (yych == 'e') goto yy928;
+	goto yy59;
+yy770:
+	YYDEBUG(770, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '0') goto yy802;
+	if (yych <= '4') goto yy803;
+	if (yych <= '5') goto yy804;
+	goto yy59;
+yy771:
+	YYDEBUG(771, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '0') goto yy929;
+	if (yych <= '9') goto yy917;
+	goto yy59;
+yy772:
+	YYDEBUG(772, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy917;
+	goto yy59;
 yy773:
 	YYDEBUG(773, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '.') goto yy59;
-	if (yych <= '/') goto yy922;
-	if (yych <= '9') goto yy923;
+	if (yych <= '/') goto yy59;
+	if (yych <= '5') goto yy917;
+	if (yych <= '6') goto yy918;
 	goto yy59;
 yy774:
 	YYDEBUG(774, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '.') goto yy59;
-	if (yych <= '/') goto yy922;
-	if (yych <= '2') goto yy923;
+	if (yych == 'E') goto yy792;
+	if (yych == 'e') goto yy792;
 	goto yy59;
 yy775:
 	YYDEBUG(775, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '/') goto yy922;
+	if (yych == 'E') goto yy793;
+	if (yych == 'e') goto yy793;
 	goto yy59;
 yy776:
 	YYDEBUG(776, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'A') goto yy798;
+	if (yych == 'a') goto yy798;
+	goto yy59;
+yy777:
+	YYDEBUG(777, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy930;
+	if (yych == 'e') goto yy930;
+	goto yy59;
+yy778:
+	YYDEBUG(778, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '.') goto yy59;
+	if (yych <= '/') goto yy931;
+	if (yych <= '9') goto yy932;
+	goto yy59;
+yy779:
+	YYDEBUG(779, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '.') goto yy59;
+	if (yych <= '/') goto yy931;
+	if (yych <= '2') goto yy932;
+	goto yy59;
+yy780:
+	YYDEBUG(780, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == '/') goto yy931;
+	goto yy59;
+yy781:
+	YYDEBUG(781, *YYCURSOR);
 	yyaccept = 19;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'W') {
@@ -17207,11 +17417,11 @@ yy776:
 				}
 			} else {
 				if (yych <= '2') {
-					if (yych <= '0') goto yy924;
-					goto yy925;
+					if (yych <= '0') goto yy933;
+					goto yy934;
 				} else {
-					if (yych <= '3') goto yy927;
-					if (yych <= '9') goto yy928;
+					if (yych <= '3') goto yy936;
+					if (yych <= '9') goto yy937;
 				}
 			}
 		} else {
@@ -17262,9 +17472,9 @@ yy776:
 			}
 		}
 	}
-yy777:
-	YYDEBUG(777, *YYCURSOR);
-#line 1478 "ext/date/lib/parse_date.re"
+yy782:
+	YYDEBUG(782, *YYCURSOR);
+#line 1479 "ext/date/lib/parse_date.re"
 	{
 		int tz_not_found;
 		DEBUG_OUTPUT("iso8601nocolon");
@@ -17283,46 +17493,46 @@ yy777:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_NOCOLON;
 	}
-#line 17287 "ext/date/lib/parse_date.c"
-yy778:
-	YYDEBUG(778, *YYCURSOR);
+#line 17497 "ext/date/lib/parse_date.c"
+yy783:
+	YYDEBUG(783, *YYCURSOR);
 	yyaccept = 19;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'W') {
 		if (yych <= 'D') {
 			if (yych <= '/') {
 				if (yych <= '\t') {
-					if (yych <= 0x08) goto yy777;
+					if (yych <= 0x08) goto yy782;
 					goto yy196;
 				} else {
 					if (yych == ' ') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			} else {
 				if (yych <= '3') {
-					if (yych <= '2') goto yy925;
-					goto yy927;
+					if (yych <= '2') goto yy934;
+					goto yy936;
 				} else {
-					if (yych <= '9') goto yy928;
-					if (yych <= 'C') goto yy777;
+					if (yych <= '9') goto yy937;
+					if (yych <= 'C') goto yy782;
 					goto yy196;
 				}
 			}
 		} else {
 			if (yych <= 'L') {
 				if (yych <= 'F') {
-					if (yych <= 'E') goto yy777;
+					if (yych <= 'E') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'H') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			} else {
 				if (yych <= 'R') {
 					if (yych <= 'M') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'V') goto yy777;
+					if (yych == 'V') goto yy782;
 					goto yy196;
 				}
 			}
@@ -17331,79 +17541,79 @@ yy778:
 		if (yych <= 'm') {
 			if (yych <= 'e') {
 				if (yych <= 'Y') {
-					if (yych <= 'X') goto yy777;
+					if (yych <= 'X') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'd') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			} else {
 				if (yych <= 'g') {
 					if (yych <= 'f') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
 					if (yych <= 'h') goto yy196;
-					if (yych <= 'l') goto yy777;
+					if (yych <= 'l') goto yy782;
 					goto yy196;
 				}
 			}
 		} else {
 			if (yych <= 'x') {
 				if (yych <= 'u') {
-					if (yych <= 'r') goto yy777;
+					if (yych <= 'r') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'w') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			} else {
 				if (yych <= 0xC2) {
 					if (yych <= 'y') goto yy196;
-					if (yych <= 0xC1) goto yy777;
+					if (yych <= 0xC1) goto yy782;
 					goto yy97;
 				} else {
 					if (yych == 0xE2) goto yy98;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
 	}
-yy779:
-	YYDEBUG(779, *YYCURSOR);
+yy784:
+	YYDEBUG(784, *YYCURSOR);
 	yyaccept = 19;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'E') {
 			if (yych <= ' ') {
 				if (yych == '\t') goto yy196;
-				if (yych <= 0x1F) goto yy777;
+				if (yych <= 0x1F) goto yy782;
 				goto yy196;
 			} else {
 				if (yych <= '9') {
-					if (yych <= '/') goto yy777;
-					goto yy928;
+					if (yych <= '/') goto yy782;
+					goto yy937;
 				} else {
 					if (yych == 'D') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		} else {
 			if (yych <= 'M') {
 				if (yych <= 'G') {
 					if (yych <= 'F') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
 					if (yych <= 'H') goto yy196;
-					if (yych <= 'L') goto yy777;
+					if (yych <= 'L') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'R') goto yy777;
+					if (yych <= 'R') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'W') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
@@ -17412,80 +17622,80 @@ yy779:
 			if (yych <= 'f') {
 				if (yych <= 'c') {
 					if (yych <= 'Y') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'e') goto yy777;
+					if (yych == 'e') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'h') {
-					if (yych <= 'g') goto yy777;
+					if (yych <= 'g') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'm') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
 					if (yych <= 'u') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'x') goto yy777;
+					if (yych == 'x') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 0xC2) {
-					if (yych <= 0xC1) goto yy777;
+					if (yych <= 0xC1) goto yy782;
 					goto yy97;
 				} else {
 					if (yych == 0xE2) goto yy98;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
 	}
-yy780:
-	YYDEBUG(780, *YYCURSOR);
+yy785:
+	YYDEBUG(785, *YYCURSOR);
 	yyaccept = 19;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'E') {
 			if (yych <= '/') {
 				if (yych <= '\t') {
-					if (yych <= 0x08) goto yy777;
+					if (yych <= 0x08) goto yy782;
 					goto yy196;
 				} else {
 					if (yych == ' ') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			} else {
 				if (yych <= '9') {
-					if (yych <= '6') goto yy928;
-					goto yy929;
+					if (yych <= '6') goto yy937;
+					goto yy938;
 				} else {
 					if (yych == 'D') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		} else {
 			if (yych <= 'M') {
 				if (yych <= 'G') {
 					if (yych <= 'F') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
 					if (yych <= 'H') goto yy196;
-					if (yych <= 'L') goto yy777;
+					if (yych <= 'L') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'R') goto yy777;
+					if (yych <= 'R') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'W') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
@@ -17494,76 +17704,76 @@ yy780:
 			if (yych <= 'f') {
 				if (yych <= 'c') {
 					if (yych <= 'Y') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'e') goto yy777;
+					if (yych == 'e') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'h') {
-					if (yych <= 'g') goto yy777;
+					if (yych <= 'g') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'm') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
 					if (yych <= 'u') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'x') goto yy777;
+					if (yych == 'x') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 0xC2) {
-					if (yych <= 0xC1) goto yy777;
+					if (yych <= 0xC1) goto yy782;
 					goto yy97;
 				} else {
 					if (yych == 0xE2) goto yy98;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
 	}
-yy781:
-	YYDEBUG(781, *YYCURSOR);
+yy786:
+	YYDEBUG(786, *YYCURSOR);
 	yyaccept = 19;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'E') {
 			if (yych <= ' ') {
 				if (yych == '\t') goto yy196;
-				if (yych <= 0x1F) goto yy777;
+				if (yych <= 0x1F) goto yy782;
 				goto yy196;
 			} else {
 				if (yych <= '9') {
-					if (yych <= '/') goto yy777;
-					goto yy929;
+					if (yych <= '/') goto yy782;
+					goto yy938;
 				} else {
 					if (yych == 'D') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		} else {
 			if (yych <= 'M') {
 				if (yych <= 'G') {
 					if (yych <= 'F') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
 					if (yych <= 'H') goto yy196;
-					if (yych <= 'L') goto yy777;
+					if (yych <= 'L') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'R') goto yy777;
+					if (yych <= 'R') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'W') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
@@ -17572,296 +17782,296 @@ yy781:
 			if (yych <= 'f') {
 				if (yych <= 'c') {
 					if (yych <= 'Y') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'e') goto yy777;
+					if (yych == 'e') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'h') {
-					if (yych <= 'g') goto yy777;
+					if (yych <= 'g') goto yy782;
 					goto yy196;
 				} else {
 					if (yych == 'm') goto yy196;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
 					if (yych <= 'u') goto yy196;
-					goto yy777;
+					goto yy782;
 				} else {
-					if (yych == 'x') goto yy777;
+					if (yych == 'x') goto yy782;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 0xC2) {
-					if (yych <= 0xC1) goto yy777;
+					if (yych <= 0xC1) goto yy782;
 					goto yy97;
 				} else {
 					if (yych == 0xE2) goto yy98;
-					goto yy777;
+					goto yy782;
 				}
 			}
 		}
 	}
-yy782:
-	YYDEBUG(782, *YYCURSOR);
+yy787:
+	YYDEBUG(787, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy929;
+		if (yych <= '9') goto yy938;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
 		if (yych == 0xE2) goto yy98;
 		goto yy196;
 	}
-yy783:
-	YYDEBUG(783, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy930;
-	goto yy59;
-yy784:
-	YYDEBUG(784, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy930;
-	goto yy59;
-yy785:
-	YYDEBUG(785, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy931;
-	if (yych == 'r') goto yy931;
-	goto yy59;
-yy786:
-	YYDEBUG(786, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'G') goto yy932;
-	if (yych == 'g') goto yy932;
-	goto yy59;
-yy787:
-	YYDEBUG(787, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy933;
-	if (yych == 'c') goto yy933;
-	goto yy59;
 yy788:
 	YYDEBUG(788, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'B') goto yy934;
-	if (yych == 'b') goto yy934;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy939;
 	goto yy59;
 yy789:
 	YYDEBUG(789, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych != 'I') goto yy600;
+	if (yych <= '/') goto yy59;
+	if (yych <= '2') goto yy939;
+	goto yy59;
 yy790:
 	YYDEBUG(790, *YYCURSOR);
-	++YYCURSOR;
-	goto yy600;
+	yych = *++YYCURSOR;
+	if (yych == 'R') goto yy940;
+	if (yych == 'r') goto yy940;
+	goto yy59;
 yy791:
 	YYDEBUG(791, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy935;
-	if (yych == 'n') goto yy935;
+	if (yych == 'G') goto yy941;
+	if (yych == 'g') goto yy941;
 	goto yy59;
 yy792:
 	YYDEBUG(792, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= 'N') {
-		if (yych == 'L') goto yy936;
-		if (yych <= 'M') goto yy59;
-		goto yy937;
-	} else {
-		if (yych <= 'l') {
-			if (yych <= 'k') goto yy59;
-			goto yy936;
-		} else {
-			if (yych == 'n') goto yy937;
-			goto yy59;
-		}
-	}
+	if (yych == 'C') goto yy942;
+	if (yych == 'c') goto yy942;
+	goto yy59;
 yy793:
 	YYDEBUG(793, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= 'Y') {
-		if (yych == 'R') goto yy938;
-		if (yych <= 'X') goto yy59;
-		goto yy790;
-	} else {
-		if (yych <= 'r') {
-			if (yych <= 'q') goto yy59;
-			goto yy938;
-		} else {
-			if (yych == 'y') goto yy790;
-			goto yy59;
-		}
-	}
+	if (yych == 'B') goto yy943;
+	if (yych == 'b') goto yy943;
+	goto yy59;
 yy794:
 	YYDEBUG(794, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'V') goto yy933;
-	if (yych == 'v') goto yy933;
-	goto yy59;
+	if (yych != 'I') goto yy600;
 yy795:
 	YYDEBUG(795, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy939;
-	if (yych == 't') goto yy939;
-	goto yy59;
+	++YYCURSOR;
+	goto yy600;
 yy796:
 	YYDEBUG(796, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'N') goto yy944;
+	if (yych == 'n') goto yy944;
+	goto yy59;
+yy797:
+	YYDEBUG(797, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'N') {
+		if (yych == 'L') goto yy945;
+		if (yych <= 'M') goto yy59;
+		goto yy946;
+	} else {
+		if (yych <= 'l') {
+			if (yych <= 'k') goto yy59;
+			goto yy945;
+		} else {
+			if (yych == 'n') goto yy946;
+			goto yy59;
+		}
+	}
+yy798:
+	YYDEBUG(798, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'Y') {
+		if (yych == 'R') goto yy947;
+		if (yych <= 'X') goto yy59;
+		goto yy795;
+	} else {
+		if (yych <= 'r') {
+			if (yych <= 'q') goto yy59;
+			goto yy947;
+		} else {
+			if (yych == 'y') goto yy795;
+			goto yy59;
+		}
+	}
+yy799:
+	YYDEBUG(799, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'V') goto yy942;
+	if (yych == 'v') goto yy942;
+	goto yy59;
+yy800:
+	YYDEBUG(800, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'T') goto yy948;
+	if (yych == 't') goto yy948;
+	goto yy59;
+yy801:
+	YYDEBUG(801, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'P') {
 		if (yych == 'C') goto yy443;
 		if (yych <= 'O') goto yy59;
-		goto yy940;
+		goto yy949;
 	} else {
 		if (yych <= 'c') {
 			if (yych <= 'b') goto yy59;
 			goto yy443;
 		} else {
-			if (yych == 'p') goto yy940;
+			if (yych == 'p') goto yy949;
 			goto yy59;
-		}
-	}
-yy797:
-	YYDEBUG(797, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '0') goto yy59;
-	if (yych <= '9') goto yy941;
-	goto yy59;
-yy798:
-	YYDEBUG(798, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy941;
-	goto yy59;
-yy799:
-	YYDEBUG(799, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '3') goto yy941;
-	goto yy59;
-yy800:
-	YYDEBUG(800, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '9') {
-		if (yych <= '0') {
-			if (yych <= '/') goto yy196;
-			goto yy924;
-		} else {
-			if (yych <= '2') goto yy925;
-			if (yych <= '3') goto yy927;
-			goto yy928;
-		}
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy196;
-			goto yy97;
-		} else {
-			if (yych == 0xE2) goto yy98;
-			goto yy196;
-		}
-	}
-yy801:
-	YYDEBUG(801, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '9') {
-		if (yych <= '/') goto yy196;
-		if (yych <= '2') goto yy925;
-		if (yych <= '3') goto yy927;
-		goto yy928;
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy196;
-			goto yy97;
-		} else {
-			if (yych == 0xE2) goto yy98;
-			goto yy196;
 		}
 	}
 yy802:
 	YYDEBUG(802, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= 0xC1) {
-		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy928;
-		goto yy196;
-	} else {
-		if (yych <= 0xC2) goto yy97;
-		if (yych == 0xE2) goto yy98;
-		goto yy196;
-	}
+	if (yych <= '0') goto yy59;
+	if (yych <= '9') goto yy950;
+	goto yy59;
 yy803:
 	YYDEBUG(803, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= 0xC1) {
-		if (yych <= '/') goto yy196;
-		if (yych <= '6') goto yy928;
-		if (yych <= '9') goto yy929;
-		goto yy196;
-	} else {
-		if (yych <= 0xC2) goto yy97;
-		if (yych == 0xE2) goto yy98;
-		goto yy196;
-	}
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy950;
+	goto yy59;
 yy804:
 	YYDEBUG(804, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy253;
-	if (yych == 't') goto yy253;
+	if (yych <= '/') goto yy59;
+	if (yych <= '3') goto yy950;
 	goto yy59;
 yy805:
 	YYDEBUG(805, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy806;
-	if (yych != 'n') goto yy59;
+	if (yych <= '9') {
+		if (yych <= '0') {
+			if (yych <= '/') goto yy196;
+			goto yy933;
+		} else {
+			if (yych <= '2') goto yy934;
+			if (yych <= '3') goto yy936;
+			goto yy937;
+		}
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy196;
+			goto yy97;
+		} else {
+			if (yych == 0xE2) goto yy98;
+			goto yy196;
+		}
+	}
 yy806:
 	YYDEBUG(806, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'I') goto yy943;
-	if (yych == 'i') goto yy943;
-	goto yy59;
+	if (yych <= '9') {
+		if (yych <= '/') goto yy196;
+		if (yych <= '2') goto yy934;
+		if (yych <= '3') goto yy936;
+		goto yy937;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy196;
+			goto yy97;
+		} else {
+			if (yych == 0xE2) goto yy98;
+			goto yy196;
+		}
+	}
 yy807:
 	YYDEBUG(807, *YYCURSOR);
-	++YYCURSOR;
-	goto yy251;
+	yych = *++YYCURSOR;
+	if (yych <= 0xC1) {
+		if (yych <= '/') goto yy196;
+		if (yych <= '9') goto yy937;
+		goto yy196;
+	} else {
+		if (yych <= 0xC2) goto yy97;
+		if (yych == 0xE2) goto yy98;
+		goto yy196;
+	}
 yy808:
 	YYDEBUG(808, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy944;
-	if (yych == 'r') goto yy944;
-	goto yy59;
+	if (yych <= 0xC1) {
+		if (yych <= '/') goto yy196;
+		if (yych <= '6') goto yy937;
+		if (yych <= '9') goto yy938;
+		goto yy196;
+	} else {
+		if (yych <= 0xC2) goto yy97;
+		if (yych == 0xE2) goto yy98;
+		goto yy196;
+	}
 yy809:
 	YYDEBUG(809, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy945;
-	if (yych == 's') goto yy945;
+	if (yych == 'T') goto yy253;
+	if (yych == 't') goto yy253;
 	goto yy59;
 yy810:
 	YYDEBUG(810, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy425;
-	if (yych == 'e') goto yy425;
-	goto yy59;
+	if (yych == 'N') goto yy811;
+	if (yych != 'n') goto yy59;
 yy811:
 	YYDEBUG(811, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy946;
-	if (yych == 'e') goto yy946;
+	if (yych == 'I') goto yy952;
+	if (yych == 'i') goto yy952;
 	goto yy59;
 yy812:
 	YYDEBUG(812, *YYCURSOR);
+	++YYCURSOR;
+	goto yy251;
+yy813:
+	YYDEBUG(813, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'R') goto yy953;
+	if (yych == 'r') goto yy953;
+	goto yy59;
+yy814:
+	YYDEBUG(814, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'S') goto yy954;
+	if (yych == 's') goto yy954;
+	goto yy59;
+yy815:
+	YYDEBUG(815, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy425;
+	if (yych == 'e') goto yy425;
+	goto yy59;
+yy816:
+	YYDEBUG(816, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy955;
+	if (yych == 'e') goto yy955;
+	goto yy59;
+yy817:
+	YYDEBUG(817, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'D') goto yy425;
 	if (yych == 'd') goto yy425;
 	goto yy59;
-yy813:
-	YYDEBUG(813, *YYCURSOR);
+yy818:
+	YYDEBUG(818, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'A') {
@@ -17875,10 +18085,10 @@ yy813:
 			}
 		} else {
 			if (yych <= '/') {
-				if (yych <= '.') goto yy744;
+				if (yych <= '.') goto yy749;
 				goto yy177;
 			} else {
-				if (yych <= '9') goto yy897;
+				if (yych <= '9') goto yy906;
 				if (yych <= '@') goto yy177;
 				goto yy106;
 			}
@@ -17903,8 +18113,8 @@ yy813:
 			}
 		}
 	}
-yy814:
-	YYDEBUG(814, *YYCURSOR);
+yy819:
+	YYDEBUG(819, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
@@ -17926,15 +18136,15 @@ yy814:
 			goto yy59;
 		}
 	}
-yy815:
-	YYDEBUG(815, *YYCURSOR);
+yy820:
+	YYDEBUG(820, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0xAF) goto yy947;
+	if (yych == 0xAF) goto yy956;
 	goto yy59;
-yy816:
-	YYDEBUG(816, *YYCURSOR);
+yy821:
+	YYDEBUG(821, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'O') {
@@ -17945,7 +18155,7 @@ yy816:
 		} else {
 			if (yych <= '.') {
 				if (yych <= '-') goto yy177;
-				goto yy744;
+				goto yy749;
 			} else {
 				if (yych == 'A') goto yy106;
 				goto yy177;
@@ -17971,109 +18181,109 @@ yy816:
 			}
 		}
 	}
-yy817:
-	YYDEBUG(817, *YYCURSOR);
-	yyaccept = 4;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
-	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy948;
-	goto yy177;
-yy818:
-	YYDEBUG(818, *YYCURSOR);
-	yyaccept = 4;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy744;
-	if (yych == '0') goto yy948;
-	goto yy177;
-yy819:
-	YYDEBUG(819, *YYCURSOR);
-	yyaccept = 15;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'n') {
-		if (yych <= '/') goto yy567;
-		if (yych <= '9') goto yy821;
-		if (yych <= 'm') goto yy567;
-		goto yy741;
-	} else {
-		if (yych <= 'r') {
-			if (yych <= 'q') goto yy567;
-			goto yy741;
-		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
-			goto yy567;
-		}
-	}
-yy820:
-	YYDEBUG(820, *YYCURSOR);
-	yyaccept = 15;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'n') {
-		if (yych <= '/') goto yy567;
-		if (yych <= '1') goto yy821;
-		if (yych <= 'm') goto yy567;
-		goto yy741;
-	} else {
-		if (yych <= 'r') {
-			if (yych <= 'q') goto yy567;
-			goto yy741;
-		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
-			goto yy567;
-		}
-	}
-yy821:
-	YYDEBUG(821, *YYCURSOR);
-	yyaccept = 15;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'q') {
-		if (yych == 'n') goto yy741;
-		goto yy567;
-	} else {
-		if (yych <= 'r') goto yy741;
-		if (yych <= 's') goto yy742;
-		if (yych <= 't') goto yy743;
-		goto yy567;
-	}
 yy822:
 	YYDEBUG(822, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy949;
-	if (yych <= '3') goto yy950;
-	if (yych <= '9') goto yy821;
-	goto yy59;
+	yyaccept = 4;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '.') goto yy749;
+	if (yych <= '/') goto yy177;
+	if (yych <= '9') goto yy957;
+	goto yy177;
 yy823:
 	YYDEBUG(823, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == '-') goto yy951;
-	goto yy59;
+	yyaccept = 4;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '.') goto yy749;
+	if (yych == '0') goto yy957;
+	goto yy177;
 yy824:
 	YYDEBUG(824, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'S') {
-		if (yych == '-') goto yy951;
-		goto yy59;
+	yyaccept = 15;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'n') {
+		if (yych <= '/') goto yy567;
+		if (yych <= '9') goto yy826;
+		if (yych <= 'm') goto yy567;
+		goto yy746;
 	} else {
-		if (yych <= 'T') goto yy823;
-		if (yych == 't') goto yy823;
-		goto yy59;
+		if (yych <= 'r') {
+			if (yych <= 'q') goto yy567;
+			goto yy746;
+		} else {
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
+			goto yy567;
+		}
 	}
 yy825:
 	YYDEBUG(825, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy290;
-	if (yych <= '9') goto yy952;
-	goto yy290;
+	yyaccept = 15;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'n') {
+		if (yych <= '/') goto yy567;
+		if (yych <= '1') goto yy826;
+		if (yych <= 'm') goto yy567;
+		goto yy746;
+	} else {
+		if (yych <= 'r') {
+			if (yych <= 'q') goto yy567;
+			goto yy746;
+		} else {
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
+			goto yy567;
+		}
+	}
 yy826:
 	YYDEBUG(826, *YYCURSOR);
+	yyaccept = 15;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'q') {
+		if (yych == 'n') goto yy746;
+		goto yy567;
+	} else {
+		if (yych <= 'r') goto yy746;
+		if (yych <= 's') goto yy747;
+		if (yych <= 't') goto yy748;
+		goto yy567;
+	}
+yy827:
+	YYDEBUG(827, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '2') goto yy958;
+	if (yych <= '3') goto yy959;
+	if (yych <= '9') goto yy826;
+	goto yy59;
+yy828:
+	YYDEBUG(828, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == '-') goto yy960;
+	goto yy59;
+yy829:
+	YYDEBUG(829, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'S') {
+		if (yych == '-') goto yy960;
+		goto yy59;
+	} else {
+		if (yych <= 'T') goto yy828;
+		if (yych == 't') goto yy828;
+		goto yy59;
+	}
+yy830:
+	YYDEBUG(830, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy290;
+	if (yych <= '9') goto yy961;
+	goto yy290;
+yy831:
+	YYDEBUG(831, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == ')') goto yy115;
 	goto yy20;
-yy827:
-	YYDEBUG(827, *YYCURSOR);
+yy832:
+	YYDEBUG(832, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
 		if (yych <= ' ') {
@@ -18089,7 +18299,7 @@ yy827:
 			if (yych <= '-') {
 				if (yych <= '+') goto yy59;
 				if (yych <= ',') goto yy326;
-				goto yy953;
+				goto yy962;
 			} else {
 				if (yych <= '.') goto yy326;
 				if (yych <= '/') goto yy59;
@@ -18117,8 +18327,8 @@ yy827:
 			}
 		}
 	}
-yy828:
-	YYDEBUG(828, *YYCURSOR);
+yy833:
+	YYDEBUG(833, *YYCURSOR);
 	yyaccept = 7;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '(') {
@@ -18140,12 +18350,12 @@ yy828:
 			goto yy295;
 		}
 	}
-yy829:
-	YYDEBUG(829, *YYCURSOR);
+yy834:
+	YYDEBUG(834, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '-') {
 		if (yych == ')') goto yy115;
@@ -18160,12 +18370,12 @@ yy829:
 			goto yy20;
 		}
 	}
-yy830:
-	YYDEBUG(830, *YYCURSOR);
+yy835:
+	YYDEBUG(835, *YYCURSOR);
 	yyaccept = 7;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= ',') {
 		if (yych <= 0x1F) {
@@ -18178,7 +18388,7 @@ yy830:
 		}
 	} else {
 		if (yych <= '/') {
-			if (yych <= '-') goto yy700;
+			if (yych <= '-') goto yy705;
 			if (yych <= '.') goto yy142;
 			goto yy297;
 		} else {
@@ -18187,26 +18397,26 @@ yy830:
 			goto yy295;
 		}
 	}
-yy831:
-	YYDEBUG(831, *YYCURSOR);
+yy836:
+	YYDEBUG(836, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'F') goto yy956;
-	if (yych == 'f') goto yy956;
+	if (yych == 'F') goto yy965;
+	if (yych == 'f') goto yy965;
 	goto yy59;
-yy832:
-	YYDEBUG(832, *YYCURSOR);
+yy837:
+	YYDEBUG(837, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'D') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'E') goto yy957;
-		if (yych == 'e') goto yy957;
+		if (yych <= 'E') goto yy966;
+		if (yych == 'e') goto yy966;
 		goto yy20;
 	}
-yy833:
-	YYDEBUG(833, *YYCURSOR);
+yy838:
+	YYDEBUG(838, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'D') {
@@ -18220,53 +18430,53 @@ yy833:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'E') goto yy957;
+			if (yych <= 'E') goto yy966;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'e') goto yy958;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'e') goto yy967;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy834:
-	YYDEBUG(834, *YYCURSOR);
+yy839:
+	YYDEBUG(839, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
-yy835:
-	YYDEBUG(835, *YYCURSOR);
+yy840:
+	YYDEBUG(840, *YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'G') {
 			if (yych <= ' ') {
-				if (yych == '\t') goto yy834;
+				if (yych == '\t') goto yy839;
 				if (yych <= 0x1F) goto yy59;
-				goto yy834;
+				goto yy839;
 			} else {
 				if (yych <= 'D') {
 					if (yych <= 'C') goto yy59;
-					goto yy856;
+					goto yy865;
 				} else {
-					if (yych == 'F') goto yy857;
+					if (yych == 'F') goto yy866;
 					goto yy59;
 				}
 			}
 		} else {
 			if (yych <= 'S') {
 				if (yych <= 'L') {
-					if (yych <= 'H') goto yy858;
+					if (yych <= 'H') goto yy867;
 					goto yy59;
 				} else {
-					if (yych <= 'M') goto yy859;
+					if (yych <= 'M') goto yy868;
 					if (yych <= 'R') goto yy59;
-					goto yy860;
+					goto yy869;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'T') goto yy861;
-					goto yy862;
+					if (yych <= 'T') goto yy870;
+					goto yy871;
 				} else {
-					if (yych == 'W') goto yy959;
+					if (yych == 'W') goto yy968;
 					goto yy59;
 				}
 			}
@@ -18275,53 +18485,53 @@ yy835:
 		if (yych <= 'r') {
 			if (yych <= 'f') {
 				if (yych <= 'c') {
-					if (yych <= 'Y') goto yy864;
+					if (yych <= 'Y') goto yy873;
 					goto yy59;
 				} else {
-					if (yych <= 'd') goto yy856;
+					if (yych <= 'd') goto yy865;
 					if (yych <= 'e') goto yy59;
-					goto yy857;
+					goto yy866;
 				}
 			} else {
 				if (yych <= 'h') {
 					if (yych <= 'g') goto yy59;
-					goto yy858;
+					goto yy867;
 				} else {
-					if (yych == 'm') goto yy859;
+					if (yych == 'm') goto yy868;
 					goto yy59;
 				}
 			}
 		} else {
 			if (yych <= 'w') {
 				if (yych <= 't') {
-					if (yych <= 's') goto yy860;
-					goto yy861;
+					if (yych <= 's') goto yy869;
+					goto yy870;
 				} else {
-					if (yych <= 'u') goto yy862;
+					if (yych <= 'u') goto yy871;
 					if (yych <= 'v') goto yy59;
-					goto yy959;
+					goto yy968;
 				}
 			} else {
 				if (yych <= 'y') {
 					if (yych <= 'x') goto yy59;
-					goto yy864;
+					goto yy873;
 				} else {
-					if (yych == 0xC2) goto yy865;
+					if (yych == 0xC2) goto yy874;
 					goto yy59;
 				}
 			}
 		}
 	}
-yy836:
-	YYDEBUG(836, *YYCURSOR);
+yy841:
+	YYDEBUG(841, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '(') {
 		if (yych <= '\t') {
 			if (yych <= 0x08) goto yy20;
-			goto yy834;
+			goto yy839;
 		} else {
-			if (yych == ' ') goto yy834;
+			if (yych == ' ') goto yy839;
 			goto yy20;
 		}
 	} else {
@@ -18329,46 +18539,46 @@ yy836:
 			if (yych <= ')') goto yy115;
 			if (yych <= 0xC1) goto yy20;
 		} else {
-			if (yych == 0xE2) goto yy838;
+			if (yych == 0xE2) goto yy843;
 			goto yy20;
 		}
 	}
-yy837:
-	YYDEBUG(837, *YYCURSOR);
+yy842:
+	YYDEBUG(842, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 0xA0) goto yy960;
+	if (yych == 0xA0) goto yy969;
 	goto yy59;
-yy838:
-	YYDEBUG(838, *YYCURSOR);
+yy843:
+	YYDEBUG(843, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0x80) goto yy961;
+	if (yych == 0x80) goto yy970;
 	goto yy59;
-yy839:
-	YYDEBUG(839, *YYCURSOR);
+yy844:
+	YYDEBUG(844, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'S') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'T') goto yy962;
-		if (yych == 't') goto yy962;
+		if (yych <= 'T') goto yy971;
+		if (yych == 't') goto yy971;
 		goto yy20;
 	}
-yy840:
-	YYDEBUG(840, *YYCURSOR);
+yy845:
+	YYDEBUG(845, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '-') {
 		if (yych <= ' ') {
-			if (yych == '\t') goto yy834;
+			if (yych == '\t') goto yy839;
 			if (yych <= 0x1F) goto yy20;
-			goto yy834;
+			goto yy839;
 		} else {
 			if (yych == ')') goto yy115;
 			if (yych <= ',') goto yy20;
@@ -18382,15 +18592,15 @@ yy840:
 		} else {
 			if (yych <= 0xC2) {
 				if (yych <= 0xC1) goto yy20;
-				goto yy837;
+				goto yy842;
 			} else {
-				if (yych == 0xE2) goto yy838;
+				if (yych == 0xE2) goto yy843;
 				goto yy20;
 			}
 		}
 	}
-yy841:
-	YYDEBUG(841, *YYCURSOR);
+yy846:
+	YYDEBUG(846, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'S') {
@@ -18404,46 +18614,46 @@ yy841:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'T') goto yy962;
+			if (yych <= 'T') goto yy971;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 't') goto yy963;
-			if (yych <= 'z') goto yy954;
+			if (yych == 't') goto yy972;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy842:
-	YYDEBUG(842, *YYCURSOR);
+yy847:
+	YYDEBUG(847, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'Q') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'R') goto yy964;
-		if (yych == 'r') goto yy964;
+		if (yych <= 'R') goto yy973;
+		if (yych == 'r') goto yy973;
 		goto yy20;
 	}
-yy843:
-	YYDEBUG(843, *YYCURSOR);
+yy848:
+	YYDEBUG(848, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'D') goto yy866;
-	if (yych == 'd') goto yy866;
-	goto yy835;
-yy844:
-	YYDEBUG(844, *YYCURSOR);
+	if (yych == 'D') goto yy875;
+	if (yych == 'd') goto yy875;
+	goto yy840;
+yy849:
+	YYDEBUG(849, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'R') {
 		if (yych == ')') goto yy115;
 		goto yy315;
 	} else {
-		if (yych <= 'S') goto yy965;
-		if (yych == 's') goto yy965;
+		if (yych <= 'S') goto yy974;
+		if (yych == 's') goto yy974;
 		goto yy315;
 	}
-yy845:
-	YYDEBUG(845, *YYCURSOR);
+yy850:
+	YYDEBUG(850, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'Q') {
@@ -18457,17 +18667,17 @@ yy845:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'R') goto yy964;
+			if (yych <= 'R') goto yy973;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'r') goto yy966;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'r') goto yy975;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy846:
-	YYDEBUG(846, *YYCURSOR);
+yy851:
+	YYDEBUG(851, *YYCURSOR);
 	yyaccept = 9;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'R') {
@@ -18481,37 +18691,37 @@ yy846:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'S') goto yy965;
+			if (yych <= 'S') goto yy974;
 			if (yych == '_') goto yy297;
 			goto yy315;
 		} else {
-			if (yych == 's') goto yy967;
-			if (yych <= 'z') goto yy954;
+			if (yych == 's') goto yy976;
+			if (yych <= 'z') goto yy963;
 			goto yy315;
 		}
 	}
-yy847:
-	YYDEBUG(847, *YYCURSOR);
+yy852:
+	YYDEBUG(852, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') goto yy20;
-	if (yych <= '5') goto yy968;
+	if (yych <= '5') goto yy977;
 	if (yych <= '9') goto yy115;
 	if (yych <= ':') goto yy393;
 	goto yy20;
-yy848:
-	YYDEBUG(848, *YYCURSOR);
+yy853:
+	YYDEBUG(853, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
-		if (yych == '.') goto yy969;
+		if (yych == '.') goto yy978;
 	} else {
-		if (yych <= '9') goto yy850;
-		if (yych <= ':') goto yy969;
+		if (yych <= '9') goto yy855;
+		if (yych <= ':') goto yy978;
 	}
-yy849:
-	YYDEBUG(849, *YYCURSOR);
-#line 1955 "ext/date/lib/parse_date.re"
+yy854:
+	YYDEBUG(854, *YYCURSOR);
+#line 1958 "ext/date/lib/parse_date.re"
 	{
 		int tz_not_found;
 		DEBUG_OUTPUT("dateshortwithtimeshort | dateshortwithtimelong | dateshortwithtimelongtz");
@@ -18540,52 +18750,99 @@ yy849:
 		TIMELIB_DEINIT;
 		return TIMELIB_SHORTDATE_WITH_TIME;
 	}
-#line 18544 "ext/date/lib/parse_date.c"
-yy850:
-	YYDEBUG(850, *YYCURSOR);
+#line 18754 "ext/date/lib/parse_date.c"
+yy855:
+	YYDEBUG(855, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy969;
-	if (yych == ':') goto yy969;
-	goto yy849;
-yy851:
-	YYDEBUG(851, *YYCURSOR);
+	if (yych == '.') goto yy978;
+	if (yych == ':') goto yy978;
+	goto yy854;
+yy856:
+	YYDEBUG(856, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
-		if (yych == '.') goto yy970;
-		goto yy849;
+		if (yych == '.') goto yy979;
+		goto yy854;
 	} else {
-		if (yych <= '9') goto yy971;
-		if (yych <= ':') goto yy970;
-		goto yy849;
+		if (yych <= '9') goto yy980;
+		if (yych <= ':') goto yy979;
+		goto yy854;
 	}
-yy852:
-	YYDEBUG(852, *YYCURSOR);
+yy857:
+	YYDEBUG(857, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '.') goto yy970;
-	if (yych == ':') goto yy970;
-	goto yy849;
-yy853:
-	YYDEBUG(853, *YYCURSOR);
+	if (yych == '.') goto yy979;
+	if (yych == ':') goto yy979;
+	goto yy854;
+yy858:
+	YYDEBUG(858, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'M') goto yy859;
+	if (yych != 'm') goto yy59;
+yy859:
+	YYDEBUG(859, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 0x1F) {
+		if (yych <= 0x00) goto yy981;
+		if (yych == '\t') goto yy981;
+		goto yy59;
+	} else {
+		if (yych <= ' ') goto yy981;
+		if (yych == '.') goto yy983;
+		goto yy59;
+	}
+yy860:
+	YYDEBUG(860, *YYCURSOR);
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
+	yych = *YYCURSOR;
+	if (yych <= '`') {
+		if (yych <= 'A') {
+			if (yych <= '@') goto yy59;
+			goto yy693;
+		} else {
+			if (yych == 'P') goto yy693;
+			goto yy59;
+		}
+	} else {
+		if (yych <= 'p') {
+			if (yych <= 'a') goto yy693;
+			if (yych <= 'o') goto yy59;
+			goto yy693;
+		} else {
+			if (yych == 0xC2) goto yy694;
+			goto yy59;
+		}
+	}
+yy861:
+	YYDEBUG(861, *YYCURSOR);
+	++YYCURSOR;
+	if (YYLIMIT <= YYCURSOR) YYFILL(1);
+	yych = *YYCURSOR;
+	if (yych == 0xAF) goto yy984;
+	goto yy59;
+yy862:
+	YYDEBUG(862, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy325;
-	if (yych <= '9') goto yy972;
+	if (yych <= '9') goto yy985;
 	goto yy325;
-yy854:
-	YYDEBUG(854, *YYCURSOR);
+yy863:
+	YYDEBUG(863, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'X') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'Y') goto yy973;
-		if (yych == 'y') goto yy973;
+		if (yych <= 'Y') goto yy986;
+		if (yych == 'y') goto yy986;
 		goto yy20;
 	}
-yy855:
-	YYDEBUG(855, *YYCURSOR);
+yy864:
+	YYDEBUG(864, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
@@ -18599,160 +18856,160 @@ yy855:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'Y') goto yy973;
+			if (yych <= 'Y') goto yy986;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'y') goto yy974;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'y') goto yy987;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy856:
-	YYDEBUG(856, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy975;
-	if (yych == 'a') goto yy975;
-	goto yy59;
-yy857:
-	YYDEBUG(857, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'R') {
-		if (yych == 'O') goto yy976;
-		if (yych <= 'Q') goto yy59;
-		goto yy977;
-	} else {
-		if (yych <= 'o') {
-			if (yych <= 'n') goto yy59;
-			goto yy976;
-		} else {
-			if (yych == 'r') goto yy977;
-			goto yy59;
-		}
-	}
-yy858:
-	YYDEBUG(858, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'O') goto yy978;
-	if (yych == 'o') goto yy978;
-	goto yy59;
-yy859:
-	YYDEBUG(859, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'S') {
-		if (yych <= 'N') {
-			if (yych == 'I') goto yy979;
-			goto yy59;
-		} else {
-			if (yych <= 'O') goto yy980;
-			if (yych <= 'R') goto yy59;
-			goto yy981;
-		}
-	} else {
-		if (yych <= 'n') {
-			if (yych == 'i') goto yy979;
-			goto yy59;
-		} else {
-			if (yych <= 'o') goto yy980;
-			if (yych == 's') goto yy981;
-			goto yy59;
-		}
-	}
-yy860:
-	YYDEBUG(860, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'U') {
-		if (yych <= 'D') {
-			if (yych == 'A') goto yy983;
-			goto yy59;
-		} else {
-			if (yych <= 'E') goto yy984;
-			if (yych <= 'T') goto yy59;
-			goto yy985;
-		}
-	} else {
-		if (yych <= 'd') {
-			if (yych == 'a') goto yy983;
-			goto yy59;
-		} else {
-			if (yych <= 'e') goto yy984;
-			if (yych == 'u') goto yy985;
-			goto yy59;
-		}
-	}
-yy861:
-	YYDEBUG(861, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'U') {
-		if (yych == 'H') goto yy986;
-		if (yych <= 'T') goto yy59;
-		goto yy987;
-	} else {
-		if (yych <= 'h') {
-			if (yych <= 'g') goto yy59;
-			goto yy986;
-		} else {
-			if (yych == 'u') goto yy987;
-			goto yy59;
-		}
-	}
-yy862:
-	YYDEBUG(862, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy988;
-	if (yych == 's') goto yy988;
-	goto yy59;
-yy863:
-	YYDEBUG(863, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy989;
-	if (yych == 'e') goto yy989;
-	goto yy59;
-yy864:
-	YYDEBUG(864, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy990;
-	if (yych == 'e') goto yy990;
-	goto yy59;
 yy865:
 	YYDEBUG(865, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 0xB5) goto yy991;
+	if (yych == 'A') goto yy988;
+	if (yych == 'a') goto yy988;
 	goto yy59;
 yy866:
 	YYDEBUG(866, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy992;
-	if (yych == 'a') goto yy992;
-	goto yy59;
+	if (yych <= 'R') {
+		if (yych == 'O') goto yy989;
+		if (yych <= 'Q') goto yy59;
+		goto yy990;
+	} else {
+		if (yych <= 'o') {
+			if (yych <= 'n') goto yy59;
+			goto yy989;
+		} else {
+			if (yych == 'r') goto yy990;
+			goto yy59;
+		}
+	}
 yy867:
 	YYDEBUG(867, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'O') goto yy991;
+	if (yych == 'o') goto yy991;
+	goto yy59;
+yy868:
+	YYDEBUG(868, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'S') {
+		if (yych <= 'N') {
+			if (yych == 'I') goto yy992;
+			goto yy59;
+		} else {
+			if (yych <= 'O') goto yy993;
+			if (yych <= 'R') goto yy59;
+			goto yy994;
+		}
+	} else {
+		if (yych <= 'n') {
+			if (yych == 'i') goto yy992;
+			goto yy59;
+		} else {
+			if (yych <= 'o') goto yy993;
+			if (yych == 's') goto yy994;
+			goto yy59;
+		}
+	}
+yy869:
+	YYDEBUG(869, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'U') {
+		if (yych <= 'D') {
+			if (yych == 'A') goto yy996;
+			goto yy59;
+		} else {
+			if (yych <= 'E') goto yy997;
+			if (yych <= 'T') goto yy59;
+			goto yy998;
+		}
+	} else {
+		if (yych <= 'd') {
+			if (yych == 'a') goto yy996;
+			goto yy59;
+		} else {
+			if (yych <= 'e') goto yy997;
+			if (yych == 'u') goto yy998;
+			goto yy59;
+		}
+	}
+yy870:
+	YYDEBUG(870, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'U') {
+		if (yych == 'H') goto yy999;
+		if (yych <= 'T') goto yy59;
+		goto yy1000;
+	} else {
+		if (yych <= 'h') {
+			if (yych <= 'g') goto yy59;
+			goto yy999;
+		} else {
+			if (yych == 'u') goto yy1000;
+			goto yy59;
+		}
+	}
+yy871:
+	YYDEBUG(871, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'S') goto yy1001;
+	if (yych == 's') goto yy1001;
+	goto yy59;
+yy872:
+	YYDEBUG(872, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy1002;
+	if (yych == 'e') goto yy1002;
+	goto yy59;
+yy873:
+	YYDEBUG(873, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy1003;
+	if (yych == 'e') goto yy1003;
+	goto yy59;
+yy874:
+	YYDEBUG(874, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 0xB5) goto yy1004;
+	goto yy59;
+yy875:
+	YYDEBUG(875, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'A') goto yy1005;
+	if (yych == 'a') goto yy1005;
+	goto yy59;
+yy876:
+	YYDEBUG(876, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
 	if (yych <= 'c') {
 		if (yych <= 'M') {
 			if (yych <= 'F') {
-				if (yych == 'D') goto yy856;
+				if (yych == 'D') goto yy865;
 				if (yych <= 'E') goto yy59;
-				goto yy857;
+				goto yy866;
 			} else {
-				if (yych == 'H') goto yy858;
+				if (yych == 'H') goto yy867;
 				if (yych <= 'L') goto yy59;
-				goto yy859;
+				goto yy868;
 			}
 		} else {
 			if (yych <= 'U') {
 				if (yych <= 'R') goto yy59;
-				if (yych <= 'S') goto yy860;
-				if (yych <= 'T') goto yy861;
-				goto yy862;
+				if (yych <= 'S') goto yy869;
+				if (yych <= 'T') goto yy870;
+				goto yy871;
 			} else {
 				if (yych <= 'W') {
 					if (yych <= 'V') goto yy59;
-					goto yy863;
+					goto yy872;
 				} else {
-					if (yych == 'Y') goto yy864;
+					if (yych == 'Y') goto yy873;
 					goto yy59;
 				}
 			}
@@ -18760,57 +19017,57 @@ yy867:
 	} else {
 		if (yych <= 's') {
 			if (yych <= 'g') {
-				if (yych <= 'd') goto yy856;
-				if (yych == 'f') goto yy857;
+				if (yych <= 'd') goto yy865;
+				if (yych == 'f') goto yy866;
 				goto yy59;
 			} else {
 				if (yych <= 'l') {
-					if (yych <= 'h') goto yy858;
+					if (yych <= 'h') goto yy867;
 					goto yy59;
 				} else {
-					if (yych <= 'm') goto yy859;
+					if (yych <= 'm') goto yy868;
 					if (yych <= 'r') goto yy59;
-					goto yy860;
+					goto yy869;
 				}
 			}
 		} else {
 			if (yych <= 'w') {
-				if (yych <= 't') goto yy861;
-				if (yych <= 'u') goto yy862;
+				if (yych <= 't') goto yy870;
+				if (yych <= 'u') goto yy871;
 				if (yych <= 'v') goto yy59;
-				goto yy863;
+				goto yy872;
 			} else {
 				if (yych <= 'y') {
 					if (yych <= 'x') goto yy59;
-					goto yy864;
+					goto yy873;
 				} else {
-					if (yych == 0xC2) goto yy993;
+					if (yych == 0xC2) goto yy1006;
 					goto yy59;
 				}
 			}
 		}
 	}
-yy868:
-	YYDEBUG(868, *YYCURSOR);
+yy877:
+	YYDEBUG(877, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0xAF) goto yy994;
+	if (yych == 0xAF) goto yy1007;
 	goto yy59;
-yy869:
-	YYDEBUG(869, *YYCURSOR);
+yy878:
+	YYDEBUG(878, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'G') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'H') goto yy995;
-		if (yych == 'h') goto yy995;
+		if (yych <= 'H') goto yy1008;
+		if (yych == 'h') goto yy1008;
 		goto yy20;
 	}
-yy870:
-	YYDEBUG(870, *YYCURSOR);
+yy879:
+	YYDEBUG(879, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'G') {
@@ -18824,28 +19081,28 @@ yy870:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'H') goto yy995;
+			if (yych <= 'H') goto yy1008;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'h') goto yy996;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'h') goto yy1009;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy871:
-	YYDEBUG(871, *YYCURSOR);
+yy880:
+	YYDEBUG(880, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'Q') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'R') goto yy973;
-		if (yych == 'r') goto yy973;
+		if (yych <= 'R') goto yy986;
+		if (yych == 'r') goto yy986;
 		goto yy20;
 	}
-yy872:
-	YYDEBUG(872, *YYCURSOR);
+yy881:
+	YYDEBUG(881, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'Q') {
@@ -18859,29 +19116,29 @@ yy872:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'R') goto yy973;
+			if (yych <= 'R') goto yy986;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'r') goto yy974;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'r') goto yy987;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy873:
-	YYDEBUG(873, *YYCURSOR);
+yy882:
+	YYDEBUG(882, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'T') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'U') goto yy997;
-		if (yych == 'u') goto yy997;
+		if (yych <= 'U') goto yy1010;
+		if (yych == 'u') goto yy1010;
 		goto yy20;
 	}
-yy874:
-	YYDEBUG(874, *YYCURSOR);
+yy883:
+	YYDEBUG(883, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'T') {
@@ -18895,53 +19152,53 @@ yy874:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'U') goto yy997;
+			if (yych <= 'U') goto yy1010;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'u') goto yy998;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'u') goto yy1011;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy875:
-	YYDEBUG(875, *YYCURSOR);
+yy884:
+	YYDEBUG(884, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '@') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'A') goto yy999;
-		if (yych == 'a') goto yy999;
+		if (yych <= 'A') goto yy1012;
+		if (yych == 'a') goto yy1012;
 		goto yy20;
 	}
-yy876:
-	YYDEBUG(876, *YYCURSOR);
+yy885:
+	YYDEBUG(885, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'A') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'B') goto yy1000;
-		if (yych == 'b') goto yy1000;
+		if (yych <= 'B') goto yy1013;
+		if (yych == 'b') goto yy1013;
 		goto yy20;
 	}
-yy877:
-	YYDEBUG(877, *YYCURSOR);
+yy886:
+	YYDEBUG(886, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'G') {
 		if (yych == ')') goto yy115;
 		goto yy20;
 	} else {
-		if (yych <= 'H') goto yy1001;
-		if (yych == 'h') goto yy1001;
+		if (yych <= 'H') goto yy1014;
+		if (yych == 'h') goto yy1014;
 		goto yy20;
 	}
-yy878:
-	YYDEBUG(878, *YYCURSOR);
+yy887:
+	YYDEBUG(887, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '@') {
@@ -18955,18 +19212,18 @@ yy878:
 		}
 	} else {
 		if (yych <= '_') {
-			if (yych <= 'A') goto yy999;
+			if (yych <= 'A') goto yy1012;
 			if (yych <= '^') goto yy20;
 			goto yy297;
 		} else {
 			if (yych <= '`') goto yy20;
-			if (yych <= 'a') goto yy1002;
-			if (yych <= 'z') goto yy954;
+			if (yych <= 'a') goto yy1015;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy879:
-	YYDEBUG(879, *YYCURSOR);
+yy888:
+	YYDEBUG(888, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'A') {
@@ -18980,17 +19237,17 @@ yy879:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'B') goto yy1000;
+			if (yych <= 'B') goto yy1013;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'b') goto yy1003;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'b') goto yy1016;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy880:
-	YYDEBUG(880, *YYCURSOR);
+yy889:
+	YYDEBUG(889, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'G') {
@@ -19004,147 +19261,111 @@ yy880:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'H') goto yy1001;
+			if (yych <= 'H') goto yy1014;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'h') goto yy1004;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'h') goto yy1017;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
-	}
-yy881:
-	YYDEBUG(881, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1005;
-	goto yy59;
-yy882:
-	YYDEBUG(882, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == '0') goto yy1005;
-	goto yy59;
-yy883:
-	YYDEBUG(883, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'N') {
-		if (yych == ')') goto yy115;
-		goto yy20;
-	} else {
-		if (yych <= 'O') goto yy1006;
-		if (yych == 'o') goto yy1006;
-		goto yy20;
-	}
-yy884:
-	YYDEBUG(884, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'X') {
-		if (yych == ')') goto yy115;
-		goto yy20;
-	} else {
-		if (yych <= 'Y') goto yy1007;
-		if (yych == 'y') goto yy1007;
-		goto yy20;
-	}
-yy885:
-	YYDEBUG(885, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'N') {
-		if (yych <= ',') {
-			if (yych == ')') goto yy115;
-			goto yy20;
-		} else {
-			if (yych == '.') goto yy20;
-			if (yych <= '/') goto yy297;
-			goto yy20;
-		}
-	} else {
-		if (yych <= '`') {
-			if (yych <= 'O') goto yy1006;
-			if (yych == '_') goto yy297;
-			goto yy20;
-		} else {
-			if (yych == 'o') goto yy1008;
-			if (yych <= 'z') goto yy954;
-			goto yy20;
-		}
-	}
-yy886:
-	YYDEBUG(886, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'X') {
-		if (yych <= ',') {
-			if (yych == ')') goto yy115;
-			goto yy20;
-		} else {
-			if (yych == '.') goto yy20;
-			if (yych <= '/') goto yy297;
-			goto yy20;
-		}
-	} else {
-		if (yych <= '`') {
-			if (yych <= 'Y') goto yy1007;
-			if (yych == '_') goto yy297;
-			goto yy20;
-		} else {
-			if (yych == 'y') goto yy1009;
-			if (yych <= 'z') goto yy954;
-			goto yy20;
-		}
-	}
-yy887:
-	YYDEBUG(887, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'C') {
-		if (yych == ')') goto yy115;
-		goto yy20;
-	} else {
-		if (yych <= 'D') goto yy1010;
-		if (yych == 'd') goto yy1010;
-		goto yy20;
-	}
-yy888:
-	YYDEBUG(888, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'C') {
-		if (yych <= ',') {
-			if (yych == ')') goto yy115;
-			goto yy20;
-		} else {
-			if (yych == '.') goto yy20;
-			if (yych <= '/') goto yy297;
-			goto yy20;
-		}
-	} else {
-		if (yych <= '`') {
-			if (yych <= 'D') goto yy1010;
-			if (yych == '_') goto yy297;
-			goto yy20;
-		} else {
-			if (yych == 'd') goto yy1011;
-			if (yych <= 'z') goto yy954;
-			goto yy20;
-		}
-	}
-yy889:
-	YYDEBUG(889, *YYCURSOR);
-	yyaccept = 2;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'C') {
-		if (yych == ')') goto yy115;
-		goto yy20;
-	} else {
-		if (yych <= 'D') goto yy1012;
-		if (yych == 'd') goto yy1012;
-		goto yy20;
 	}
 yy890:
 	YYDEBUG(890, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy1018;
+	goto yy59;
+yy891:
+	YYDEBUG(891, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == '0') goto yy1018;
+	goto yy59;
+yy892:
+	YYDEBUG(892, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'N') {
+		if (yych == ')') goto yy115;
+		goto yy20;
+	} else {
+		if (yych <= 'O') goto yy1019;
+		if (yych == 'o') goto yy1019;
+		goto yy20;
+	}
+yy893:
+	YYDEBUG(893, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'X') {
+		if (yych == ')') goto yy115;
+		goto yy20;
+	} else {
+		if (yych <= 'Y') goto yy1020;
+		if (yych == 'y') goto yy1020;
+		goto yy20;
+	}
+yy894:
+	YYDEBUG(894, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'N') {
+		if (yych <= ',') {
+			if (yych == ')') goto yy115;
+			goto yy20;
+		} else {
+			if (yych == '.') goto yy20;
+			if (yych <= '/') goto yy297;
+			goto yy20;
+		}
+	} else {
+		if (yych <= '`') {
+			if (yych <= 'O') goto yy1019;
+			if (yych == '_') goto yy297;
+			goto yy20;
+		} else {
+			if (yych == 'o') goto yy1021;
+			if (yych <= 'z') goto yy963;
+			goto yy20;
+		}
+	}
+yy895:
+	YYDEBUG(895, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'X') {
+		if (yych <= ',') {
+			if (yych == ')') goto yy115;
+			goto yy20;
+		} else {
+			if (yych == '.') goto yy20;
+			if (yych <= '/') goto yy297;
+			goto yy20;
+		}
+	} else {
+		if (yych <= '`') {
+			if (yych <= 'Y') goto yy1020;
+			if (yych == '_') goto yy297;
+			goto yy20;
+		} else {
+			if (yych == 'y') goto yy1022;
+			if (yych <= 'z') goto yy963;
+			goto yy20;
+		}
+	}
+yy896:
+	YYDEBUG(896, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'C') {
+		if (yych == ')') goto yy115;
+		goto yy20;
+	} else {
+		if (yych <= 'D') goto yy1023;
+		if (yych == 'd') goto yy1023;
+		goto yy20;
+	}
+yy897:
+	YYDEBUG(897, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'C') {
@@ -19158,36 +19379,72 @@ yy890:
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych <= 'D') goto yy1012;
+			if (yych <= 'D') goto yy1023;
 			if (yych == '_') goto yy297;
 			goto yy20;
 		} else {
-			if (yych == 'd') goto yy1013;
-			if (yych <= 'z') goto yy954;
+			if (yych == 'd') goto yy1024;
+			if (yych <= 'z') goto yy963;
 			goto yy20;
 		}
 	}
-yy891:
-	YYDEBUG(891, *YYCURSOR);
+yy898:
+	YYDEBUG(898, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'C') {
+		if (yych == ')') goto yy115;
+		goto yy20;
+	} else {
+		if (yych <= 'D') goto yy1025;
+		if (yych == 'd') goto yy1025;
+		goto yy20;
+	}
+yy899:
+	YYDEBUG(899, *YYCURSOR);
+	yyaccept = 2;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'C') {
+		if (yych <= ',') {
+			if (yych == ')') goto yy115;
+			goto yy20;
+		} else {
+			if (yych == '.') goto yy20;
+			if (yych <= '/') goto yy297;
+			goto yy20;
+		}
+	} else {
+		if (yych <= '`') {
+			if (yych <= 'D') goto yy1025;
+			if (yych == '_') goto yy297;
+			goto yy20;
+		} else {
+			if (yych == 'd') goto yy1026;
+			if (yych <= 'z') goto yy963;
+			goto yy20;
+		}
+	}
+yy900:
+	YYDEBUG(900, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1014;
+	if (yych <= '9') goto yy1027;
 	goto yy59;
-yy892:
-	YYDEBUG(892, *YYCURSOR);
+yy901:
+	YYDEBUG(901, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1014;
+	if (yych <= '2') goto yy1027;
 	goto yy59;
-yy893:
-	YYDEBUG(893, *YYCURSOR);
+yy902:
+	YYDEBUG(902, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '0') goto yy1015;
-	if (yych <= '1') goto yy1016;
+	if (yych <= '0') goto yy1028;
+	if (yych <= '1') goto yy1029;
 	goto yy59;
-yy894:
-	YYDEBUG(894, *YYCURSOR);
+yy903:
+	YYDEBUG(903, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'W') {
@@ -19202,10 +19459,10 @@ yy894:
 				}
 			} else {
 				if (yych <= '/') {
-					if (yych <= '-') goto yy893;
+					if (yych <= '-') goto yy902;
 					goto yy20;
 				} else {
-					if (yych <= '9') goto yy1017;
+					if (yych <= '9') goto yy1030;
 					if (yych <= 'C') goto yy20;
 					goto yy196;
 				}
@@ -19270,13 +19527,13 @@ yy894:
 			}
 		}
 	}
-yy895:
-	YYDEBUG(895, *YYCURSOR);
+yy904:
+	YYDEBUG(904, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
-		goto yy1017;
+		goto yy1030;
 	} else {
 		if (yych <= 0xC2) {
 			if (yych <= 0xC1) goto yy196;
@@ -19286,241 +19543,241 @@ yy895:
 			goto yy196;
 		}
 	}
-yy896:
-	YYDEBUG(896, *YYCURSOR);
+yy905:
+	YYDEBUG(905, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy1018;
-	if (yych <= '6') goto yy1019;
+	if (yych <= '5') goto yy1031;
+	if (yych <= '6') goto yy1032;
 	goto yy59;
-yy897:
-	YYDEBUG(897, *YYCURSOR);
+yy906:
+	YYDEBUG(906, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1020;
+	if (yych <= '9') goto yy1033;
 	goto yy59;
-yy898:
-	YYDEBUG(898, *YYCURSOR);
+yy907:
+	YYDEBUG(907, *YYCURSOR);
 	++YYCURSOR;
 	goto yy567;
-yy899:
-	YYDEBUG(899, *YYCURSOR);
+yy908:
+	YYDEBUG(908, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	YYDEBUG(900, *YYCURSOR);
+	YYDEBUG(909, *YYCURSOR);
 	if (yych <= '/') goto yy177;
-	if (yych <= '9') goto yy899;
+	if (yych <= '9') goto yy908;
 	goto yy177;
-yy901:
-	YYDEBUG(901, *YYCURSOR);
+yy910:
+	YYDEBUG(910, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy224;
-	if (yych <= '9') goto yy1022;
+	if (yych <= '9') goto yy1035;
 	goto yy224;
-yy902:
-	YYDEBUG(902, *YYCURSOR);
+yy911:
+	YYDEBUG(911, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1023;
+	if (yych <= '9') goto yy1036;
 	goto yy59;
-yy903:
-	YYDEBUG(903, *YYCURSOR);
+yy912:
+	YYDEBUG(912, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '/') goto yy567;
-		if (yych <= '9') goto yy1024;
+		if (yych <= '9') goto yy1037;
 		if (yych <= 'm') goto yy567;
-		goto yy741;
+		goto yy746;
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
-			goto yy741;
+			goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
-yy904:
-	YYDEBUG(904, *YYCURSOR);
+yy913:
+	YYDEBUG(913, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '1') {
 			if (yych <= '/') goto yy567;
-			goto yy1024;
+			goto yy1037;
 		} else {
-			if (yych <= '9') goto yy737;
+			if (yych <= '9') goto yy742;
 			if (yych <= 'm') goto yy567;
-			goto yy741;
+			goto yy746;
 		}
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
-			goto yy741;
+			goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
-yy905:
-	YYDEBUG(905, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1026;
-	if (yych <= '3') goto yy1027;
-	if (yych <= '9') goto yy1028;
-	goto yy59;
-yy906:
-	YYDEBUG(906, *YYCURSOR);
-	yyaccept = 18;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '-') goto yy1029;
-	if (yych <= '0') goto yy752;
-	if (yych <= '9') goto yy1030;
-	goto yy752;
-yy907:
-	YYDEBUG(907, *YYCURSOR);
-	yyaccept = 18;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '-') goto yy1029;
-	if (yych <= '/') goto yy752;
-	if (yych <= '9') goto yy1030;
-	goto yy752;
-yy908:
-	YYDEBUG(908, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1030;
-	goto yy59;
-yy909:
-	YYDEBUG(909, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '6') goto yy1030;
-	goto yy59;
-yy910:
-	YYDEBUG(910, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy1031;
-	if (yych == 'r') goto yy1031;
-	goto yy59;
-yy911:
-	YYDEBUG(911, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'G') goto yy1032;
-	if (yych == 'g') goto yy1032;
-	goto yy59;
-yy912:
-	YYDEBUG(912, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy1033;
-	if (yych == 'c') goto yy1033;
-	goto yy59;
-yy913:
-	YYDEBUG(913, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'B') goto yy1034;
-	if (yych == 'b') goto yy1034;
-	goto yy59;
 yy914:
 	YYDEBUG(914, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy1035;
-	if (yych == 'n') goto yy1035;
+	if (yych <= '/') goto yy59;
+	if (yych <= '2') goto yy1039;
+	if (yych <= '3') goto yy1040;
+	if (yych <= '9') goto yy1041;
 	goto yy59;
 yy915:
 	YYDEBUG(915, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'N') {
-		if (yych == 'L') goto yy1036;
-		if (yych <= 'M') goto yy59;
-		goto yy1037;
-	} else {
-		if (yych <= 'l') {
-			if (yych <= 'k') goto yy59;
-			goto yy1036;
-		} else {
-			if (yych == 'n') goto yy1037;
-			goto yy59;
-		}
-	}
+	yyaccept = 18;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '-') goto yy1042;
+	if (yych <= '0') goto yy757;
+	if (yych <= '9') goto yy1043;
+	goto yy757;
 yy916:
 	YYDEBUG(916, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'Y') {
-		if (yych == 'R') goto yy1038;
-		if (yych <= 'X') goto yy59;
-		goto yy1039;
-	} else {
-		if (yych <= 'r') {
-			if (yych <= 'q') goto yy59;
-			goto yy1038;
-		} else {
-			if (yych == 'y') goto yy1039;
-			goto yy59;
-		}
-	}
+	yyaccept = 18;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '-') goto yy1042;
+	if (yych <= '/') goto yy757;
+	if (yych <= '9') goto yy1043;
+	goto yy757;
 yy917:
 	YYDEBUG(917, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'V') goto yy1033;
-	if (yych == 'v') goto yy1033;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy1043;
 	goto yy59;
 yy918:
 	YYDEBUG(918, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy1040;
-	if (yych == 't') goto yy1040;
+	if (yych <= '/') goto yy59;
+	if (yych <= '6') goto yy1043;
 	goto yy59;
 yy919:
 	YYDEBUG(919, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'P') goto yy1041;
-	if (yych == 'p') goto yy1041;
+	if (yych == 'R') goto yy1044;
+	if (yych == 'r') goto yy1044;
 	goto yy59;
 yy920:
 	YYDEBUG(920, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '0') goto yy59;
-	if (yych <= '9') goto yy1030;
+	if (yych == 'G') goto yy1045;
+	if (yych == 'g') goto yy1045;
 	goto yy59;
 yy921:
 	YYDEBUG(921, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'P') goto yy940;
-	if (yych == 'p') goto yy940;
+	if (yych == 'C') goto yy1046;
+	if (yych == 'c') goto yy1046;
 	goto yy59;
 yy922:
 	YYDEBUG(922, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1042;
-	if (yych <= '3') goto yy1044;
-	if (yych <= '9') goto yy1045;
+	if (yych == 'B') goto yy1047;
+	if (yych == 'b') goto yy1047;
 	goto yy59;
 yy923:
 	YYDEBUG(923, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '/') goto yy1046;
+	if (yych == 'N') goto yy1048;
+	if (yych == 'n') goto yy1048;
 	goto yy59;
 yy924:
 	YYDEBUG(924, *YYCURSOR);
 	yych = *++YYCURSOR;
+	if (yych <= 'N') {
+		if (yych == 'L') goto yy1049;
+		if (yych <= 'M') goto yy59;
+		goto yy1050;
+	} else {
+		if (yych <= 'l') {
+			if (yych <= 'k') goto yy59;
+			goto yy1049;
+		} else {
+			if (yych == 'n') goto yy1050;
+			goto yy59;
+		}
+	}
+yy925:
+	YYDEBUG(925, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= 'Y') {
+		if (yych == 'R') goto yy1051;
+		if (yych <= 'X') goto yy59;
+		goto yy1052;
+	} else {
+		if (yych <= 'r') {
+			if (yych <= 'q') goto yy59;
+			goto yy1051;
+		} else {
+			if (yych == 'y') goto yy1052;
+			goto yy59;
+		}
+	}
+yy926:
+	YYDEBUG(926, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'V') goto yy1046;
+	if (yych == 'v') goto yy1046;
+	goto yy59;
+yy927:
+	YYDEBUG(927, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'T') goto yy1053;
+	if (yych == 't') goto yy1053;
+	goto yy59;
+yy928:
+	YYDEBUG(928, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'P') goto yy1054;
+	if (yych == 'p') goto yy1054;
+	goto yy59;
+yy929:
+	YYDEBUG(929, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '0') goto yy59;
+	if (yych <= '9') goto yy1043;
+	goto yy59;
+yy930:
+	YYDEBUG(930, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'P') goto yy949;
+	if (yych == 'p') goto yy949;
+	goto yy59;
+yy931:
+	YYDEBUG(931, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '2') goto yy1055;
+	if (yych <= '3') goto yy1057;
+	if (yych <= '9') goto yy1058;
+	goto yy59;
+yy932:
+	YYDEBUG(932, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == '/') goto yy1059;
+	goto yy59;
+yy933:
+	YYDEBUG(933, *YYCURSOR);
+	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy1047;
+		if (yych <= '9') goto yy1060;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
 		if (yych == 0xE2) goto yy98;
 		goto yy196;
 	}
-yy925:
-	YYDEBUG(925, *YYCURSOR);
+yy934:
+	YYDEBUG(934, *YYCURSOR);
 	yyaccept = 21;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
@@ -19530,7 +19787,7 @@ yy925:
 				if (yych >= ' ') goto yy196;
 			} else {
 				if (yych <= '9') {
-					if (yych >= '0') goto yy1047;
+					if (yych >= '0') goto yy1060;
 				} else {
 					if (yych == 'D') goto yy196;
 				}
@@ -19582,9 +19839,9 @@ yy925:
 			}
 		}
 	}
-yy926:
-	YYDEBUG(926, *YYCURSOR);
-#line 1713 "ext/date/lib/parse_date.re"
+yy935:
+	YYDEBUG(935, *YYCURSOR);
+#line 1714 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("pgydotd");
@@ -19597,47 +19854,47 @@ yy926:
 		TIMELIB_DEINIT;
 		return TIMELIB_PG_YEARDAY;
 	}
-#line 19601 "ext/date/lib/parse_date.c"
-yy927:
-	YYDEBUG(927, *YYCURSOR);
+#line 19858 "ext/date/lib/parse_date.c"
+yy936:
+	YYDEBUG(936, *YYCURSOR);
 	yyaccept = 21;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'E') {
 			if (yych <= '/') {
 				if (yych <= '\t') {
-					if (yych <= 0x08) goto yy926;
+					if (yych <= 0x08) goto yy935;
 					goto yy196;
 				} else {
 					if (yych == ' ') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			} else {
 				if (yych <= '9') {
-					if (yych <= '1') goto yy1047;
-					goto yy1049;
+					if (yych <= '1') goto yy1060;
+					goto yy1062;
 				} else {
 					if (yych == 'D') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		} else {
 			if (yych <= 'M') {
 				if (yych <= 'G') {
 					if (yych <= 'F') goto yy196;
-					goto yy926;
+					goto yy935;
 				} else {
 					if (yych <= 'H') goto yy196;
-					if (yych <= 'L') goto yy926;
+					if (yych <= 'L') goto yy935;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'R') goto yy926;
+					if (yych <= 'R') goto yy935;
 					goto yy196;
 				} else {
 					if (yych == 'W') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		}
@@ -19646,76 +19903,76 @@ yy927:
 			if (yych <= 'f') {
 				if (yych <= 'c') {
 					if (yych <= 'Y') goto yy196;
-					goto yy926;
+					goto yy935;
 				} else {
-					if (yych == 'e') goto yy926;
+					if (yych == 'e') goto yy935;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'h') {
-					if (yych <= 'g') goto yy926;
+					if (yych <= 'g') goto yy935;
 					goto yy196;
 				} else {
 					if (yych == 'm') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
 					if (yych <= 'u') goto yy196;
-					goto yy926;
+					goto yy935;
 				} else {
-					if (yych == 'x') goto yy926;
+					if (yych == 'x') goto yy935;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 0xC2) {
-					if (yych <= 0xC1) goto yy926;
+					if (yych <= 0xC1) goto yy935;
 					goto yy97;
 				} else {
 					if (yych == 0xE2) goto yy98;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		}
 	}
-yy928:
-	YYDEBUG(928, *YYCURSOR);
+yy937:
+	YYDEBUG(937, *YYCURSOR);
 	yyaccept = 21;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
 		if (yych <= 'E') {
 			if (yych <= ' ') {
 				if (yych == '\t') goto yy196;
-				if (yych <= 0x1F) goto yy926;
+				if (yych <= 0x1F) goto yy935;
 				goto yy196;
 			} else {
 				if (yych <= '9') {
-					if (yych <= '/') goto yy926;
-					goto yy1049;
+					if (yych <= '/') goto yy935;
+					goto yy1062;
 				} else {
 					if (yych == 'D') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		} else {
 			if (yych <= 'M') {
 				if (yych <= 'G') {
 					if (yych <= 'F') goto yy196;
-					goto yy926;
+					goto yy935;
 				} else {
 					if (yych <= 'H') goto yy196;
-					if (yych <= 'L') goto yy926;
+					if (yych <= 'L') goto yy935;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'U') {
-					if (yych <= 'R') goto yy926;
+					if (yych <= 'R') goto yy935;
 					goto yy196;
 				} else {
 					if (yych == 'W') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		}
@@ -19724,134 +19981,134 @@ yy928:
 			if (yych <= 'f') {
 				if (yych <= 'c') {
 					if (yych <= 'Y') goto yy196;
-					goto yy926;
+					goto yy935;
 				} else {
-					if (yych == 'e') goto yy926;
+					if (yych == 'e') goto yy935;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 'h') {
-					if (yych <= 'g') goto yy926;
+					if (yych <= 'g') goto yy935;
 					goto yy196;
 				} else {
 					if (yych == 'm') goto yy196;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
 					if (yych <= 'u') goto yy196;
-					goto yy926;
+					goto yy935;
 				} else {
-					if (yych == 'x') goto yy926;
+					if (yych == 'x') goto yy935;
 					goto yy196;
 				}
 			} else {
 				if (yych <= 0xC2) {
-					if (yych <= 0xC1) goto yy926;
+					if (yych <= 0xC1) goto yy935;
 					goto yy97;
 				} else {
 					if (yych == 0xE2) goto yy98;
-					goto yy926;
+					goto yy935;
 				}
 			}
 		}
 	}
-yy929:
-	YYDEBUG(929, *YYCURSOR);
+yy938:
+	YYDEBUG(938, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy1049;
+		if (yych <= '9') goto yy1062;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
 		if (yych == 0xE2) goto yy98;
 		goto yy196;
 	}
-yy930:
-	YYDEBUG(930, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == ':') goto yy1050;
-	goto yy59;
-yy931:
-	YYDEBUG(931, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'I') goto yy1051;
-	if (yych == 'i') goto yy1051;
-	goto yy600;
-yy932:
-	YYDEBUG(932, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'U') goto yy1052;
-	if (yych == 'u') goto yy1052;
-	goto yy600;
-yy933:
-	YYDEBUG(933, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'E') goto yy1053;
-	if (yych == 'e') goto yy1053;
-	goto yy600;
-yy934:
-	YYDEBUG(934, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'R') goto yy1054;
-	if (yych == 'r') goto yy1054;
-	goto yy600;
-yy935:
-	YYDEBUG(935, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'U') goto yy1055;
-	if (yych == 'u') goto yy1055;
-	goto yy600;
-yy936:
-	YYDEBUG(936, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy790;
-	if (yych == 'y') goto yy790;
-	goto yy600;
-yy937:
-	YYDEBUG(937, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy790;
-	if (yych == 'e') goto yy790;
-	goto yy600;
-yy938:
-	YYDEBUG(938, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'C') goto yy1056;
-	if (yych == 'c') goto yy1056;
-	goto yy600;
 yy939:
 	YYDEBUG(939, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'O') goto yy1057;
-	if (yych == 'o') goto yy1057;
-	goto yy600;
+	yych = *++YYCURSOR;
+	if (yych == ':') goto yy1063;
+	goto yy59;
 yy940:
 	YYDEBUG(940, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy933;
-	if (yych == 't') goto yy933;
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'I') goto yy1064;
+	if (yych == 'i') goto yy1064;
 	goto yy600;
 yy941:
 	YYDEBUG(941, *YYCURSOR);
-	yyaccept = 23;
+	yyaccept = 22;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '-') goto yy1058;
-	if (yych <= '/') goto yy942;
-	if (yych <= '7') goto yy1059;
+	if (yych == 'U') goto yy1065;
+	if (yych == 'u') goto yy1065;
+	goto yy600;
 yy942:
 	YYDEBUG(942, *YYCURSOR);
-#line 1746 "ext/date/lib/parse_date.re"
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'E') goto yy1066;
+	if (yych == 'e') goto yy1066;
+	goto yy600;
+yy943:
+	YYDEBUG(943, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'R') goto yy1067;
+	if (yych == 'r') goto yy1067;
+	goto yy600;
+yy944:
+	YYDEBUG(944, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'U') goto yy1068;
+	if (yych == 'u') goto yy1068;
+	goto yy600;
+yy945:
+	YYDEBUG(945, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'Y') goto yy795;
+	if (yych == 'y') goto yy795;
+	goto yy600;
+yy946:
+	YYDEBUG(946, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy795;
+	if (yych == 'e') goto yy795;
+	goto yy600;
+yy947:
+	YYDEBUG(947, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'C') goto yy1069;
+	if (yych == 'c') goto yy1069;
+	goto yy600;
+yy948:
+	YYDEBUG(948, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'O') goto yy1070;
+	if (yych == 'o') goto yy1070;
+	goto yy600;
+yy949:
+	YYDEBUG(949, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'T') goto yy942;
+	if (yych == 't') goto yy942;
+	goto yy600;
+yy950:
+	YYDEBUG(950, *YYCURSOR);
+	yyaccept = 23;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '-') goto yy1071;
+	if (yych <= '/') goto yy951;
+	if (yych <= '7') goto yy1072;
+yy951:
+	YYDEBUG(951, *YYCURSOR);
+#line 1747 "ext/date/lib/parse_date.re"
 	{
 		timelib_sll w, d;
 		DEBUG_OUTPUT("isoweek");
@@ -19869,33 +20126,33 @@ yy942:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_WEEK;
 	}
-#line 19873 "ext/date/lib/parse_date.c"
-yy943:
-	YYDEBUG(943, *YYCURSOR);
+#line 20130 "ext/date/lib/parse_date.c"
+yy952:
+	YYDEBUG(952, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'G') goto yy1061;
-	if (yych == 'g') goto yy1061;
+	if (yych == 'G') goto yy1074;
+	if (yych == 'g') goto yy1074;
 	goto yy59;
-yy944:
-	YYDEBUG(944, *YYCURSOR);
+yy953:
+	YYDEBUG(953, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'Y') goto yy253;
 	if (yych == 'y') goto yy253;
 	goto yy59;
-yy945:
-	YYDEBUG(945, *YYCURSOR);
+yy954:
+	YYDEBUG(954, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1062;
-	if (yych == 'e') goto yy1062;
+	if (yych == 'E') goto yy1075;
+	if (yych == 'e') goto yy1075;
 	goto yy59;
-yy946:
-	YYDEBUG(946, *YYCURSOR);
+yy955:
+	YYDEBUG(955, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'R') goto yy253;
 	if (yych == 'r') goto yy253;
 	goto yy59;
-yy947:
-	YYDEBUG(947, *YYCURSOR);
+yy956:
+	YYDEBUG(956, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
@@ -19917,8 +20174,8 @@ yy947:
 			goto yy59;
 		}
 	}
-yy948:
-	YYDEBUG(948, *YYCURSOR);
+yy957:
+	YYDEBUG(957, *YYCURSOR);
 	yyaccept = 4;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'A') {
@@ -19932,10 +20189,10 @@ yy948:
 			}
 		} else {
 			if (yych <= '9') {
-				if (yych <= '.') goto yy1063;
+				if (yych <= '.') goto yy1076;
 				goto yy177;
 			} else {
-				if (yych <= ':') goto yy1064;
+				if (yych <= ':') goto yy1077;
 				if (yych <= '@') goto yy177;
 				goto yy106;
 			}
@@ -19960,72 +20217,72 @@ yy948:
 			}
 		}
 	}
-yy949:
-	YYDEBUG(949, *YYCURSOR);
+yy958:
+	YYDEBUG(958, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '/') goto yy567;
-		if (yych <= '9') goto yy1065;
+		if (yych <= '9') goto yy1078;
 		if (yych <= 'm') goto yy567;
-		goto yy741;
+		goto yy746;
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
-			goto yy741;
+			goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
-yy950:
-	YYDEBUG(950, *YYCURSOR);
+yy959:
+	YYDEBUG(959, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych <= '/') goto yy567;
-		if (yych <= '1') goto yy1065;
+		if (yych <= '1') goto yy1078;
 		if (yych <= 'm') goto yy567;
-		goto yy741;
+		goto yy746;
 	} else {
 		if (yych <= 'r') {
 			if (yych <= 'q') goto yy567;
-			goto yy741;
+			goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 			goto yy567;
 		}
 	}
-yy951:
-	YYDEBUG(951, *YYCURSOR);
+yy960:
+	YYDEBUG(960, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1066;
-	if (yych <= '3') goto yy1067;
+	if (yych <= '2') goto yy1079;
+	if (yych <= '3') goto yy1080;
 	goto yy59;
-yy952:
-	YYDEBUG(952, *YYCURSOR);
+yy961:
+	YYDEBUG(961, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy290;
-	if (yych <= '9') goto yy1068;
+	if (yych <= '9') goto yy1081;
 	goto yy290;
-yy953:
-	YYDEBUG(953, *YYCURSOR);
+yy962:
+	YYDEBUG(962, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1069;
+	if (yych <= '9') goto yy1082;
 	goto yy59;
-yy954:
-	YYDEBUG(954, *YYCURSOR);
+yy963:
+	YYDEBUG(963, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-yy955:
-	YYDEBUG(955, *YYCURSOR);
+yy964:
+	YYDEBUG(964, *YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '.') {
 		if (yych == '-') goto yy297;
@@ -20035,57 +20292,57 @@ yy955:
 		if (yych == '_') goto yy297;
 		goto yy59;
 	}
-yy956:
-	YYDEBUG(956, *YYCURSOR);
+yy965:
+	YYDEBUG(965, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == ' ') goto yy1071;
+	if (yych == ' ') goto yy1084;
 	goto yy59;
-yy957:
-	YYDEBUG(957, *YYCURSOR);
+yy966:
+	YYDEBUG(966, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy973;
-	if (yych == 'r') goto yy973;
+	if (yych == 'R') goto yy986;
+	if (yych == 'r') goto yy986;
 	goto yy59;
-yy958:
-	YYDEBUG(958, *YYCURSOR);
+yy967:
+	YYDEBUG(967, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy973;
-	if (yych == 'r') goto yy974;
-	goto yy955;
-yy959:
-	YYDEBUG(959, *YYCURSOR);
+	if (yych == 'R') goto yy986;
+	if (yych == 'r') goto yy987;
+	goto yy964;
+yy968:
+	YYDEBUG(968, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1072;
-	if (yych == 'e') goto yy1072;
+	if (yych == 'E') goto yy1085;
+	if (yych == 'e') goto yy1085;
 	goto yy59;
-yy960:
-	YYDEBUG(960, *YYCURSOR);
+yy969:
+	YYDEBUG(969, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
 	if (yych <= 'c') {
 		if (yych <= 'M') {
 			if (yych <= 'F') {
-				if (yych == 'D') goto yy856;
+				if (yych == 'D') goto yy865;
 				if (yych <= 'E') goto yy59;
-				goto yy857;
+				goto yy866;
 			} else {
-				if (yych == 'H') goto yy858;
+				if (yych == 'H') goto yy867;
 				if (yych <= 'L') goto yy59;
-				goto yy859;
+				goto yy868;
 			}
 		} else {
 			if (yych <= 'U') {
 				if (yych <= 'R') goto yy59;
-				if (yych <= 'S') goto yy860;
-				if (yych <= 'T') goto yy861;
-				goto yy862;
+				if (yych <= 'S') goto yy869;
+				if (yych <= 'T') goto yy870;
+				goto yy871;
 			} else {
 				if (yych <= 'W') {
 					if (yych <= 'V') goto yy59;
-					goto yy959;
+					goto yy968;
 				} else {
-					if (yych == 'Y') goto yy864;
+					if (yych == 'Y') goto yy873;
 					goto yy59;
 				}
 			}
@@ -20093,77 +20350,77 @@ yy960:
 	} else {
 		if (yych <= 's') {
 			if (yych <= 'g') {
-				if (yych <= 'd') goto yy856;
-				if (yych == 'f') goto yy857;
+				if (yych <= 'd') goto yy865;
+				if (yych == 'f') goto yy866;
 				goto yy59;
 			} else {
 				if (yych <= 'l') {
-					if (yych <= 'h') goto yy858;
+					if (yych <= 'h') goto yy867;
 					goto yy59;
 				} else {
-					if (yych <= 'm') goto yy859;
+					if (yych <= 'm') goto yy868;
 					if (yych <= 'r') goto yy59;
-					goto yy860;
+					goto yy869;
 				}
 			}
 		} else {
 			if (yych <= 'w') {
-				if (yych <= 't') goto yy861;
-				if (yych <= 'u') goto yy862;
+				if (yych <= 't') goto yy870;
+				if (yych <= 'u') goto yy871;
 				if (yych <= 'v') goto yy59;
-				goto yy959;
+				goto yy968;
 			} else {
 				if (yych <= 'y') {
 					if (yych <= 'x') goto yy59;
-					goto yy864;
+					goto yy873;
 				} else {
-					if (yych == 0xC2) goto yy1073;
+					if (yych == 0xC2) goto yy1086;
 					goto yy59;
 				}
 			}
 		}
 	}
-yy961:
-	YYDEBUG(961, *YYCURSOR);
+yy970:
+	YYDEBUG(970, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
-	if (yych == 0xAF) goto yy1074;
+	if (yych == 0xAF) goto yy1087;
 	goto yy59;
-yy962:
-	YYDEBUG(962, *YYCURSOR);
+yy971:
+	YYDEBUG(971, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'H') goto yy1001;
-	if (yych == 'h') goto yy1001;
+	if (yych == 'H') goto yy1014;
+	if (yych == 'h') goto yy1014;
 	goto yy59;
-yy963:
-	YYDEBUG(963, *YYCURSOR);
+yy972:
+	YYDEBUG(972, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'H') goto yy1001;
-	if (yych == 'h') goto yy1004;
-	goto yy955;
-yy964:
-	YYDEBUG(964, *YYCURSOR);
+	if (yych == 'H') goto yy1014;
+	if (yych == 'h') goto yy1017;
+	goto yy964;
+yy973:
+	YYDEBUG(973, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy973;
-	if (yych == 'y') goto yy973;
+	if (yych == 'Y') goto yy986;
+	if (yych == 'y') goto yy986;
 	goto yy59;
-yy965:
-	YYDEBUG(965, *YYCURSOR);
+yy974:
+	YYDEBUG(974, *YYCURSOR);
 	++YYCURSOR;
 	goto yy315;
-yy966:
-	YYDEBUG(966, *YYCURSOR);
+yy975:
+	YYDEBUG(975, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy973;
-	if (yych == 'y') goto yy974;
-	goto yy955;
-yy967:
-	YYDEBUG(967, *YYCURSOR);
+	if (yych == 'Y') goto yy986;
+	if (yych == 'y') goto yy987;
+	goto yy964;
+yy976:
+	YYDEBUG(976, *YYCURSOR);
 	yyaccept = 9;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '.') {
 		if (yych == '-') goto yy297;
@@ -20173,77 +20430,141 @@ yy967:
 		if (yych == '_') goto yy297;
 		goto yy315;
 	}
-yy968:
-	YYDEBUG(968, *YYCURSOR);
+yy977:
+	YYDEBUG(977, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy20;
-	if (yych <= '9') goto yy1075;
+	if (yych <= '9') goto yy1088;
 	goto yy20;
-yy969:
-	YYDEBUG(969, *YYCURSOR);
+yy978:
+	YYDEBUG(978, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy1076;
-	if (yych <= '6') goto yy1077;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '5') goto yy1089;
+	if (yych <= '6') goto yy1090;
+	if (yych <= '9') goto yy1091;
 	goto yy59;
-yy970:
-	YYDEBUG(970, *YYCURSOR);
+yy979:
+	YYDEBUG(979, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '5') goto yy1079;
-	if (yych <= '6') goto yy1080;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '5') goto yy1092;
+	if (yych <= '6') goto yy1093;
+	if (yych <= '9') goto yy1091;
 	goto yy59;
-yy971:
-	YYDEBUG(971, *YYCURSOR);
+yy980:
+	YYDEBUG(980, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'A') {
 		if (yych <= '-') {
 			if (yych <= '\t') {
-				if (yych <= 0x08) goto yy849;
-				goto yy1081;
+				if (yych <= 0x08) goto yy854;
+				goto yy690;
 			} else {
-				if (yych == ' ') goto yy1081;
-				goto yy849;
+				if (yych == ' ') goto yy690;
+				goto yy854;
 			}
 		} else {
 			if (yych <= '9') {
-				if (yych <= '.') goto yy970;
-				goto yy849;
+				if (yych <= '.') goto yy979;
+				goto yy854;
 			} else {
-				if (yych <= ':') goto yy970;
-				if (yych <= '@') goto yy849;
-				goto yy1083;
+				if (yych <= ':') goto yy979;
+				if (yych <= '@') goto yy854;
+				goto yy693;
 			}
 		}
 	} else {
 		if (yych <= 'o') {
 			if (yych <= 'P') {
-				if (yych <= 'O') goto yy849;
-				goto yy1083;
+				if (yych <= 'O') goto yy854;
+				goto yy693;
 			} else {
-				if (yych == 'a') goto yy1083;
-				goto yy849;
+				if (yych == 'a') goto yy693;
+				goto yy854;
 			}
 		} else {
 			if (yych <= 0xC2) {
-				if (yych <= 'p') goto yy1083;
-				if (yych <= 0xC1) goto yy849;
-				goto yy1084;
+				if (yych <= 'p') goto yy693;
+				if (yych <= 0xC1) goto yy854;
+				goto yy694;
 			} else {
-				if (yych == 0xE2) goto yy1085;
-				goto yy849;
+				if (yych == 0xE2) goto yy695;
+				goto yy854;
 			}
 		}
 	}
-yy972:
-	YYDEBUG(972, *YYCURSOR);
+yy981:
+	YYDEBUG(981, *YYCURSOR);
+	++YYCURSOR;
+	YYDEBUG(982, *YYCURSOR);
+#line 1932 "ext/date/lib/parse_date.re"
+	{
+		DEBUG_OUTPUT("dateshortwithtimetiny12 | dateshortwithtimeshort12 | dateshortwithtimelong12");
+		TIMELIB_INIT;
+		TIMELIB_HAVE_DATE();
+		s->time->m = timelib_get_month(&ptr);
+		s->time->d = timelib_get_nr(&ptr, 2);
+
+		TIMELIB_HAVE_TIME();
+		s->time->h = timelib_get_nr(&ptr, 2);
+		if (*ptr == ':' || *ptr == '.') {
+			s->time->i = timelib_get_nr(&ptr, 2);
+			if (*ptr == ':' || *ptr == '.') {
+				s->time->s = timelib_get_nr(&ptr, 2);
+
+				if (*ptr == '.') {
+					s->time->us = timelib_get_frac_nr(&ptr);
+				}
+			}
+		}
+
+		s->time->h += timelib_meridian(&ptr, s->time->h);
+		TIMELIB_DEINIT;
+		return TIMELIB_SHORTDATE_WITH_TIME;
+	}
+#line 20528 "ext/date/lib/parse_date.c"
+yy983:
+	YYDEBUG(983, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '\t') {
+		if (yych <= 0x00) goto yy981;
+		if (yych <= 0x08) goto yy59;
+		goto yy981;
+	} else {
+		if (yych == ' ') goto yy981;
+		goto yy59;
+	}
+yy984:
+	YYDEBUG(984, *YYCURSOR);
+	++YYCURSOR;
+	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
+	yych = *YYCURSOR;
+	if (yych <= '`') {
+		if (yych <= 'A') {
+			if (yych <= '@') goto yy59;
+			goto yy693;
+		} else {
+			if (yych == 'P') goto yy693;
+			goto yy59;
+		}
+	} else {
+		if (yych <= 'p') {
+			if (yych <= 'a') goto yy693;
+			if (yych <= 'o') goto yy59;
+			goto yy693;
+		} else {
+			if (yych == 0xE2) goto yy695;
+			goto yy59;
+		}
+	}
+yy985:
+	YYDEBUG(985, *YYCURSOR);
 	++YYCURSOR;
 	goto yy325;
-yy973:
-	YYDEBUG(973, *YYCURSOR);
+yy986:
+	YYDEBUG(986, *YYCURSOR);
 	yyaccept = 7;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= ' ') {
@@ -20260,12 +20581,12 @@ yy973:
 			goto yy295;
 		}
 	}
-yy974:
-	YYDEBUG(974, *YYCURSOR);
+yy987:
+	YYDEBUG(987, *YYCURSOR);
 	yyaccept = 7;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '-') {
 		if (yych <= 0x1F) {
@@ -20274,7 +20595,7 @@ yy974:
 		} else {
 			if (yych <= ' ') goto yy142;
 			if (yych <= ',') goto yy295;
-			goto yy700;
+			goto yy705;
 		}
 	} else {
 		if (yych <= '9') {
@@ -20285,67 +20606,67 @@ yy974:
 			goto yy295;
 		}
 	}
-yy975:
-	YYDEBUG(975, *YYCURSOR);
+yy988:
+	YYDEBUG(988, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy1086;
-	if (yych == 'y') goto yy1086;
+	if (yych == 'Y') goto yy1094;
+	if (yych == 'y') goto yy1094;
 	goto yy59;
-yy976:
-	YYDEBUG(976, *YYCURSOR);
+yy989:
+	YYDEBUG(989, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy1087;
-	if (yych == 'r') goto yy1087;
+	if (yych == 'R') goto yy1095;
+	if (yych == 'r') goto yy1095;
 	goto yy59;
-yy977:
-	YYDEBUG(977, *YYCURSOR);
+yy990:
+	YYDEBUG(990, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'I') goto yy1088;
-	if (yych == 'i') goto yy1088;
+	if (yych == 'I') goto yy1096;
+	if (yych == 'i') goto yy1096;
 	goto yy59;
-yy978:
-	YYDEBUG(978, *YYCURSOR);
+yy991:
+	YYDEBUG(991, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'U') goto yy1089;
-	if (yych == 'u') goto yy1089;
+	if (yych == 'U') goto yy1097;
+	if (yych == 'u') goto yy1097;
 	goto yy59;
-yy979:
-	YYDEBUG(979, *YYCURSOR);
+yy992:
+	YYDEBUG(992, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'N') {
 		if (yych <= 'K') {
-			if (yych == 'C') goto yy1090;
+			if (yych == 'C') goto yy1098;
 			goto yy59;
 		} else {
-			if (yych <= 'L') goto yy1091;
+			if (yych <= 'L') goto yy1099;
 			if (yych <= 'M') goto yy59;
-			goto yy1092;
+			goto yy1100;
 		}
 	} else {
 		if (yych <= 'k') {
-			if (yych == 'c') goto yy1090;
+			if (yych == 'c') goto yy1098;
 			goto yy59;
 		} else {
-			if (yych <= 'l') goto yy1091;
-			if (yych == 'n') goto yy1092;
+			if (yych <= 'l') goto yy1099;
+			if (yych == 'n') goto yy1100;
 			goto yy59;
 		}
 	}
-yy980:
-	YYDEBUG(980, *YYCURSOR);
+yy993:
+	YYDEBUG(993, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy1093;
-	if (yych == 'n') goto yy1093;
+	if (yych == 'N') goto yy1101;
+	if (yych == 'n') goto yy1101;
 	goto yy59;
-yy981:
-	YYDEBUG(981, *YYCURSOR);
+yy994:
+	YYDEBUG(994, *YYCURSOR);
 	yyaccept = 24;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'E') goto yy1094;
-	if (yych == 'e') goto yy1094;
-yy982:
-	YYDEBUG(982, *YYCURSOR);
-#line 1889 "ext/date/lib/parse_date.re"
+	if (yych == 'E') goto yy1102;
+	if (yych == 'e') goto yy1102;
+yy995:
+	YYDEBUG(995, *YYCURSOR);
+#line 1890 "ext/date/lib/parse_date.re"
 	{
 		timelib_sll i;
 		int         behavior = 0;
@@ -20361,260 +20682,260 @@ yy982:
 		TIMELIB_DEINIT;
 		return TIMELIB_RELATIVE;
 	}
-#line 20365 "ext/date/lib/parse_date.c"
-yy983:
-	YYDEBUG(983, *YYCURSOR);
+#line 20686 "ext/date/lib/parse_date.c"
+yy996:
+	YYDEBUG(996, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy1095;
-	if (yych == 't') goto yy1095;
+	if (yych == 'T') goto yy1103;
+	if (yych == 't') goto yy1103;
 	goto yy59;
-yy984:
-	YYDEBUG(984, *YYCURSOR);
+yy997:
+	YYDEBUG(997, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy1096;
-	if (yych == 'c') goto yy1096;
+	if (yych == 'C') goto yy1104;
+	if (yych == 'c') goto yy1104;
 	goto yy59;
-yy985:
-	YYDEBUG(985, *YYCURSOR);
+yy998:
+	YYDEBUG(998, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy1088;
-	if (yych == 'n') goto yy1088;
+	if (yych == 'N') goto yy1096;
+	if (yych == 'n') goto yy1096;
 	goto yy59;
-yy986:
-	YYDEBUG(986, *YYCURSOR);
+yy999:
+	YYDEBUG(999, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'U') goto yy1097;
-	if (yych == 'u') goto yy1097;
+	if (yych == 'U') goto yy1105;
+	if (yych == 'u') goto yy1105;
 	goto yy59;
-yy987:
-	YYDEBUG(987, *YYCURSOR);
+yy1000:
+	YYDEBUG(1000, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1098;
-	if (yych == 'e') goto yy1098;
+	if (yych == 'E') goto yy1106;
+	if (yych == 'e') goto yy1106;
 	goto yy59;
-yy988:
-	YYDEBUG(988, *YYCURSOR);
+yy1001:
+	YYDEBUG(1001, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1094;
-	if (yych == 'e') goto yy1094;
+	if (yych == 'E') goto yy1102;
+	if (yych == 'e') goto yy1102;
 	goto yy59;
-yy989:
-	YYDEBUG(989, *YYCURSOR);
+yy1002:
+	YYDEBUG(1002, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'E') {
 		if (yych <= 'C') goto yy59;
-		if (yych <= 'D') goto yy1099;
-		goto yy1100;
+		if (yych <= 'D') goto yy1107;
+		goto yy1108;
 	} else {
 		if (yych <= 'c') goto yy59;
-		if (yych <= 'd') goto yy1099;
-		if (yych <= 'e') goto yy1100;
+		if (yych <= 'd') goto yy1107;
+		if (yych <= 'e') goto yy1108;
 		goto yy59;
 	}
-yy990:
-	YYDEBUG(990, *YYCURSOR);
+yy1003:
+	YYDEBUG(1003, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy1089;
-	if (yych == 'a') goto yy1089;
+	if (yych == 'A') goto yy1097;
+	if (yych == 'a') goto yy1097;
 	goto yy59;
-yy991:
-	YYDEBUG(991, *YYCURSOR);
+yy1004:
+	YYDEBUG(1004, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy981;
-	if (yych == 's') goto yy981;
+	if (yych == 'S') goto yy994;
+	if (yych == 's') goto yy994;
 	goto yy59;
-yy992:
-	YYDEBUG(992, *YYCURSOR);
+yy1005:
+	YYDEBUG(1005, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy1101;
-	if (yych == 'y') goto yy1101;
+	if (yych == 'Y') goto yy1109;
+	if (yych == 'y') goto yy1109;
 	goto yy59;
-yy993:
-	YYDEBUG(993, *YYCURSOR);
+yy1006:
+	YYDEBUG(1006, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
-	if (yych == 0xA0) goto yy867;
-	if (yych == 0xB5) goto yy991;
+	if (yych == 0xA0) goto yy876;
+	if (yych == 0xB5) goto yy1004;
 	goto yy59;
-yy994:
-	YYDEBUG(994, *YYCURSOR);
+yy1007:
+	YYDEBUG(1007, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
 	if (yych <= 'd') {
 		if (yych <= 'R') {
 			if (yych <= 'F') {
-				if (yych == 'D') goto yy856;
+				if (yych == 'D') goto yy865;
 				if (yych <= 'E') goto yy59;
-				goto yy857;
+				goto yy866;
 			} else {
 				if (yych <= 'H') {
 					if (yych <= 'G') goto yy59;
-					goto yy858;
+					goto yy867;
 				} else {
-					if (yych == 'M') goto yy859;
+					if (yych == 'M') goto yy868;
 					goto yy59;
 				}
 			}
 		} else {
 			if (yych <= 'V') {
-				if (yych <= 'S') goto yy860;
-				if (yych <= 'T') goto yy861;
-				if (yych <= 'U') goto yy862;
+				if (yych <= 'S') goto yy869;
+				if (yych <= 'T') goto yy870;
+				if (yych <= 'U') goto yy871;
 				goto yy59;
 			} else {
 				if (yych <= 'X') {
-					if (yych <= 'W') goto yy863;
+					if (yych <= 'W') goto yy872;
 					goto yy59;
 				} else {
-					if (yych <= 'Y') goto yy864;
+					if (yych <= 'Y') goto yy873;
 					if (yych <= 'c') goto yy59;
-					goto yy856;
+					goto yy865;
 				}
 			}
 		}
 	} else {
 		if (yych <= 't') {
 			if (yych <= 'h') {
-				if (yych == 'f') goto yy857;
+				if (yych == 'f') goto yy866;
 				if (yych <= 'g') goto yy59;
-				goto yy858;
+				goto yy867;
 			} else {
 				if (yych <= 'm') {
 					if (yych <= 'l') goto yy59;
-					goto yy859;
+					goto yy868;
 				} else {
 					if (yych <= 'r') goto yy59;
-					if (yych <= 's') goto yy860;
-					goto yy861;
+					if (yych <= 's') goto yy869;
+					goto yy870;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
-					if (yych <= 'u') goto yy862;
+					if (yych <= 'u') goto yy871;
 					goto yy59;
 				} else {
-					if (yych <= 'w') goto yy863;
+					if (yych <= 'w') goto yy872;
 					if (yych <= 'x') goto yy59;
-					goto yy864;
+					goto yy873;
 				}
 			} else {
 				if (yych <= 0xC2) {
 					if (yych <= 0xC1) goto yy59;
-					goto yy865;
+					goto yy874;
 				} else {
-					if (yych == 0xE2) goto yy705;
+					if (yych == 0xE2) goto yy710;
 					goto yy59;
 				}
 			}
 		}
 	}
-yy995:
-	YYDEBUG(995, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy1102;
-	if (yych == 't') goto yy1102;
-	goto yy59;
-yy996:
-	YYDEBUG(996, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy1102;
-	if (yych == 't') goto yy1103;
-	goto yy955;
-yy997:
-	YYDEBUG(997, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy1104;
-	if (yych == 's') goto yy1104;
-	goto yy59;
-yy998:
-	YYDEBUG(998, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy1104;
-	if (yych == 's') goto yy1105;
-	goto yy955;
-yy999:
-	YYDEBUG(999, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy1007;
-	if (yych == 'y') goto yy1007;
-	goto yy59;
-yy1000:
-	YYDEBUG(1000, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy957;
-	if (yych == 'e') goto yy957;
-	goto yy59;
-yy1001:
-	YYDEBUG(1001, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= ' ') {
-		if (yych == '\t') goto yy834;
-		if (yych <= 0x1F) goto yy59;
-		goto yy834;
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy59;
-			goto yy837;
-		} else {
-			if (yych == 0xE2) goto yy838;
-			goto yy59;
-		}
-	}
-yy1002:
-	YYDEBUG(1002, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy1007;
-	if (yych == 'y') goto yy1009;
-	goto yy955;
-yy1003:
-	YYDEBUG(1003, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy957;
-	if (yych == 'e') goto yy958;
-	goto yy955;
-yy1004:
-	YYDEBUG(1004, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= ' ') {
-		if (yych == '\t') goto yy834;
-		if (yych <= 0x1F) goto yy955;
-		goto yy834;
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy955;
-			goto yy837;
-		} else {
-			if (yych == 0xE2) goto yy838;
-			goto yy955;
-		}
-	}
-yy1005:
-	YYDEBUG(1005, *YYCURSOR);
-	++YYCURSOR;
-	goto yy777;
-yy1006:
-	YYDEBUG(1006, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'W') goto yy1106;
-	if (yych == 'w') goto yy1106;
-	goto yy59;
-yy1007:
-	YYDEBUG(1007, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy965;
-	if (yych == 's') goto yy965;
-	goto yy315;
 yy1008:
 	YYDEBUG(1008, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'W') goto yy1106;
-	if (yych == 'w') goto yy1108;
-	goto yy955;
+	if (yych == 'T') goto yy1110;
+	if (yych == 't') goto yy1110;
+	goto yy59;
 yy1009:
 	YYDEBUG(1009, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'T') goto yy1110;
+	if (yych == 't') goto yy1111;
+	goto yy964;
+yy1010:
+	YYDEBUG(1010, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'S') goto yy1112;
+	if (yych == 's') goto yy1112;
+	goto yy59;
+yy1011:
+	YYDEBUG(1011, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'S') goto yy1112;
+	if (yych == 's') goto yy1113;
+	goto yy964;
+yy1012:
+	YYDEBUG(1012, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'Y') goto yy1020;
+	if (yych == 'y') goto yy1020;
+	goto yy59;
+yy1013:
+	YYDEBUG(1013, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy966;
+	if (yych == 'e') goto yy966;
+	goto yy59;
+yy1014:
+	YYDEBUG(1014, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= ' ') {
+		if (yych == '\t') goto yy839;
+		if (yych <= 0x1F) goto yy59;
+		goto yy839;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy59;
+			goto yy842;
+		} else {
+			if (yych == 0xE2) goto yy843;
+			goto yy59;
+		}
+	}
+yy1015:
+	YYDEBUG(1015, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'Y') goto yy1020;
+	if (yych == 'y') goto yy1022;
+	goto yy964;
+yy1016:
+	YYDEBUG(1016, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy966;
+	if (yych == 'e') goto yy967;
+	goto yy964;
+yy1017:
+	YYDEBUG(1017, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= ' ') {
+		if (yych == '\t') goto yy839;
+		if (yych <= 0x1F) goto yy964;
+		goto yy839;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy964;
+			goto yy842;
+		} else {
+			if (yych == 0xE2) goto yy843;
+			goto yy964;
+		}
+	}
+yy1018:
+	YYDEBUG(1018, *YYCURSOR);
+	++YYCURSOR;
+	goto yy782;
+yy1019:
+	YYDEBUG(1019, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'W') goto yy1114;
+	if (yych == 'w') goto yy1114;
+	goto yy59;
+yy1020:
+	YYDEBUG(1020, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'S') goto yy974;
+	if (yych == 's') goto yy974;
+	goto yy315;
+yy1021:
+	YYDEBUG(1021, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'W') goto yy1114;
+	if (yych == 'w') goto yy1116;
+	goto yy964;
+yy1022:
+	YYDEBUG(1022, *YYCURSOR);
 	yyaccept = 9;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'S') {
@@ -20624,66 +20945,66 @@ yy1009:
 		} else {
 			if (yych <= '/') goto yy297;
 			if (yych <= 'R') goto yy315;
-			goto yy965;
+			goto yy974;
 		}
 	} else {
 		if (yych <= '`') {
 			if (yych == '_') goto yy297;
 			goto yy315;
 		} else {
-			if (yych == 's') goto yy967;
-			if (yych <= 'z') goto yy954;
+			if (yych == 's') goto yy976;
+			if (yych <= 'z') goto yy963;
 			goto yy315;
 		}
 	}
-yy1010:
-	YYDEBUG(1010, *YYCURSOR);
+yy1023:
+	YYDEBUG(1023, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy999;
-	if (yych == 'a') goto yy999;
+	if (yych == 'A') goto yy1012;
+	if (yych == 'a') goto yy1012;
 	goto yy59;
-yy1011:
-	YYDEBUG(1011, *YYCURSOR);
+yy1024:
+	YYDEBUG(1024, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy999;
-	if (yych == 'a') goto yy1002;
-	goto yy955;
-yy1012:
-	YYDEBUG(1012, *YYCURSOR);
+	if (yych == 'A') goto yy1012;
+	if (yych == 'a') goto yy1015;
+	goto yy964;
+yy1025:
+	YYDEBUG(1025, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy1109;
-	if (yych == 'a') goto yy1109;
+	if (yych == 'A') goto yy1117;
+	if (yych == 'a') goto yy1117;
 	goto yy59;
-yy1013:
-	YYDEBUG(1013, *YYCURSOR);
+yy1026:
+	YYDEBUG(1026, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy1109;
-	if (yych == 'a') goto yy1110;
-	goto yy955;
-yy1014:
-	YYDEBUG(1014, *YYCURSOR);
+	if (yych == 'A') goto yy1117;
+	if (yych == 'a') goto yy1118;
+	goto yy964;
+yy1027:
+	YYDEBUG(1027, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy1111;
+	if (yych == '-') goto yy1119;
 	goto yy59;
-yy1015:
-	YYDEBUG(1015, *YYCURSOR);
+yy1028:
+	YYDEBUG(1028, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1112;
+	if (yych <= '9') goto yy1120;
 	goto yy59;
-yy1016:
-	YYDEBUG(1016, *YYCURSOR);
+yy1029:
+	YYDEBUG(1029, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1112;
+	if (yych <= '2') goto yy1120;
 	goto yy59;
-yy1017:
-	YYDEBUG(1017, *YYCURSOR);
+yy1030:
+	YYDEBUG(1030, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
-		goto yy1113;
+		goto yy1121;
 	} else {
 		if (yych <= 0xC2) {
 			if (yych <= 0xC1) goto yy196;
@@ -20693,22 +21014,22 @@ yy1017:
 			goto yy196;
 		}
 	}
-yy1018:
-	YYDEBUG(1018, *YYCURSOR);
+yy1031:
+	YYDEBUG(1031, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '9') goto yy115;
 	goto yy59;
-yy1019:
-	YYDEBUG(1019, *YYCURSOR);
+yy1032:
+	YYDEBUG(1032, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == '0') goto yy115;
 	goto yy59;
-yy1020:
-	YYDEBUG(1020, *YYCURSOR);
+yy1033:
+	YYDEBUG(1033, *YYCURSOR);
 	++YYCURSOR;
-	YYDEBUG(1021, *YYCURSOR);
-#line 1595 "ext/date/lib/parse_date.re"
+	YYDEBUG(1034, *YYCURSOR);
+#line 1596 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("pointed date YYYY");
 		TIMELIB_INIT;
@@ -20719,36 +21040,36 @@ yy1020:
 		TIMELIB_DEINIT;
 		return TIMELIB_DATE_FULL_POINTED;
 	}
-#line 20723 "ext/date/lib/parse_date.c"
-yy1022:
-	YYDEBUG(1022, *YYCURSOR);
+#line 21044 "ext/date/lib/parse_date.c"
+yy1035:
+	YYDEBUG(1035, *YYCURSOR);
 	++YYCURSOR;
 	goto yy224;
-yy1023:
-	YYDEBUG(1023, *YYCURSOR);
+yy1036:
+	YYDEBUG(1036, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1114;
+	if (yych <= '9') goto yy1122;
 	goto yy59;
-yy1024:
-	YYDEBUG(1024, *YYCURSOR);
+yy1037:
+	YYDEBUG(1037, *YYCURSOR);
 	yyaccept = 25;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
-		if (yych <= '/') goto yy1025;
-		if (yych <= '9') goto yy897;
-		if (yych >= 'n') goto yy741;
+		if (yych <= '/') goto yy1038;
+		if (yych <= '9') goto yy906;
+		if (yych >= 'n') goto yy746;
 	} else {
 		if (yych <= 'r') {
-			if (yych >= 'r') goto yy741;
+			if (yych >= 'r') goto yy746;
 		} else {
-			if (yych <= 's') goto yy742;
-			if (yych <= 't') goto yy743;
+			if (yych <= 's') goto yy747;
+			if (yych <= 't') goto yy748;
 		}
 	}
-yy1025:
-	YYDEBUG(1025, *YYCURSOR);
-#line 1526 "ext/date/lib/parse_date.re"
+yy1038:
+	YYDEBUG(1038, *YYCURSOR);
+#line 1527 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("iso8601date2");
@@ -20761,227 +21082,227 @@ yy1025:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_DATE;
 	}
-#line 20765 "ext/date/lib/parse_date.c"
-yy1026:
-	YYDEBUG(1026, *YYCURSOR);
+#line 21086 "ext/date/lib/parse_date.c"
+yy1039:
+	YYDEBUG(1039, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'm') {
 		if (yych <= '9') {
 			if (yych <= '/') goto yy567;
-			goto yy1028;
+			goto yy1041;
 		} else {
-			if (yych == 'T') goto yy1115;
+			if (yych == 'T') goto yy1123;
 			goto yy567;
 		}
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'n') goto yy1116;
+			if (yych <= 'n') goto yy1124;
 			if (yych <= 'q') goto yy567;
-			goto yy1116;
+			goto yy1124;
 		} else {
-			if (yych <= 's') goto yy1117;
-			if (yych <= 't') goto yy1118;
+			if (yych <= 's') goto yy1125;
+			if (yych <= 't') goto yy1126;
 			goto yy567;
 		}
 	}
-yy1027:
-	YYDEBUG(1027, *YYCURSOR);
+yy1040:
+	YYDEBUG(1040, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'm') {
 		if (yych <= '1') {
 			if (yych <= '/') goto yy567;
 		} else {
-			if (yych == 'T') goto yy1115;
+			if (yych == 'T') goto yy1123;
 			goto yy567;
 		}
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'n') goto yy1116;
+			if (yych <= 'n') goto yy1124;
 			if (yych <= 'q') goto yy567;
-			goto yy1116;
+			goto yy1124;
 		} else {
-			if (yych <= 's') goto yy1117;
-			if (yych <= 't') goto yy1118;
+			if (yych <= 's') goto yy1125;
+			if (yych <= 't') goto yy1126;
 			goto yy567;
 		}
-	}
-yy1028:
-	YYDEBUG(1028, *YYCURSOR);
-	yyaccept = 15;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'n') {
-		if (yych == 'T') goto yy1115;
-		if (yych <= 'm') goto yy567;
-		goto yy1116;
-	} else {
-		if (yych <= 'r') {
-			if (yych <= 'q') goto yy567;
-			goto yy1116;
-		} else {
-			if (yych <= 's') goto yy1117;
-			if (yych <= 't') goto yy1118;
-			goto yy567;
-		}
-	}
-yy1029:
-	YYDEBUG(1029, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1119;
-	if (yych <= '3') goto yy1120;
-	if (yych <= '9') goto yy1028;
-	goto yy59;
-yy1030:
-	YYDEBUG(1030, *YYCURSOR);
-	++YYCURSOR;
-	goto yy926;
-yy1031:
-	YYDEBUG(1031, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'H') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'I') goto yy1051;
-		if (yych == 'i') goto yy1051;
-		goto yy600;
-	}
-yy1032:
-	YYDEBUG(1032, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'T') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'U') goto yy1052;
-		if (yych == 'u') goto yy1052;
-		goto yy600;
-	}
-yy1033:
-	YYDEBUG(1033, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'D') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'E') goto yy1053;
-		if (yych == 'e') goto yy1053;
-		goto yy600;
-	}
-yy1034:
-	YYDEBUG(1034, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'Q') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'R') goto yy1054;
-		if (yych == 'r') goto yy1054;
-		goto yy600;
-	}
-yy1035:
-	YYDEBUG(1035, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'T') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'U') goto yy1055;
-		if (yych == 'u') goto yy1055;
-		goto yy600;
-	}
-yy1036:
-	YYDEBUG(1036, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'X') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'Y') goto yy790;
-		if (yych == 'y') goto yy790;
-		goto yy600;
-	}
-yy1037:
-	YYDEBUG(1037, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'D') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'E') goto yy790;
-		if (yych == 'e') goto yy790;
-		goto yy600;
-	}
-yy1038:
-	YYDEBUG(1038, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'B') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'C') goto yy1056;
-		if (yych == 'c') goto yy1056;
-		goto yy600;
-	}
-yy1039:
-	YYDEBUG(1039, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == '-') goto yy951;
-	goto yy600;
-yy1040:
-	YYDEBUG(1040, *YYCURSOR);
-	yyaccept = 22;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'N') {
-		if (yych == '-') goto yy951;
-		goto yy600;
-	} else {
-		if (yych <= 'O') goto yy1057;
-		if (yych == 'o') goto yy1057;
-		goto yy600;
 	}
 yy1041:
 	YYDEBUG(1041, *YYCURSOR);
-	yyaccept = 22;
+	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'S') {
-		if (yych == '-') goto yy951;
-		goto yy600;
+	if (yych <= 'n') {
+		if (yych == 'T') goto yy1123;
+		if (yych <= 'm') goto yy567;
+		goto yy1124;
 	} else {
-		if (yych <= 'T') goto yy1033;
-		if (yych == 't') goto yy1033;
-		goto yy600;
+		if (yych <= 'r') {
+			if (yych <= 'q') goto yy567;
+			goto yy1124;
+		} else {
+			if (yych <= 's') goto yy1125;
+			if (yych <= 't') goto yy1126;
+			goto yy567;
+		}
 	}
 yy1042:
 	YYDEBUG(1042, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '2') goto yy1127;
+	if (yych <= '3') goto yy1128;
+	if (yych <= '9') goto yy1041;
+	goto yy59;
+yy1043:
+	YYDEBUG(1043, *YYCURSOR);
+	++YYCURSOR;
+	goto yy935;
+yy1044:
+	YYDEBUG(1044, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'H') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'I') goto yy1064;
+		if (yych == 'i') goto yy1064;
+		goto yy600;
+	}
+yy1045:
+	YYDEBUG(1045, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'T') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'U') goto yy1065;
+		if (yych == 'u') goto yy1065;
+		goto yy600;
+	}
+yy1046:
+	YYDEBUG(1046, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'D') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'E') goto yy1066;
+		if (yych == 'e') goto yy1066;
+		goto yy600;
+	}
+yy1047:
+	YYDEBUG(1047, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'Q') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'R') goto yy1067;
+		if (yych == 'r') goto yy1067;
+		goto yy600;
+	}
+yy1048:
+	YYDEBUG(1048, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'T') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'U') goto yy1068;
+		if (yych == 'u') goto yy1068;
+		goto yy600;
+	}
+yy1049:
+	YYDEBUG(1049, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'X') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'Y') goto yy795;
+		if (yych == 'y') goto yy795;
+		goto yy600;
+	}
+yy1050:
+	YYDEBUG(1050, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'D') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'E') goto yy795;
+		if (yych == 'e') goto yy795;
+		goto yy600;
+	}
+yy1051:
+	YYDEBUG(1051, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'B') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'C') goto yy1069;
+		if (yych == 'c') goto yy1069;
+		goto yy600;
+	}
+yy1052:
+	YYDEBUG(1052, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == '-') goto yy960;
+	goto yy600;
+yy1053:
+	YYDEBUG(1053, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'N') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'O') goto yy1070;
+		if (yych == 'o') goto yy1070;
+		goto yy600;
+	}
+yy1054:
+	YYDEBUG(1054, *YYCURSOR);
+	yyaccept = 22;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'S') {
+		if (yych == '-') goto yy960;
+		goto yy600;
+	} else {
+		if (yych <= 'T') goto yy1046;
+		if (yych == 't') goto yy1046;
+		goto yy600;
+	}
+yy1055:
+	YYDEBUG(1055, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
-		if (yych <= '/') goto yy1043;
-		if (yych <= '9') goto yy1045;
-		if (yych >= 'n') goto yy1121;
+		if (yych <= '/') goto yy1056;
+		if (yych <= '9') goto yy1058;
+		if (yych >= 'n') goto yy1129;
 	} else {
 		if (yych <= 'r') {
-			if (yych >= 'r') goto yy1121;
+			if (yych >= 'r') goto yy1129;
 		} else {
-			if (yych <= 's') goto yy1122;
-			if (yych <= 't') goto yy1123;
+			if (yych <= 's') goto yy1130;
+			if (yych <= 't') goto yy1131;
 		}
 	}
-yy1043:
-	YYDEBUG(1043, *YYCURSOR);
-#line 1514 "ext/date/lib/parse_date.re"
+yy1056:
+	YYDEBUG(1056, *YYCURSOR);
+#line 1515 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("iso8601date4 | iso8601date2 | iso8601dateslash | dateslash");
 		TIMELIB_INIT;
@@ -20992,49 +21313,49 @@ yy1043:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_DATE;
 	}
-#line 20996 "ext/date/lib/parse_date.c"
-yy1044:
-	YYDEBUG(1044, *YYCURSOR);
+#line 21317 "ext/date/lib/parse_date.c"
+yy1057:
+	YYDEBUG(1057, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
-		if (yych <= '/') goto yy1043;
-		if (yych <= '1') goto yy1045;
-		if (yych <= 'm') goto yy1043;
-		goto yy1121;
+		if (yych <= '/') goto yy1056;
+		if (yych <= '1') goto yy1058;
+		if (yych <= 'm') goto yy1056;
+		goto yy1129;
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'q') goto yy1043;
-			goto yy1121;
+			if (yych <= 'q') goto yy1056;
+			goto yy1129;
 		} else {
-			if (yych <= 's') goto yy1122;
-			if (yych <= 't') goto yy1123;
-			goto yy1043;
+			if (yych <= 's') goto yy1130;
+			if (yych <= 't') goto yy1131;
+			goto yy1056;
 		}
 	}
-yy1045:
-	YYDEBUG(1045, *YYCURSOR);
+yy1058:
+	YYDEBUG(1058, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'q') {
-		if (yych == 'n') goto yy1121;
-		goto yy1043;
+		if (yych == 'n') goto yy1129;
+		goto yy1056;
 	} else {
-		if (yych <= 'r') goto yy1121;
-		if (yych <= 's') goto yy1122;
-		if (yych <= 't') goto yy1123;
-		goto yy1043;
+		if (yych <= 'r') goto yy1129;
+		if (yych <= 's') goto yy1130;
+		if (yych <= 't') goto yy1131;
+		goto yy1056;
 	}
-yy1046:
-	YYDEBUG(1046, *YYCURSOR);
+yy1059:
+	YYDEBUG(1059, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1124;
-	if (yych <= '3') goto yy1125;
-	if (yych <= '9') goto yy1045;
+	if (yych <= '2') goto yy1132;
+	if (yych <= '3') goto yy1133;
+	if (yych <= '9') goto yy1058;
 	goto yy59;
-yy1047:
-	YYDEBUG(1047, *YYCURSOR);
+yy1060:
+	YYDEBUG(1060, *YYCURSOR);
 	yyaccept = 27;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'X') {
@@ -21047,7 +21368,7 @@ yy1047:
 				}
 			} else {
 				if (yych <= 'C') {
-					if (yych <= '9') goto yy1126;
+					if (yych <= '9') goto yy1134;
 				} else {
 					if (yych <= 'D') goto yy198;
 					if (yych >= 'F') goto yy199;
@@ -21063,7 +21384,7 @@ yy1047:
 			} else {
 				if (yych <= 'U') {
 					if (yych <= 'S') goto yy201;
-					if (yych <= 'T') goto yy1127;
+					if (yych <= 'T') goto yy1135;
 					goto yy88;
 				} else {
 					if (yych == 'W') goto yy90;
@@ -21090,7 +21411,7 @@ yy1047:
 		} else {
 			if (yych <= 'x') {
 				if (yych <= 'u') {
-					if (yych <= 't') goto yy1128;
+					if (yych <= 't') goto yy1136;
 					goto yy88;
 				} else {
 					if (yych == 'w') goto yy90;
@@ -21105,9 +21426,9 @@ yy1047:
 			}
 		}
 	}
-yy1048:
-	YYDEBUG(1048, *YYCURSOR);
-#line 1675 "ext/date/lib/parse_date.re"
+yy1061:
+	YYDEBUG(1061, *YYCURSOR);
+#line 1676 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("datenocolon");
 		TIMELIB_INIT;
@@ -21118,77 +21439,77 @@ yy1048:
 		TIMELIB_DEINIT;
 		return TIMELIB_DATE_NOCOLON;
 	}
-#line 21122 "ext/date/lib/parse_date.c"
-yy1049:
-	YYDEBUG(1049, *YYCURSOR);
+#line 21443 "ext/date/lib/parse_date.c"
+yy1062:
+	YYDEBUG(1062, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy1126;
+		if (yych <= '9') goto yy1134;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
 		if (yych == 0xE2) goto yy98;
 		goto yy196;
 	}
-yy1050:
-	YYDEBUG(1050, *YYCURSOR);
+yy1063:
+	YYDEBUG(1063, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1129;
-	if (yych <= '3') goto yy1130;
+	if (yych <= '2') goto yy1137;
+	if (yych <= '3') goto yy1138;
 	goto yy59;
-yy1051:
-	YYDEBUG(1051, *YYCURSOR);
+yy1064:
+	YYDEBUG(1064, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'L') goto yy790;
-	if (yych == 'l') goto yy790;
+	if (yych == 'L') goto yy795;
+	if (yych == 'l') goto yy795;
 	goto yy59;
-yy1052:
-	YYDEBUG(1052, *YYCURSOR);
+yy1065:
+	YYDEBUG(1065, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy1131;
-	if (yych == 's') goto yy1131;
+	if (yych == 'S') goto yy1139;
+	if (yych == 's') goto yy1139;
 	goto yy59;
-yy1053:
-	YYDEBUG(1053, *YYCURSOR);
+yy1066:
+	YYDEBUG(1066, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'M') goto yy1057;
-	if (yych == 'm') goto yy1057;
+	if (yych == 'M') goto yy1070;
+	if (yych == 'm') goto yy1070;
 	goto yy59;
-yy1054:
-	YYDEBUG(1054, *YYCURSOR);
+yy1067:
+	YYDEBUG(1067, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'U') goto yy1055;
+	if (yych == 'U') goto yy1068;
 	if (yych != 'u') goto yy59;
-yy1055:
-	YYDEBUG(1055, *YYCURSOR);
+yy1068:
+	YYDEBUG(1068, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'A') goto yy1132;
-	if (yych == 'a') goto yy1132;
+	if (yych == 'A') goto yy1140;
+	if (yych == 'a') goto yy1140;
 	goto yy59;
-yy1056:
-	YYDEBUG(1056, *YYCURSOR);
+yy1069:
+	YYDEBUG(1069, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'H') goto yy790;
-	if (yych == 'h') goto yy790;
+	if (yych == 'H') goto yy795;
+	if (yych == 'h') goto yy795;
 	goto yy59;
-yy1057:
-	YYDEBUG(1057, *YYCURSOR);
+yy1070:
+	YYDEBUG(1070, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'B') goto yy1133;
-	if (yych == 'b') goto yy1133;
+	if (yych == 'B') goto yy1141;
+	if (yych == 'b') goto yy1141;
 	goto yy59;
-yy1058:
-	YYDEBUG(1058, *YYCURSOR);
+yy1071:
+	YYDEBUG(1071, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych >= '8') goto yy59;
-yy1059:
-	YYDEBUG(1059, *YYCURSOR);
+yy1072:
+	YYDEBUG(1072, *YYCURSOR);
 	++YYCURSOR;
-	YYDEBUG(1060, *YYCURSOR);
-#line 1727 "ext/date/lib/parse_date.re"
+	YYDEBUG(1073, *YYCURSOR);
+#line 1728 "ext/date/lib/parse_date.re"
 	{
 		timelib_sll w, d;
 		DEBUG_OUTPUT("isoweekday");
@@ -21206,70 +21527,70 @@ yy1059:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_WEEK;
 	}
-#line 21210 "ext/date/lib/parse_date.c"
-yy1061:
-	YYDEBUG(1061, *YYCURSOR);
+#line 21531 "ext/date/lib/parse_date.c"
+yy1074:
+	YYDEBUG(1074, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'H') goto yy1134;
-	if (yych == 'h') goto yy1134;
+	if (yych == 'H') goto yy1142;
+	if (yych == 'h') goto yy1142;
 	goto yy59;
-yy1062:
-	YYDEBUG(1062, *YYCURSOR);
+yy1075:
+	YYDEBUG(1075, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy1135;
-	if (yych == 'c') goto yy1135;
+	if (yych == 'C') goto yy1143;
+	if (yych == 'c') goto yy1143;
 	goto yy59;
-yy1063:
-	YYDEBUG(1063, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1136;
-	goto yy59;
-yy1064:
-	YYDEBUG(1064, *YYCURSOR);
+yy1076:
+	YYDEBUG(1076, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1138;
+	if (yych <= '9') goto yy1144;
 	goto yy59;
-yy1065:
-	YYDEBUG(1065, *YYCURSOR);
+yy1077:
+	YYDEBUG(1077, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy1146;
+	goto yy59;
+yy1078:
+	YYDEBUG(1078, *YYCURSOR);
 	yyaccept = 25;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'q') {
-		if (yych == 'n') goto yy741;
-		goto yy1025;
+		if (yych == 'n') goto yy746;
+		goto yy1038;
 	} else {
-		if (yych <= 'r') goto yy741;
-		if (yych <= 's') goto yy742;
-		if (yych <= 't') goto yy743;
-		goto yy1025;
+		if (yych <= 'r') goto yy746;
+		if (yych <= 's') goto yy747;
+		if (yych <= 't') goto yy748;
+		goto yy1038;
 	}
-yy1066:
-	YYDEBUG(1066, *YYCURSOR);
+yy1079:
+	YYDEBUG(1079, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1140;
+	if (yych <= '9') goto yy1148;
 	goto yy59;
-yy1067:
-	YYDEBUG(1067, *YYCURSOR);
+yy1080:
+	YYDEBUG(1080, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '1') goto yy1140;
+	if (yych <= '1') goto yy1148;
 	goto yy59;
-yy1068:
-	YYDEBUG(1068, *YYCURSOR);
+yy1081:
+	YYDEBUG(1081, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy290;
-	if (yych <= '9') goto yy1142;
+	if (yych <= '9') goto yy1150;
 	goto yy290;
-yy1069:
-	YYDEBUG(1069, *YYCURSOR);
+yy1082:
+	YYDEBUG(1082, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy1070;
-	if (yych <= '9') goto yy1143;
-yy1070:
-	YYDEBUG(1070, *YYCURSOR);
-#line 1765 "ext/date/lib/parse_date.re"
+	if (yych <= '/') goto yy1083;
+	if (yych <= '9') goto yy1151;
+yy1083:
+	YYDEBUG(1083, *YYCURSOR);
+#line 1766 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("pgtextshort");
@@ -21282,480 +21603,433 @@ yy1070:
 		TIMELIB_DEINIT;
 		return TIMELIB_PG_TEXT;
 	}
-#line 21286 "ext/date/lib/parse_date.c"
-yy1071:
-	YYDEBUG(1071, *YYCURSOR);
+#line 21607 "ext/date/lib/parse_date.c"
+yy1084:
+	YYDEBUG(1084, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '1') goto yy1144;
-	if (yych <= '2') goto yy1146;
-	if (yych <= '9') goto yy1147;
+	if (yych <= '1') goto yy1152;
+	if (yych <= '2') goto yy1154;
+	if (yych <= '9') goto yy1155;
 	goto yy59;
-yy1072:
-	YYDEBUG(1072, *YYCURSOR);
+yy1085:
+	YYDEBUG(1085, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'E') {
 		if (yych <= 'C') goto yy59;
-		if (yych <= 'D') goto yy1099;
-		goto yy1148;
+		if (yych <= 'D') goto yy1107;
+		goto yy1156;
 	} else {
 		if (yych <= 'c') goto yy59;
-		if (yych <= 'd') goto yy1099;
-		if (yych <= 'e') goto yy1148;
+		if (yych <= 'd') goto yy1107;
+		if (yych <= 'e') goto yy1156;
 		goto yy59;
 	}
-yy1073:
-	YYDEBUG(1073, *YYCURSOR);
+yy1086:
+	YYDEBUG(1086, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
-	if (yych == 0xA0) goto yy960;
-	if (yych == 0xB5) goto yy991;
+	if (yych == 0xA0) goto yy969;
+	if (yych == 0xB5) goto yy1004;
 	goto yy59;
-yy1074:
-	YYDEBUG(1074, *YYCURSOR);
+yy1087:
+	YYDEBUG(1087, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
 	if (yych <= 'd') {
 		if (yych <= 'R') {
 			if (yych <= 'F') {
-				if (yych == 'D') goto yy856;
+				if (yych == 'D') goto yy865;
 				if (yych <= 'E') goto yy59;
-				goto yy857;
+				goto yy866;
 			} else {
 				if (yych <= 'H') {
 					if (yych <= 'G') goto yy59;
-					goto yy858;
+					goto yy867;
 				} else {
-					if (yych == 'M') goto yy859;
+					if (yych == 'M') goto yy868;
 					goto yy59;
 				}
 			}
 		} else {
 			if (yych <= 'V') {
-				if (yych <= 'S') goto yy860;
-				if (yych <= 'T') goto yy861;
-				if (yych <= 'U') goto yy862;
+				if (yych <= 'S') goto yy869;
+				if (yych <= 'T') goto yy870;
+				if (yych <= 'U') goto yy871;
 				goto yy59;
 			} else {
 				if (yych <= 'X') {
-					if (yych <= 'W') goto yy959;
+					if (yych <= 'W') goto yy968;
 					goto yy59;
 				} else {
-					if (yych <= 'Y') goto yy864;
+					if (yych <= 'Y') goto yy873;
 					if (yych <= 'c') goto yy59;
-					goto yy856;
+					goto yy865;
 				}
 			}
 		}
 	} else {
 		if (yych <= 't') {
 			if (yych <= 'h') {
-				if (yych == 'f') goto yy857;
+				if (yych == 'f') goto yy866;
 				if (yych <= 'g') goto yy59;
-				goto yy858;
+				goto yy867;
 			} else {
 				if (yych <= 'm') {
 					if (yych <= 'l') goto yy59;
-					goto yy859;
+					goto yy868;
 				} else {
 					if (yych <= 'r') goto yy59;
-					if (yych <= 's') goto yy860;
-					goto yy861;
+					if (yych <= 's') goto yy869;
+					goto yy870;
 				}
 			}
 		} else {
 			if (yych <= 'y') {
 				if (yych <= 'v') {
-					if (yych <= 'u') goto yy862;
+					if (yych <= 'u') goto yy871;
 					goto yy59;
 				} else {
-					if (yych <= 'w') goto yy959;
+					if (yych <= 'w') goto yy968;
 					if (yych <= 'x') goto yy59;
-					goto yy864;
+					goto yy873;
 				}
 			} else {
 				if (yych <= 0xC2) {
 					if (yych <= 0xC1) goto yy59;
-					goto yy865;
+					goto yy874;
 				} else {
-					if (yych == 0xE2) goto yy838;
+					if (yych == 0xE2) goto yy843;
 					goto yy59;
 				}
 			}
 		}
 	}
-yy1075:
-	YYDEBUG(1075, *YYCURSOR);
+yy1088:
+	YYDEBUG(1088, *YYCURSOR);
 	yyaccept = 2;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') goto yy20;
-	if (yych <= '5') goto yy1018;
-	if (yych <= '6') goto yy1019;
+	if (yych <= '5') goto yy1031;
+	if (yych <= '6') goto yy1032;
 	goto yy20;
-yy1076:
-	YYDEBUG(1076, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy849;
-	if (yych <= '9') goto yy1149;
-	goto yy849;
-yy1077:
-	YYDEBUG(1077, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == '0') goto yy1149;
-	goto yy849;
-yy1078:
-	YYDEBUG(1078, *YYCURSOR);
-	++YYCURSOR;
-	goto yy849;
-yy1079:
-	YYDEBUG(1079, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy849;
-	if (yych <= '9') goto yy1150;
-	goto yy849;
-yy1080:
-	YYDEBUG(1080, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == '0') goto yy1150;
-	goto yy849;
-yy1081:
-	YYDEBUG(1081, *YYCURSOR);
-	++YYCURSOR;
-	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
-	yych = *YYCURSOR;
-	YYDEBUG(1082, *YYCURSOR);
-	if (yych <= 'A') {
-		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1081;
-			goto yy59;
-		} else {
-			if (yych <= ' ') goto yy1081;
-			if (yych <= '@') goto yy59;
-		}
-	} else {
-		if (yych <= '`') {
-			if (yych != 'P') goto yy59;
-		} else {
-			if (yych <= 'a') goto yy1083;
-			if (yych != 'p') goto yy59;
-		}
-	}
-yy1083:
-	YYDEBUG(1083, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 'L') {
-		if (yych == '.') goto yy1151;
-		goto yy59;
-	} else {
-		if (yych <= 'M') goto yy1152;
-		if (yych == 'm') goto yy1152;
-		goto yy59;
-	}
-yy1084:
-	YYDEBUG(1084, *YYCURSOR);
-	++YYCURSOR;
-	if (YYLIMIT <= YYCURSOR) YYFILL(1);
-	yych = *YYCURSOR;
-	if (yych == 0xA0) goto yy1153;
-	goto yy59;
-yy1085:
-	YYDEBUG(1085, *YYCURSOR);
-	++YYCURSOR;
-	if (YYLIMIT <= YYCURSOR) YYFILL(1);
-	yych = *YYCURSOR;
-	if (yych == 0x80) goto yy1154;
-	goto yy59;
-yy1086:
-	YYDEBUG(1086, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy1155;
-	if (yych == 's') goto yy1155;
-	goto yy982;
-yy1087:
-	YYDEBUG(1087, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy1156;
-	if (yych == 't') goto yy1156;
-	goto yy59;
-yy1088:
-	YYDEBUG(1088, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'D') {
-		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1157;
-			goto yy982;
-		} else {
-			if (yych <= ' ') goto yy1157;
-			if (yych <= 'C') goto yy982;
-			goto yy1159;
-		}
-	} else {
-		if (yych <= 0xC1) {
-			if (yych == 'd') goto yy1159;
-			goto yy982;
-		} else {
-			if (yych <= 0xC2) goto yy1160;
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
-		}
-	}
 yy1089:
 	YYDEBUG(1089, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy1086;
-	if (yych == 'r') goto yy1086;
-	goto yy59;
+	if (yych <= '/') goto yy854;
+	if (yych <= '9') goto yy1157;
+	goto yy854;
 yy1090:
 	YYDEBUG(1090, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy1162;
-	if (yych == 'r') goto yy1162;
-	goto yy59;
+	if (yych == '0') goto yy1157;
+	goto yy854;
 yy1091:
 	YYDEBUG(1091, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'L') goto yy1163;
-	if (yych == 'l') goto yy1163;
-	goto yy59;
+	++YYCURSOR;
+	goto yy854;
 yy1092:
 	YYDEBUG(1092, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'U') {
-		if (yych == 'S') goto yy1155;
-		if (yych <= 'T') goto yy982;
-		goto yy1164;
-	} else {
-		if (yych <= 's') {
-			if (yych <= 'r') goto yy982;
-			goto yy1155;
-		} else {
-			if (yych == 'u') goto yy1164;
-			goto yy982;
-		}
-	}
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy854;
+	if (yych <= '9') goto yy1158;
+	goto yy854;
 yy1093:
 	YYDEBUG(1093, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'T') {
-		if (yych <= ' ') {
-			if (yych == '\t') goto yy1157;
-			if (yych <= 0x1F) goto yy982;
-			goto yy1157;
-		} else {
-			if (yych == 'D') goto yy1159;
-			if (yych <= 'S') goto yy982;
-			goto yy1165;
-		}
-	} else {
-		if (yych <= 't') {
-			if (yych == 'd') goto yy1159;
-			if (yych <= 's') goto yy982;
-			goto yy1165;
-		} else {
-			if (yych <= 0xC2) {
-				if (yych <= 0xC1) goto yy982;
-				goto yy1160;
-			} else {
-				if (yych == 0xE2) goto yy1161;
-				goto yy982;
-			}
-		}
-	}
+	yych = *++YYCURSOR;
+	if (yych == '0') goto yy1158;
+	goto yy854;
 yy1094:
 	YYDEBUG(1094, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'C') goto yy1086;
-	if (yych == 'c') goto yy1086;
-	goto yy59;
+	if (yych == 'S') goto yy1159;
+	if (yych == 's') goto yy1159;
+	goto yy995;
 yy1095:
 	YYDEBUG(1095, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'U') {
-		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1157;
-			goto yy982;
-		} else {
-			if (yych <= ' ') goto yy1157;
-			if (yych <= 'T') goto yy982;
-			goto yy1166;
-		}
-	} else {
-		if (yych <= 0xC1) {
-			if (yych == 'u') goto yy1166;
-			goto yy982;
-		} else {
-			if (yych <= 0xC2) goto yy1160;
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
-		}
-	}
+	yych = *++YYCURSOR;
+	if (yych == 'T') goto yy1160;
+	if (yych == 't') goto yy1160;
+	goto yy59;
 yy1096:
 	YYDEBUG(1096, *YYCURSOR);
 	yyaccept = 24;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'S') {
-		if (yych == 'O') goto yy1167;
-		if (yych <= 'R') goto yy982;
-		goto yy1155;
-	} else {
-		if (yych <= 'o') {
-			if (yych <= 'n') goto yy982;
-			goto yy1167;
+	if (yych <= 'D') {
+		if (yych <= 0x1F) {
+			if (yych == '\t') goto yy1161;
+			goto yy995;
 		} else {
-			if (yych == 's') goto yy1155;
-			goto yy982;
+			if (yych <= ' ') goto yy1161;
+			if (yych <= 'C') goto yy995;
+			goto yy1163;
+		}
+	} else {
+		if (yych <= 0xC1) {
+			if (yych == 'd') goto yy1163;
+			goto yy995;
+		} else {
+			if (yych <= 0xC2) goto yy1164;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
 		}
 	}
 yy1097:
 	YYDEBUG(1097, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'R') {
-		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1157;
-			goto yy982;
-		} else {
-			if (yych <= ' ') goto yy1157;
-			if (yych <= 'Q') goto yy982;
-			goto yy1168;
-		}
-	} else {
-		if (yych <= 0xC1) {
-			if (yych == 'r') goto yy1168;
-			goto yy982;
-		} else {
-			if (yych <= 0xC2) goto yy1160;
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
-		}
-	}
+	yych = *++YYCURSOR;
+	if (yych == 'R') goto yy1094;
+	if (yych == 'r') goto yy1094;
+	goto yy59;
 yy1098:
 	YYDEBUG(1098, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'S') {
-		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1157;
-			goto yy982;
-		} else {
-			if (yych <= ' ') goto yy1157;
-			if (yych <= 'R') goto yy982;
-			goto yy1169;
-		}
-	} else {
-		if (yych <= 0xC1) {
-			if (yych == 's') goto yy1169;
-			goto yy982;
-		} else {
-			if (yych <= 0xC2) goto yy1160;
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
-		}
-	}
+	yych = *++YYCURSOR;
+	if (yych == 'R') goto yy1166;
+	if (yych == 'r') goto yy1166;
+	goto yy59;
 yy1099:
 	YYDEBUG(1099, *YYCURSOR);
-	yyaccept = 24;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'N') {
-		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1157;
-			goto yy982;
-		} else {
-			if (yych <= ' ') goto yy1157;
-			if (yych <= 'M') goto yy982;
-			goto yy1170;
-		}
-	} else {
-		if (yych <= 0xC1) {
-			if (yych == 'n') goto yy1170;
-			goto yy982;
-		} else {
-			if (yych <= 0xC2) goto yy1160;
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
-		}
-	}
+	yych = *++YYCURSOR;
+	if (yych == 'L') goto yy1167;
+	if (yych == 'l') goto yy1167;
+	goto yy59;
 yy1100:
 	YYDEBUG(1100, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'K') goto yy1171;
-	if (yych == 'k') goto yy1171;
-	goto yy59;
+	yyaccept = 24;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'U') {
+		if (yych == 'S') goto yy1159;
+		if (yych <= 'T') goto yy995;
+		goto yy1168;
+	} else {
+		if (yych <= 's') {
+			if (yych <= 'r') goto yy995;
+			goto yy1159;
+		} else {
+			if (yych == 'u') goto yy1168;
+			goto yy995;
+		}
+	}
 yy1101:
 	YYDEBUG(1101, *YYCURSOR);
 	yyaccept = 24;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= 'R') {
-		if (yych == ' ') goto yy1173;
-		goto yy982;
+	if (yych <= 'T') {
+		if (yych <= ' ') {
+			if (yych == '\t') goto yy1161;
+			if (yych <= 0x1F) goto yy995;
+			goto yy1161;
+		} else {
+			if (yych == 'D') goto yy1163;
+			if (yych <= 'S') goto yy995;
+			goto yy1169;
+		}
 	} else {
-		if (yych <= 'S') goto yy1155;
-		if (yych == 's') goto yy1155;
-		goto yy982;
+		if (yych <= 't') {
+			if (yych == 'd') goto yy1163;
+			if (yych <= 's') goto yy995;
+			goto yy1169;
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 0xC1) goto yy995;
+				goto yy1164;
+			} else {
+				if (yych == 0xE2) goto yy1165;
+				goto yy995;
+			}
+		}
 	}
 yy1102:
 	YYDEBUG(1102, *YYCURSOR);
-	++YYCURSOR;
-	goto yy722;
+	yych = *++YYCURSOR;
+	if (yych == 'C') goto yy1094;
+	if (yych == 'c') goto yy1094;
+	goto yy59;
 yy1103:
 	YYDEBUG(1103, *YYCURSOR);
-	yyaccept = 16;
+	yyaccept = 24;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yybm[0+yych] & 128) {
-		goto yy954;
-	}
-	if (yych <= '.') {
-		if (yych == '-') goto yy297;
-		goto yy722;
+	if (yych <= 'U') {
+		if (yych <= 0x1F) {
+			if (yych == '\t') goto yy1161;
+			goto yy995;
+		} else {
+			if (yych <= ' ') goto yy1161;
+			if (yych <= 'T') goto yy995;
+			goto yy1170;
+		}
 	} else {
-		if (yych <= '/') goto yy297;
-		if (yych == '_') goto yy297;
-		goto yy722;
+		if (yych <= 0xC1) {
+			if (yych == 'u') goto yy1170;
+			goto yy995;
+		} else {
+			if (yych <= 0xC2) goto yy1164;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
+		}
 	}
 yy1104:
 	YYDEBUG(1104, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= ' ') {
-		if (yych == '\t') goto yy701;
-		if (yych <= 0x1F) goto yy59;
-		goto yy701;
+	yyaccept = 24;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'S') {
+		if (yych == 'O') goto yy1171;
+		if (yych <= 'R') goto yy995;
+		goto yy1159;
 	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy59;
-			goto yy704;
+		if (yych <= 'o') {
+			if (yych <= 'n') goto yy995;
+			goto yy1171;
 		} else {
-			if (yych == 0xE2) goto yy705;
-			goto yy59;
+			if (yych == 's') goto yy1159;
+			goto yy995;
 		}
 	}
 yy1105:
 	YYDEBUG(1105, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= ' ') {
-		if (yych == '\t') goto yy701;
-		if (yych <= 0x1F) goto yy955;
-		goto yy701;
-	} else {
-		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy955;
-			goto yy704;
+	yyaccept = 24;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'R') {
+		if (yych <= 0x1F) {
+			if (yych == '\t') goto yy1161;
+			goto yy995;
 		} else {
-			if (yych == 0xE2) goto yy705;
-			goto yy955;
+			if (yych <= ' ') goto yy1161;
+			if (yych <= 'Q') goto yy995;
+			goto yy1172;
+		}
+	} else {
+		if (yych <= 0xC1) {
+			if (yych == 'r') goto yy1172;
+			goto yy995;
+		} else {
+			if (yych <= 0xC2) goto yy1164;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
 		}
 	}
 yy1106:
 	YYDEBUG(1106, *YYCURSOR);
-	++YYCURSOR;
+	yyaccept = 24;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'S') {
+		if (yych <= 0x1F) {
+			if (yych == '\t') goto yy1161;
+			goto yy995;
+		} else {
+			if (yych <= ' ') goto yy1161;
+			if (yych <= 'R') goto yy995;
+			goto yy1173;
+		}
+	} else {
+		if (yych <= 0xC1) {
+			if (yych == 's') goto yy1173;
+			goto yy995;
+		} else {
+			if (yych <= 0xC2) goto yy1164;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
+		}
+	}
 yy1107:
 	YYDEBUG(1107, *YYCURSOR);
-#line 1226 "ext/date/lib/parse_date.re"
+	yyaccept = 24;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'N') {
+		if (yych <= 0x1F) {
+			if (yych == '\t') goto yy1161;
+			goto yy995;
+		} else {
+			if (yych <= ' ') goto yy1161;
+			if (yych <= 'M') goto yy995;
+			goto yy1174;
+		}
+	} else {
+		if (yych <= 0xC1) {
+			if (yych == 'n') goto yy1174;
+			goto yy995;
+		} else {
+			if (yych <= 0xC2) goto yy1164;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
+		}
+	}
+yy1108:
+	YYDEBUG(1108, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'K') goto yy1175;
+	if (yych == 'k') goto yy1175;
+	goto yy59;
+yy1109:
+	YYDEBUG(1109, *YYCURSOR);
+	yyaccept = 24;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= 'R') {
+		if (yych == ' ') goto yy1177;
+		goto yy995;
+	} else {
+		if (yych <= 'S') goto yy1159;
+		if (yych == 's') goto yy1159;
+		goto yy995;
+	}
+yy1110:
+	YYDEBUG(1110, *YYCURSOR);
+	++YYCURSOR;
+	goto yy727;
+yy1111:
+	YYDEBUG(1111, *YYCURSOR);
+	yyaccept = 16;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yybm[0+yych] & 128) {
+		goto yy963;
+	}
+	if (yych <= '.') {
+		if (yych == '-') goto yy297;
+		goto yy727;
+	} else {
+		if (yych <= '/') goto yy297;
+		if (yych == '_') goto yy297;
+		goto yy727;
+	}
+yy1112:
+	YYDEBUG(1112, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= ' ') {
+		if (yych == '\t') goto yy706;
+		if (yych <= 0x1F) goto yy59;
+		goto yy706;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy59;
+			goto yy709;
+		} else {
+			if (yych == 0xE2) goto yy710;
+			goto yy59;
+		}
+	}
+yy1113:
+	YYDEBUG(1113, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= ' ') {
+		if (yych == '\t') goto yy706;
+		if (yych <= 0x1F) goto yy964;
+		goto yy706;
+	} else {
+		if (yych <= 0xC2) {
+			if (yych <= 0xC1) goto yy964;
+			goto yy709;
+		} else {
+			if (yych == 0xE2) goto yy710;
+			goto yy964;
+		}
+	}
+yy1114:
+	YYDEBUG(1114, *YYCURSOR);
+	++YYCURSOR;
+yy1115:
+	YYDEBUG(1115, *YYCURSOR);
+#line 1227 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("tomorrow");
 		TIMELIB_INIT;
@@ -21766,53 +22040,53 @@ yy1107:
 		TIMELIB_DEINIT;
 		return TIMELIB_RELATIVE;
 	}
-#line 21770 "ext/date/lib/parse_date.c"
-yy1108:
-	YYDEBUG(1108, *YYCURSOR);
+#line 22044 "ext/date/lib/parse_date.c"
+yy1116:
+	YYDEBUG(1116, *YYCURSOR);
 	yyaccept = 28;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '.') {
 		if (yych == '-') goto yy297;
-		goto yy1107;
+		goto yy1115;
 	} else {
 		if (yych <= '/') goto yy297;
 		if (yych == '_') goto yy297;
-		goto yy1107;
+		goto yy1115;
 	}
-yy1109:
-	YYDEBUG(1109, *YYCURSOR);
+yy1117:
+	YYDEBUG(1117, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy1174;
-	if (yych == 'y') goto yy1174;
+	if (yych == 'Y') goto yy1178;
+	if (yych == 'y') goto yy1178;
 	goto yy59;
-yy1110:
-	YYDEBUG(1110, *YYCURSOR);
+yy1118:
+	YYDEBUG(1118, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy1174;
-	if (yych == 'y') goto yy1176;
-	goto yy955;
-yy1111:
-	YYDEBUG(1111, *YYCURSOR);
+	if (yych == 'Y') goto yy1178;
+	if (yych == 'y') goto yy1180;
+	goto yy964;
+yy1119:
+	YYDEBUG(1119, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '2') goto yy1177;
-	if (yych <= '3') goto yy1178;
+	if (yych <= '2') goto yy1181;
+	if (yych <= '3') goto yy1182;
 	goto yy59;
-yy1112:
-	YYDEBUG(1112, *YYCURSOR);
+yy1120:
+	YYDEBUG(1120, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy1179;
+	if (yych == '-') goto yy1183;
 	goto yy59;
-yy1113:
-	YYDEBUG(1113, *YYCURSOR);
+yy1121:
+	YYDEBUG(1121, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
-		goto yy1180;
+		goto yy1184;
 	} else {
 		if (yych <= 0xC2) {
 			if (yych <= 0xC1) goto yy196;
@@ -21822,156 +22096,156 @@ yy1113:
 			goto yy196;
 		}
 	}
-yy1114:
-	YYDEBUG(1114, *YYCURSOR);
+yy1122:
+	YYDEBUG(1122, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1181;
+	if (yych <= '9') goto yy1185;
 	goto yy59;
-yy1115:
-	YYDEBUG(1115, *YYCURSOR);
+yy1123:
+	YYDEBUG(1123, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '1') goto yy1182;
-	if (yych <= '2') goto yy1183;
-	if (yych <= '9') goto yy1184;
+	if (yych <= '1') goto yy1186;
+	if (yych <= '2') goto yy1187;
+	if (yych <= '9') goto yy1188;
 	goto yy59;
-yy1116:
-	YYDEBUG(1116, *YYCURSOR);
+yy1124:
+	YYDEBUG(1124, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy1185;
+	if (yych == 'd') goto yy1189;
 	goto yy59;
-yy1117:
-	YYDEBUG(1117, *YYCURSOR);
+yy1125:
+	YYDEBUG(1125, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy1185;
+	if (yych == 't') goto yy1189;
 	goto yy59;
-yy1118:
-	YYDEBUG(1118, *YYCURSOR);
+yy1126:
+	YYDEBUG(1126, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy1185;
+	if (yych == 'h') goto yy1189;
 	goto yy59;
-yy1119:
-	YYDEBUG(1119, *YYCURSOR);
+yy1127:
+	YYDEBUG(1127, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'm') {
 		if (yych <= '9') {
 			if (yych <= '/') goto yy567;
-			goto yy1186;
+			goto yy1190;
 		} else {
-			if (yych == 'T') goto yy1115;
+			if (yych == 'T') goto yy1123;
 			goto yy567;
 		}
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'n') goto yy1116;
+			if (yych <= 'n') goto yy1124;
 			if (yych <= 'q') goto yy567;
-			goto yy1116;
+			goto yy1124;
 		} else {
-			if (yych <= 's') goto yy1117;
-			if (yych <= 't') goto yy1118;
+			if (yych <= 's') goto yy1125;
+			if (yych <= 't') goto yy1126;
 			goto yy567;
 		}
 	}
-yy1120:
-	YYDEBUG(1120, *YYCURSOR);
+yy1128:
+	YYDEBUG(1128, *YYCURSOR);
 	yyaccept = 15;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'm') {
 		if (yych <= '1') {
 			if (yych <= '/') goto yy567;
-			goto yy1186;
+			goto yy1190;
 		} else {
-			if (yych == 'T') goto yy1115;
+			if (yych == 'T') goto yy1123;
 			goto yy567;
 		}
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'n') goto yy1116;
+			if (yych <= 'n') goto yy1124;
 			if (yych <= 'q') goto yy567;
-			goto yy1116;
+			goto yy1124;
 		} else {
-			if (yych <= 's') goto yy1117;
-			if (yych <= 't') goto yy1118;
+			if (yych <= 's') goto yy1125;
+			if (yych <= 't') goto yy1126;
 			goto yy567;
 		}
 	}
-yy1121:
-	YYDEBUG(1121, *YYCURSOR);
+yy1129:
+	YYDEBUG(1129, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'd') goto yy1187;
+	if (yych == 'd') goto yy1191;
 	goto yy59;
-yy1122:
-	YYDEBUG(1122, *YYCURSOR);
+yy1130:
+	YYDEBUG(1130, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 't') goto yy1187;
+	if (yych == 't') goto yy1191;
 	goto yy59;
-yy1123:
-	YYDEBUG(1123, *YYCURSOR);
+yy1131:
+	YYDEBUG(1131, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'h') goto yy1187;
+	if (yych == 'h') goto yy1191;
 	goto yy59;
-yy1124:
-	YYDEBUG(1124, *YYCURSOR);
+yy1132:
+	YYDEBUG(1132, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
-		if (yych <= '/') goto yy1043;
-		if (yych <= '9') goto yy1188;
-		if (yych <= 'm') goto yy1043;
-		goto yy1121;
+		if (yych <= '/') goto yy1056;
+		if (yych <= '9') goto yy1192;
+		if (yych <= 'm') goto yy1056;
+		goto yy1129;
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'q') goto yy1043;
-			goto yy1121;
+			if (yych <= 'q') goto yy1056;
+			goto yy1129;
 		} else {
-			if (yych <= 's') goto yy1122;
-			if (yych <= 't') goto yy1123;
-			goto yy1043;
+			if (yych <= 's') goto yy1130;
+			if (yych <= 't') goto yy1131;
+			goto yy1056;
 		}
 	}
-yy1125:
-	YYDEBUG(1125, *YYCURSOR);
+yy1133:
+	YYDEBUG(1133, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
-		if (yych <= '/') goto yy1043;
-		if (yych <= '1') goto yy1188;
-		if (yych <= 'm') goto yy1043;
-		goto yy1121;
+		if (yych <= '/') goto yy1056;
+		if (yych <= '1') goto yy1192;
+		if (yych <= 'm') goto yy1056;
+		goto yy1129;
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'q') goto yy1043;
-			goto yy1121;
+			if (yych <= 'q') goto yy1056;
+			goto yy1129;
 		} else {
-			if (yych <= 's') goto yy1122;
-			if (yych <= 't') goto yy1123;
-			goto yy1043;
+			if (yych <= 's') goto yy1130;
+			if (yych <= 't') goto yy1131;
+			goto yy1056;
 		}
 	}
-yy1126:
-	YYDEBUG(1126, *YYCURSOR);
+yy1134:
+	YYDEBUG(1134, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
-		if (yych <= '9') goto yy1189;
+		if (yych <= '9') goto yy1193;
 		goto yy196;
 	} else {
 		if (yych <= 0xC2) goto yy97;
 		if (yych == 0xE2) goto yy98;
 		goto yy196;
 	}
-yy1127:
-	YYDEBUG(1127, *YYCURSOR);
+yy1135:
+	YYDEBUG(1135, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'H') {
 		if (yych <= '2') {
 			if (yych <= '/') goto yy59;
-			if (yych <= '1') goto yy1190;
-			goto yy1191;
+			if (yych <= '1') goto yy1194;
+			goto yy1195;
 		} else {
-			if (yych <= '9') goto yy1192;
+			if (yych <= '9') goto yy1196;
 			if (yych <= 'G') goto yy59;
 			goto yy266;
 		}
@@ -21985,16 +22259,16 @@ yy1127:
 			goto yy59;
 		}
 	}
-yy1128:
-	YYDEBUG(1128, *YYCURSOR);
+yy1136:
+	YYDEBUG(1136, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'H') {
 		if (yych <= '2') {
 			if (yych <= '/') goto yy59;
-			if (yych <= '1') goto yy1193;
-			goto yy1194;
+			if (yych <= '1') goto yy1197;
+			goto yy1198;
 		} else {
-			if (yych <= '9') goto yy1195;
+			if (yych <= '9') goto yy1199;
 			if (yych <= 'G') goto yy59;
 			goto yy266;
 		}
@@ -22008,102 +22282,102 @@ yy1128:
 			goto yy59;
 		}
 	}
-yy1129:
-	YYDEBUG(1129, *YYCURSOR);
+yy1137:
+	YYDEBUG(1137, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1196;
+	if (yych <= '9') goto yy1200;
 	goto yy59;
-yy1130:
-	YYDEBUG(1130, *YYCURSOR);
+yy1138:
+	YYDEBUG(1138, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '1') goto yy1196;
+	if (yych <= '1') goto yy1200;
 	goto yy59;
-yy1131:
-	YYDEBUG(1131, *YYCURSOR);
+yy1139:
+	YYDEBUG(1139, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy790;
-	if (yych == 't') goto yy790;
+	if (yych == 'T') goto yy795;
+	if (yych == 't') goto yy795;
 	goto yy59;
-yy1132:
-	YYDEBUG(1132, *YYCURSOR);
+yy1140:
+	YYDEBUG(1140, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy1197;
-	if (yych == 'r') goto yy1197;
+	if (yych == 'R') goto yy1201;
+	if (yych == 'r') goto yy1201;
 	goto yy59;
-yy1133:
-	YYDEBUG(1133, *YYCURSOR);
+yy1141:
+	YYDEBUG(1141, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1198;
-	if (yych == 'e') goto yy1198;
+	if (yych == 'E') goto yy1202;
+	if (yych == 'e') goto yy1202;
 	goto yy59;
-yy1134:
-	YYDEBUG(1134, *YYCURSOR);
+yy1142:
+	YYDEBUG(1142, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'T') goto yy425;
 	if (yych == 't') goto yy425;
 	goto yy59;
-yy1135:
-	YYDEBUG(1135, *YYCURSOR);
+yy1143:
+	YYDEBUG(1143, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'O') goto yy628;
 	if (yych == 'o') goto yy628;
 	goto yy59;
-yy1136:
-	YYDEBUG(1136, *YYCURSOR);
+yy1144:
+	YYDEBUG(1144, *YYCURSOR);
 	yyaccept = 4;
 	YYMARKER = ++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
-	YYDEBUG(1137, *YYCURSOR);
+	YYDEBUG(1145, *YYCURSOR);
 	if (yych <= 'O') {
 		if (yych <= '9') {
 			if (yych <= '/') goto yy177;
-			goto yy1136;
+			goto yy1144;
 		} else {
-			if (yych == 'A') goto yy1199;
+			if (yych == 'A') goto yy1203;
 			goto yy177;
 		}
 	} else {
 		if (yych <= 'a') {
-			if (yych <= 'P') goto yy1199;
+			if (yych <= 'P') goto yy1203;
 			if (yych <= '`') goto yy177;
-			goto yy1199;
+			goto yy1203;
 		} else {
-			if (yych == 'p') goto yy1199;
+			if (yych == 'p') goto yy1203;
 			goto yy177;
 		}
 	}
-yy1138:
-	YYDEBUG(1138, *YYCURSOR);
+yy1146:
+	YYDEBUG(1146, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
-	YYDEBUG(1139, *YYCURSOR);
+	YYDEBUG(1147, *YYCURSOR);
 	if (yych <= 'O') {
 		if (yych <= '9') {
 			if (yych <= '/') goto yy59;
-			goto yy1138;
+			goto yy1146;
 		} else {
-			if (yych == 'A') goto yy1199;
+			if (yych == 'A') goto yy1203;
 			goto yy59;
 		}
 	} else {
 		if (yych <= 'a') {
-			if (yych <= 'P') goto yy1199;
+			if (yych <= 'P') goto yy1203;
 			if (yych <= '`') goto yy59;
-			goto yy1199;
+			goto yy1203;
 		} else {
-			if (yych == 'p') goto yy1199;
+			if (yych == 'p') goto yy1203;
 			goto yy59;
 		}
 	}
-yy1140:
-	YYDEBUG(1140, *YYCURSOR);
+yy1148:
+	YYDEBUG(1148, *YYCURSOR);
 	++YYCURSOR;
-	YYDEBUG(1141, *YYCURSOR);
-#line 1779 "ext/date/lib/parse_date.re"
+	YYDEBUG(1149, *YYCURSOR);
+#line 1780 "ext/date/lib/parse_date.re"
 	{
 		int length = 0;
 		DEBUG_OUTPUT("pgtextreverse");
@@ -22116,51 +22390,51 @@ yy1140:
 		TIMELIB_DEINIT;
 		return TIMELIB_PG_TEXT;
 	}
-#line 22120 "ext/date/lib/parse_date.c"
-yy1142:
-	YYDEBUG(1142, *YYCURSOR);
+#line 22394 "ext/date/lib/parse_date.c"
+yy1150:
+	YYDEBUG(1150, *YYCURSOR);
 	++YYCURSOR;
 	goto yy290;
-yy1143:
-	YYDEBUG(1143, *YYCURSOR);
+yy1151:
+	YYDEBUG(1151, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy1070;
-	if (yych <= '9') goto yy1200;
-	goto yy1070;
-yy1144:
-	YYDEBUG(1144, *YYCURSOR);
+	if (yych <= '/') goto yy1083;
+	if (yych <= '9') goto yy1204;
+	goto yy1083;
+yy1152:
+	YYDEBUG(1152, *YYCURSOR);
 	yyaccept = 29;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'O') {
 		if (yych <= ' ') {
-			if (yych == '\t') goto yy1201;
-			if (yych >= ' ') goto yy1201;
+			if (yych == '\t') goto yy1205;
+			if (yych >= ' ') goto yy1205;
 		} else {
 			if (yych <= '9') {
-				if (yych >= '0') goto yy1147;
+				if (yych >= '0') goto yy1155;
 			} else {
-				if (yych == 'A') goto yy1203;
+				if (yych == 'A') goto yy1207;
 			}
 		}
 	} else {
 		if (yych <= 'p') {
 			if (yych <= '`') {
-				if (yych <= 'P') goto yy1203;
+				if (yych <= 'P') goto yy1207;
 			} else {
-				if (yych <= 'a') goto yy1203;
-				if (yych >= 'p') goto yy1203;
+				if (yych <= 'a') goto yy1207;
+				if (yych >= 'p') goto yy1207;
 			}
 		} else {
 			if (yych <= 0xC2) {
-				if (yych >= 0xC2) goto yy1204;
+				if (yych >= 0xC2) goto yy1208;
 			} else {
-				if (yych == 0xE2) goto yy1205;
+				if (yych == 0xE2) goto yy1209;
 			}
 		}
 	}
-yy1145:
-	YYDEBUG(1145, *YYCURSOR);
-#line 1321 "ext/date/lib/parse_date.re"
+yy1153:
+	YYDEBUG(1153, *YYCURSOR);
+#line 1322 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("backof | frontof");
 		TIMELIB_INIT;
@@ -22182,208 +22456,161 @@ yy1145:
 		TIMELIB_DEINIT;
 		return TIMELIB_LF_DAY_OF_MONTH;
 	}
-#line 22186 "ext/date/lib/parse_date.c"
-yy1146:
-	YYDEBUG(1146, *YYCURSOR);
+#line 22460 "ext/date/lib/parse_date.c"
+yy1154:
+	YYDEBUG(1154, *YYCURSOR);
 	yyaccept = 29;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'O') {
 		if (yych <= ' ') {
-			if (yych == '\t') goto yy1201;
-			if (yych <= 0x1F) goto yy1145;
-			goto yy1201;
+			if (yych == '\t') goto yy1205;
+			if (yych <= 0x1F) goto yy1153;
+			goto yy1205;
 		} else {
 			if (yych <= '4') {
-				if (yych <= '/') goto yy1145;
+				if (yych <= '/') goto yy1153;
 			} else {
-				if (yych == 'A') goto yy1203;
-				goto yy1145;
+				if (yych == 'A') goto yy1207;
+				goto yy1153;
 			}
 		}
 	} else {
 		if (yych <= 'p') {
 			if (yych <= '`') {
-				if (yych <= 'P') goto yy1203;
-				goto yy1145;
+				if (yych <= 'P') goto yy1207;
+				goto yy1153;
 			} else {
-				if (yych <= 'a') goto yy1203;
-				if (yych <= 'o') goto yy1145;
-				goto yy1203;
+				if (yych <= 'a') goto yy1207;
+				if (yych <= 'o') goto yy1153;
+				goto yy1207;
 			}
 		} else {
 			if (yych <= 0xC2) {
-				if (yych <= 0xC1) goto yy1145;
-				goto yy1204;
+				if (yych <= 0xC1) goto yy1153;
+				goto yy1208;
 			} else {
-				if (yych == 0xE2) goto yy1205;
-				goto yy1145;
+				if (yych == 0xE2) goto yy1209;
+				goto yy1153;
 			}
 		}
 	}
-yy1147:
-	YYDEBUG(1147, *YYCURSOR);
+yy1155:
+	YYDEBUG(1155, *YYCURSOR);
 	yyaccept = 29;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'P') {
 		if (yych <= ' ') {
-			if (yych == '\t') goto yy1201;
-			if (yych <= 0x1F) goto yy1145;
-			goto yy1201;
+			if (yych == '\t') goto yy1205;
+			if (yych <= 0x1F) goto yy1153;
+			goto yy1205;
 		} else {
-			if (yych == 'A') goto yy1203;
-			if (yych <= 'O') goto yy1145;
-			goto yy1203;
+			if (yych == 'A') goto yy1207;
+			if (yych <= 'O') goto yy1153;
+			goto yy1207;
 		}
 	} else {
 		if (yych <= 'p') {
-			if (yych == 'a') goto yy1203;
-			if (yych <= 'o') goto yy1145;
-			goto yy1203;
+			if (yych == 'a') goto yy1207;
+			if (yych <= 'o') goto yy1153;
+			goto yy1207;
 		} else {
 			if (yych <= 0xC2) {
-				if (yych <= 0xC1) goto yy1145;
-				goto yy1204;
-			} else {
-				if (yych == 0xE2) goto yy1205;
-				goto yy1145;
-			}
-		}
-	}
-yy1148:
-	YYDEBUG(1148, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'K') goto yy1206;
-	if (yych == 'k') goto yy1206;
-	goto yy59;
-yy1149:
-	YYDEBUG(1149, *YYCURSOR);
-	yyaccept = 20;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= ',') {
-		if (yych <= ' ') {
-			if (yych == '\t') goto yy1208;
-			if (yych <= 0x1F) goto yy849;
-			goto yy1208;
-		} else {
-			if (yych <= '(') {
-				if (yych <= '\'') goto yy849;
+				if (yych <= 0xC1) goto yy1153;
 				goto yy1208;
 			} else {
-				if (yych == '+') goto yy1208;
-				goto yy849;
-			}
-		}
-	} else {
-		if (yych <= 'z') {
-			if (yych <= '@') {
-				if (yych <= '-') goto yy1208;
-				goto yy849;
-			} else {
-				if (yych <= 'Z') goto yy1208;
-				if (yych <= '`') goto yy849;
-				goto yy1208;
-			}
-		} else {
-			if (yych <= 0xC2) {
-				if (yych <= 0xC1) goto yy849;
-				goto yy1214;
-			} else {
-				if (yych == 0xE2) goto yy1215;
-				goto yy849;
+				if (yych == 0xE2) goto yy1209;
+				goto yy1153;
 			}
 		}
 	}
-yy1150:
-	YYDEBUG(1150, *YYCURSOR);
-	yyaccept = 20;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= ',') {
-		if (yych <= ' ') {
-			if (yych == '\t') goto yy1217;
-			if (yych <= 0x1F) goto yy849;
-			goto yy1217;
-		} else {
-			if (yych <= '(') {
-				if (yych <= '\'') goto yy849;
-				goto yy1217;
-			} else {
-				if (yych == '+') goto yy1217;
-				goto yy849;
-			}
-		}
-	} else {
-		if (yych <= 'z') {
-			if (yych <= '@') {
-				if (yych <= '-') goto yy1217;
-				goto yy849;
-			} else {
-				if (yych <= 'Z') goto yy1217;
-				if (yych <= '`') goto yy849;
-				goto yy1217;
-			}
-		} else {
-			if (yych <= 0xC2) {
-				if (yych <= 0xC1) goto yy849;
-				goto yy1220;
-			} else {
-				if (yych == 0xE2) goto yy1221;
-				goto yy849;
-			}
-		}
-	}
-yy1151:
-	YYDEBUG(1151, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'M') goto yy1152;
-	if (yych != 'm') goto yy59;
-yy1152:
-	YYDEBUG(1152, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= 0x1F) {
-		if (yych <= 0x00) goto yy1222;
-		if (yych == '\t') goto yy1222;
-		goto yy59;
-	} else {
-		if (yych <= ' ') goto yy1222;
-		if (yych == '.') goto yy1224;
-		goto yy59;
-	}
-yy1153:
-	YYDEBUG(1153, *YYCURSOR);
-	++YYCURSOR;
-	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
-	yych = *YYCURSOR;
-	if (yych <= '`') {
-		if (yych <= 'A') {
-			if (yych <= '@') goto yy59;
-			goto yy1083;
-		} else {
-			if (yych == 'P') goto yy1083;
-			goto yy59;
-		}
-	} else {
-		if (yych <= 'p') {
-			if (yych <= 'a') goto yy1083;
-			if (yych <= 'o') goto yy59;
-			goto yy1083;
-		} else {
-			if (yych == 0xC2) goto yy1084;
-			goto yy59;
-		}
-	}
-yy1154:
-	YYDEBUG(1154, *YYCURSOR);
-	++YYCURSOR;
-	if (YYLIMIT <= YYCURSOR) YYFILL(1);
-	yych = *YYCURSOR;
-	if (yych == 0xAF) goto yy1225;
-	goto yy59;
-yy1155:
-	YYDEBUG(1155, *YYCURSOR);
-	++YYCURSOR;
-	goto yy982;
 yy1156:
 	YYDEBUG(1156, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'K') goto yy1210;
+	if (yych == 'k') goto yy1210;
+	goto yy59;
+yy1157:
+	YYDEBUG(1157, *YYCURSOR);
+	yyaccept = 20;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= ',') {
+		if (yych <= ' ') {
+			if (yych == '\t') goto yy1212;
+			if (yych <= 0x1F) goto yy854;
+			goto yy1212;
+		} else {
+			if (yych <= '(') {
+				if (yych <= '\'') goto yy854;
+				goto yy1212;
+			} else {
+				if (yych == '+') goto yy1212;
+				goto yy854;
+			}
+		}
+	} else {
+		if (yych <= 'z') {
+			if (yych <= '@') {
+				if (yych <= '-') goto yy1212;
+				goto yy854;
+			} else {
+				if (yych <= 'Z') goto yy1212;
+				if (yych <= '`') goto yy854;
+				goto yy1212;
+			}
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 0xC1) goto yy854;
+				goto yy1218;
+			} else {
+				if (yych == 0xE2) goto yy1219;
+				goto yy854;
+			}
+		}
+	}
+yy1158:
+	YYDEBUG(1158, *YYCURSOR);
+	yyaccept = 20;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych <= ',') {
+		if (yych <= ' ') {
+			if (yych == '\t') goto yy1221;
+			if (yych <= 0x1F) goto yy854;
+			goto yy1221;
+		} else {
+			if (yych <= '(') {
+				if (yych <= '\'') goto yy854;
+				goto yy1221;
+			} else {
+				if (yych == '+') goto yy1221;
+				goto yy854;
+			}
+		}
+	} else {
+		if (yych <= 'z') {
+			if (yych <= '@') {
+				if (yych <= '-') goto yy1221;
+				goto yy854;
+			} else {
+				if (yych <= 'Z') goto yy1221;
+				if (yych <= '`') goto yy854;
+				goto yy1221;
+			}
+		} else {
+			if (yych <= 0xC2) {
+				if (yych <= 0xC1) goto yy854;
+				goto yy1224;
+			} else {
+				if (yych == 0xE2) goto yy1225;
+				goto yy854;
+			}
+		}
+	}
+yy1159:
+	YYDEBUG(1159, *YYCURSOR);
+	++YYCURSOR;
+	goto yy995;
+yy1160:
+	YYDEBUG(1160, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'N') {
 		if (yych == 'H') goto yy1226;
@@ -22398,16 +22625,16 @@ yy1156:
 			goto yy59;
 		}
 	}
-yy1157:
-	YYDEBUG(1157, *YYCURSOR);
+yy1161:
+	YYDEBUG(1161, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 2) YYFILL(2);
 	yych = *YYCURSOR;
-	YYDEBUG(1158, *YYCURSOR);
+	YYDEBUG(1162, *YYCURSOR);
 	if (yych <= ' ') {
-		if (yych == '\t') goto yy1157;
+		if (yych == '\t') goto yy1161;
 		if (yych <= 0x1F) goto yy59;
-		goto yy1157;
+		goto yy1161;
 	} else {
 		if (yych <= 'O') {
 			if (yych <= 'N') goto yy59;
@@ -22417,96 +22644,96 @@ yy1157:
 			goto yy59;
 		}
 	}
-yy1159:
-	YYDEBUG(1159, *YYCURSOR);
+yy1163:
+	YYDEBUG(1163, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'A') goto yy1229;
 	if (yych == 'a') goto yy1229;
 	goto yy59;
-yy1160:
-	YYDEBUG(1160, *YYCURSOR);
+yy1164:
+	YYDEBUG(1164, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0xA0) goto yy1230;
 	goto yy59;
-yy1161:
-	YYDEBUG(1161, *YYCURSOR);
+yy1165:
+	YYDEBUG(1165, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0x80) goto yy1231;
 	goto yy59;
-yy1162:
-	YYDEBUG(1162, *YYCURSOR);
+yy1166:
+	YYDEBUG(1166, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'O') goto yy1232;
 	if (yych == 'o') goto yy1232;
 	goto yy59;
-yy1163:
-	YYDEBUG(1163, *YYCURSOR);
+yy1167:
+	YYDEBUG(1167, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'I') goto yy1232;
 	if (yych == 'i') goto yy1232;
 	goto yy59;
-yy1164:
-	YYDEBUG(1164, *YYCURSOR);
+yy1168:
+	YYDEBUG(1168, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'T') goto yy1233;
 	if (yych == 't') goto yy1233;
 	goto yy59;
-yy1165:
-	YYDEBUG(1165, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'H') goto yy1086;
-	if (yych == 'h') goto yy1086;
-	goto yy59;
-yy1166:
-	YYDEBUG(1166, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy1169;
-	if (yych == 'r') goto yy1169;
-	goto yy59;
-yy1167:
-	YYDEBUG(1167, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'N') goto yy1234;
-	if (yych == 'n') goto yy1234;
-	goto yy59;
-yy1168:
-	YYDEBUG(1168, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == 'S') goto yy1169;
-	if (yych != 's') goto yy59;
 yy1169:
 	YYDEBUG(1169, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'D') goto yy1159;
-	if (yych == 'd') goto yy1159;
+	if (yych == 'H') goto yy1094;
+	if (yych == 'h') goto yy1094;
 	goto yy59;
 yy1170:
 	YYDEBUG(1170, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1168;
-	if (yych == 'e') goto yy1168;
+	if (yych == 'R') goto yy1173;
+	if (yych == 'r') goto yy1173;
 	goto yy59;
 yy1171:
 	YYDEBUG(1171, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'N') goto yy1234;
+	if (yych == 'n') goto yy1234;
+	goto yy59;
+yy1172:
+	YYDEBUG(1172, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'S') goto yy1173;
+	if (yych != 's') goto yy59;
+yy1173:
+	YYDEBUG(1173, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'D') goto yy1163;
+	if (yych == 'd') goto yy1163;
+	goto yy59;
+yy1174:
+	YYDEBUG(1174, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == 'E') goto yy1172;
+	if (yych == 'e') goto yy1172;
+	goto yy59;
+yy1175:
+	YYDEBUG(1175, *YYCURSOR);
 	yyaccept = 30;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'S') {
-		if (yych == 'D') goto yy856;
-		if (yych >= 'S') goto yy1155;
+		if (yych == 'D') goto yy865;
+		if (yych >= 'S') goto yy1159;
 	} else {
 		if (yych <= 'd') {
-			if (yych >= 'd') goto yy856;
+			if (yych >= 'd') goto yy865;
 		} else {
-			if (yych == 's') goto yy1155;
+			if (yych == 's') goto yy1159;
 		}
 	}
-yy1172:
-	YYDEBUG(1172, *YYCURSOR);
-#line 1865 "ext/date/lib/parse_date.re"
+yy1176:
+	YYDEBUG(1176, *YYCURSOR);
+#line 1866 "ext/date/lib/parse_date.re"
 	{
 		timelib_sll i;
 		int         behavior = 0;
@@ -22529,19 +22756,19 @@ yy1172:
 		TIMELIB_DEINIT;
 		return TIMELIB_RELATIVE;
 	}
-#line 22533 "ext/date/lib/parse_date.c"
-yy1173:
-	YYDEBUG(1173, *YYCURSOR);
+#line 22760 "ext/date/lib/parse_date.c"
+yy1177:
+	YYDEBUG(1177, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == 'O') goto yy1235;
 	if (yych == 'o') goto yy1235;
 	goto yy59;
-yy1174:
-	YYDEBUG(1174, *YYCURSOR);
+yy1178:
+	YYDEBUG(1178, *YYCURSOR);
 	++YYCURSOR;
-yy1175:
-	YYDEBUG(1175, *YYCURSOR);
-#line 1183 "ext/date/lib/parse_date.re"
+yy1179:
+	YYDEBUG(1179, *YYCURSOR);
+#line 1184 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("yesterday");
 		TIMELIB_INIT;
@@ -22552,46 +22779,46 @@ yy1175:
 		TIMELIB_DEINIT;
 		return TIMELIB_RELATIVE;
 	}
-#line 22556 "ext/date/lib/parse_date.c"
-yy1176:
-	YYDEBUG(1176, *YYCURSOR);
+#line 22783 "ext/date/lib/parse_date.c"
+yy1180:
+	YYDEBUG(1180, *YYCURSOR);
 	yyaccept = 31;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yybm[0+yych] & 128) {
-		goto yy954;
+		goto yy963;
 	}
 	if (yych <= '.') {
 		if (yych == '-') goto yy297;
-		goto yy1175;
+		goto yy1179;
 	} else {
 		if (yych <= '/') goto yy297;
 		if (yych == '_') goto yy297;
-		goto yy1175;
+		goto yy1179;
 	}
-yy1177:
-	YYDEBUG(1177, *YYCURSOR);
+yy1181:
+	YYDEBUG(1181, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1187;
+	if (yych <= '9') goto yy1191;
 	goto yy59;
-yy1178:
-	YYDEBUG(1178, *YYCURSOR);
+yy1182:
+	YYDEBUG(1182, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '1') goto yy1187;
+	if (yych <= '1') goto yy1191;
 	goto yy59;
-yy1179:
-	YYDEBUG(1179, *YYCURSOR);
+yy1183:
+	YYDEBUG(1183, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '2') goto yy1236;
 	if (yych <= '3') goto yy1237;
 	goto yy59;
-yy1180:
-	YYDEBUG(1180, *YYCURSOR);
+yy1184:
+	YYDEBUG(1184, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
 		goto yy1238;
 	} else {
@@ -22603,78 +22830,78 @@ yy1180:
 			goto yy196;
 		}
 	}
-yy1181:
-	YYDEBUG(1181, *YYCURSOR);
+yy1185:
+	YYDEBUG(1185, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == ':') goto yy1239;
 	goto yy59;
-yy1182:
-	YYDEBUG(1182, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1184;
-	if (yych <= ':') goto yy1240;
-	goto yy59;
-yy1183:
-	YYDEBUG(1183, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy59;
-	if (yych <= '4') goto yy1184;
-	if (yych == ':') goto yy1240;
-	goto yy59;
-yy1184:
-	YYDEBUG(1184, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych == ':') goto yy1240;
-	goto yy59;
-yy1185:
-	YYDEBUG(1185, *YYCURSOR);
-	yyaccept = 15;
-	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych == 'T') goto yy1115;
-	goto yy567;
 yy1186:
 	YYDEBUG(1186, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '9') goto yy1188;
+	if (yych <= ':') goto yy1240;
+	goto yy59;
+yy1187:
+	YYDEBUG(1187, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych <= '/') goto yy59;
+	if (yych <= '4') goto yy1188;
+	if (yych == ':') goto yy1240;
+	goto yy59;
+yy1188:
+	YYDEBUG(1188, *YYCURSOR);
+	yych = *++YYCURSOR;
+	if (yych == ':') goto yy1240;
+	goto yy59;
+yy1189:
+	YYDEBUG(1189, *YYCURSOR);
+	yyaccept = 15;
+	yych = *(YYMARKER = ++YYCURSOR);
+	if (yych == 'T') goto yy1123;
+	goto yy567;
+yy1190:
+	YYDEBUG(1190, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
 		if (yych == 'T') goto yy1241;
-		if (yych <= 'm') goto yy1043;
-		goto yy1116;
+		if (yych <= 'm') goto yy1056;
+		goto yy1124;
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'q') goto yy1043;
-			goto yy1116;
+			if (yych <= 'q') goto yy1056;
+			goto yy1124;
 		} else {
-			if (yych <= 's') goto yy1117;
-			if (yych <= 't') goto yy1118;
-			goto yy1043;
+			if (yych <= 's') goto yy1125;
+			if (yych <= 't') goto yy1126;
+			goto yy1056;
 		}
 	}
-yy1187:
-	YYDEBUG(1187, *YYCURSOR);
+yy1191:
+	YYDEBUG(1191, *YYCURSOR);
 	++YYCURSOR;
-	goto yy1043;
-yy1188:
-	YYDEBUG(1188, *YYCURSOR);
+	goto yy1056;
+yy1192:
+	YYDEBUG(1192, *YYCURSOR);
 	yyaccept = 26;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'n') {
-		if (yych == '/') goto yy1187;
-		if (yych <= 'm') goto yy1043;
-		goto yy1121;
+		if (yych == '/') goto yy1191;
+		if (yych <= 'm') goto yy1056;
+		goto yy1129;
 	} else {
 		if (yych <= 'r') {
-			if (yych <= 'q') goto yy1043;
-			goto yy1121;
+			if (yych <= 'q') goto yy1056;
+			goto yy1129;
 		} else {
-			if (yych <= 's') goto yy1122;
-			if (yych <= 't') goto yy1123;
-			goto yy1043;
+			if (yych <= 's') goto yy1130;
+			if (yych <= 't') goto yy1131;
+			goto yy1056;
 		}
 	}
-yy1189:
-	YYDEBUG(1189, *YYCURSOR);
+yy1193:
+	YYDEBUG(1193, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 0xC1) {
 		if (yych <= '/') goto yy196;
@@ -22685,16 +22912,16 @@ yy1189:
 		if (yych == 0xE2) goto yy98;
 		goto yy196;
 	}
-yy1190:
-	YYDEBUG(1190, *YYCURSOR);
+yy1194:
+	YYDEBUG(1194, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '5') goto yy1243;
-	if (yych <= '9') goto yy1192;
+	if (yych <= '9') goto yy1196;
 	if (yych <= ':') goto yy1244;
 	goto yy59;
-yy1191:
-	YYDEBUG(1191, *YYCURSOR);
+yy1195:
+	YYDEBUG(1195, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '5') {
 		if (yych <= '/') goto yy59;
@@ -22704,52 +22931,52 @@ yy1191:
 		if (yych == ':') goto yy1244;
 		goto yy59;
 	}
-yy1192:
-	YYDEBUG(1192, *YYCURSOR);
+yy1196:
+	YYDEBUG(1196, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '5') goto yy1245;
 	if (yych == ':') goto yy1244;
 	goto yy59;
-yy1193:
-	YYDEBUG(1193, *YYCURSOR);
+yy1197:
+	YYDEBUG(1197, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '5') goto yy1246;
-	if (yych <= '9') goto yy1195;
+	if (yych <= '9') goto yy1199;
 	goto yy59;
-yy1194:
-	YYDEBUG(1194, *YYCURSOR);
+yy1198:
+	YYDEBUG(1198, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '4') goto yy1246;
 	if (yych <= '5') goto yy1245;
 	goto yy59;
-yy1195:
-	YYDEBUG(1195, *YYCURSOR);
+yy1199:
+	YYDEBUG(1199, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '5') goto yy1245;
 	goto yy59;
-yy1196:
-	YYDEBUG(1196, *YYCURSOR);
+yy1200:
+	YYDEBUG(1200, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych == ' ') goto yy1247;
 	goto yy59;
-yy1197:
-	YYDEBUG(1197, *YYCURSOR);
+yy1201:
+	YYDEBUG(1201, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'Y') goto yy790;
-	if (yych == 'y') goto yy790;
+	if (yych == 'Y') goto yy795;
+	if (yych == 'y') goto yy795;
 	goto yy59;
-yy1198:
-	YYDEBUG(1198, *YYCURSOR);
+yy1202:
+	YYDEBUG(1202, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'R') goto yy790;
-	if (yych == 'r') goto yy790;
+	if (yych == 'R') goto yy795;
+	if (yych == 'r') goto yy795;
 	goto yy59;
-yy1199:
-	YYDEBUG(1199, *YYCURSOR);
+yy1203:
+	YYDEBUG(1203, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'L') {
 		if (yych == '.') goto yy1248;
@@ -22759,36 +22986,36 @@ yy1199:
 		if (yych == 'm') goto yy1249;
 		goto yy59;
 	}
-yy1200:
-	YYDEBUG(1200, *YYCURSOR);
+yy1204:
+	YYDEBUG(1204, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy1070;
+	if (yych <= '/') goto yy1083;
 	if (yych <= '9') goto yy1250;
-	goto yy1070;
-yy1201:
-	YYDEBUG(1201, *YYCURSOR);
+	goto yy1083;
+yy1205:
+	YYDEBUG(1205, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
 	yych = *YYCURSOR;
-	YYDEBUG(1202, *YYCURSOR);
+	YYDEBUG(1206, *YYCURSOR);
 	if (yych <= 'A') {
 		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1201;
+			if (yych == '\t') goto yy1205;
 			goto yy59;
 		} else {
-			if (yych <= ' ') goto yy1201;
+			if (yych <= ' ') goto yy1205;
 			if (yych <= '@') goto yy59;
 		}
 	} else {
 		if (yych <= '`') {
 			if (yych != 'P') goto yy59;
 		} else {
-			if (yych <= 'a') goto yy1203;
+			if (yych <= 'a') goto yy1207;
 			if (yych != 'p') goto yy59;
 		}
 	}
-yy1203:
-	YYDEBUG(1203, *YYCURSOR);
+yy1207:
+	YYDEBUG(1207, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'L') {
 		if (yych == '.') goto yy1251;
@@ -22798,311 +23025,249 @@ yy1203:
 		if (yych == 'm') goto yy1252;
 		goto yy59;
 	}
-yy1204:
-	YYDEBUG(1204, *YYCURSOR);
+yy1208:
+	YYDEBUG(1208, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0xA0) goto yy1253;
 	goto yy59;
-yy1205:
-	YYDEBUG(1205, *YYCURSOR);
+yy1209:
+	YYDEBUG(1209, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0x80) goto yy1254;
 	goto yy59;
-yy1206:
-	YYDEBUG(1206, *YYCURSOR);
+yy1210:
+	YYDEBUG(1210, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'S') {
-		if (yych == 'D') goto yy856;
+		if (yych == 'D') goto yy865;
 		if (yych <= 'R') goto yy59;
-		goto yy1155;
+		goto yy1159;
 	} else {
 		if (yych <= 'd') {
 			if (yych <= 'c') goto yy59;
-			goto yy856;
+			goto yy865;
 		} else {
-			if (yych == 's') goto yy1155;
+			if (yych == 's') goto yy1159;
 			goto yy59;
 		}
 	}
-yy1207:
-	YYDEBUG(1207, *YYCURSOR);
+yy1211:
+	YYDEBUG(1211, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
-yy1208:
-	YYDEBUG(1208, *YYCURSOR);
+yy1212:
+	YYDEBUG(1212, *YYCURSOR);
 	if (yych <= '+') {
 		if (yych <= ' ') {
-			if (yych == '\t') goto yy1207;
+			if (yych == '\t') goto yy1211;
 			if (yych <= 0x1F) goto yy59;
-			goto yy1207;
+			goto yy1211;
 		} else {
-			if (yych == '(') goto yy1209;
+			if (yych == '(') goto yy1213;
 			if (yych <= '*') goto yy59;
-			goto yy1210;
+			goto yy1214;
 		}
 	} else {
 		if (yych <= 'F') {
-			if (yych == '-') goto yy1210;
+			if (yych == '-') goto yy1214;
 			if (yych <= '@') goto yy59;
-			goto yy1211;
+			goto yy1215;
 		} else {
 			if (yych <= 'Z') {
-				if (yych <= 'G') goto yy1212;
-				goto yy1211;
+				if (yych <= 'G') goto yy1216;
+				goto yy1215;
 			} else {
 				if (yych <= '`') goto yy59;
-				if (yych <= 'z') goto yy1213;
+				if (yych <= 'z') goto yy1217;
 				goto yy59;
 			}
 		}
 	}
-yy1209:
-	YYDEBUG(1209, *YYCURSOR);
+yy1213:
+	YYDEBUG(1213, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') goto yy59;
-	if (yych <= 'Z') goto yy1213;
+	if (yych <= 'Z') goto yy1217;
 	if (yych <= '`') goto yy59;
-	if (yych <= 'z') goto yy1213;
+	if (yych <= 'z') goto yy1217;
 	goto yy59;
-yy1210:
-	YYDEBUG(1210, *YYCURSOR);
+yy1214:
+	YYDEBUG(1214, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '1') goto yy1255;
 	if (yych <= '2') goto yy1256;
 	if (yych <= '9') goto yy1257;
 	goto yy59;
-yy1211:
-	YYDEBUG(1211, *YYCURSOR);
+yy1215:
+	YYDEBUG(1215, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
-		if (yych == ')') goto yy1078;
-		goto yy849;
+		if (yych == ')') goto yy1091;
+		goto yy854;
 	} else {
 		if (yych <= 'Z') goto yy1258;
-		if (yych <= '`') goto yy849;
+		if (yych <= '`') goto yy854;
 		if (yych <= 'z') goto yy1259;
-		goto yy849;
+		goto yy854;
 	}
-yy1212:
-	YYDEBUG(1212, *YYCURSOR);
+yy1216:
+	YYDEBUG(1216, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'L') {
-		if (yych == ')') goto yy1078;
-		if (yych <= '@') goto yy849;
+		if (yych == ')') goto yy1091;
+		if (yych <= '@') goto yy854;
 		goto yy1258;
 	} else {
 		if (yych <= 'Z') {
 			if (yych <= 'M') goto yy1260;
 			goto yy1258;
 		} else {
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1259;
-			goto yy849;
+			goto yy854;
 		}
 	}
-yy1213:
-	YYDEBUG(1213, *YYCURSOR);
+yy1217:
+	YYDEBUG(1217, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
-		if (yych == ')') goto yy1078;
-		goto yy849;
+		if (yych == ')') goto yy1091;
+		goto yy854;
 	} else {
 		if (yych <= 'Z') goto yy1258;
-		if (yych <= '`') goto yy849;
+		if (yych <= '`') goto yy854;
 		if (yych <= 'z') goto yy1258;
-		goto yy849;
+		goto yy854;
 	}
-yy1214:
-	YYDEBUG(1214, *YYCURSOR);
+yy1218:
+	YYDEBUG(1218, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0xA0) goto yy1261;
 	goto yy59;
-yy1215:
-	YYDEBUG(1215, *YYCURSOR);
+yy1219:
+	YYDEBUG(1219, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0x80) goto yy1262;
 	goto yy59;
-yy1216:
-	YYDEBUG(1216, *YYCURSOR);
+yy1220:
+	YYDEBUG(1220, *YYCURSOR);
 	++YYCURSOR;
 	if ((YYLIMIT - YYCURSOR) < 12) YYFILL(12);
 	yych = *YYCURSOR;
-yy1217:
-	YYDEBUG(1217, *YYCURSOR);
+yy1221:
+	YYDEBUG(1221, *YYCURSOR);
 	if (yych <= '@') {
 		if (yych <= '\'') {
 			if (yych <= '\t') {
 				if (yych <= 0x08) goto yy59;
-				goto yy1216;
+				goto yy1220;
 			} else {
-				if (yych == ' ') goto yy1216;
+				if (yych == ' ') goto yy1220;
 				goto yy59;
 			}
 		} else {
 			if (yych <= '+') {
-				if (yych <= '(') goto yy1209;
+				if (yych <= '(') goto yy1213;
 				if (yych <= '*') goto yy59;
-				goto yy1210;
+				goto yy1214;
 			} else {
-				if (yych == '-') goto yy1210;
+				if (yych == '-') goto yy1214;
 				goto yy59;
 			}
 		}
 	} else {
 		if (yych <= 'Z') {
 			if (yych <= 'G') {
-				if (yych <= 'A') goto yy1218;
-				if (yych <= 'F') goto yy1211;
-				goto yy1212;
+				if (yych <= 'A') goto yy1222;
+				if (yych <= 'F') goto yy1215;
+				goto yy1216;
 			} else {
-				if (yych != 'P') goto yy1211;
+				if (yych != 'P') goto yy1215;
 			}
 		} else {
 			if (yych <= 'o') {
 				if (yych <= '`') goto yy59;
-				if (yych <= 'a') goto yy1219;
-				goto yy1213;
+				if (yych <= 'a') goto yy1223;
+				goto yy1217;
 			} else {
-				if (yych <= 'p') goto yy1219;
-				if (yych <= 'z') goto yy1213;
+				if (yych <= 'p') goto yy1223;
+				if (yych <= 'z') goto yy1217;
 				goto yy59;
 			}
 		}
 	}
-yy1218:
-	YYDEBUG(1218, *YYCURSOR);
+yy1222:
+	YYDEBUG(1222, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'L') {
 		if (yych <= '-') {
-			if (yych == ')') goto yy1078;
-			goto yy849;
+			if (yych == ')') goto yy1091;
+			goto yy854;
 		} else {
-			if (yych <= '.') goto yy1151;
-			if (yych <= '@') goto yy849;
+			if (yych <= '.') goto yy858;
+			if (yych <= '@') goto yy854;
 			goto yy1258;
 		}
 	} else {
 		if (yych <= '`') {
 			if (yych <= 'M') goto yy1263;
 			if (yych <= 'Z') goto yy1258;
-			goto yy849;
+			goto yy854;
 		} else {
 			if (yych == 'm') goto yy1264;
 			if (yych <= 'z') goto yy1259;
-			goto yy849;
+			goto yy854;
 		}
 	}
-yy1219:
-	YYDEBUG(1219, *YYCURSOR);
+yy1223:
+	YYDEBUG(1223, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'L') {
 		if (yych <= '-') {
-			if (yych == ')') goto yy1078;
-			goto yy849;
+			if (yych == ')') goto yy1091;
+			goto yy854;
 		} else {
-			if (yych <= '.') goto yy1151;
-			if (yych <= '@') goto yy849;
+			if (yych <= '.') goto yy858;
+			if (yych <= '@') goto yy854;
 			goto yy1258;
 		}
 	} else {
 		if (yych <= '`') {
 			if (yych <= 'M') goto yy1263;
 			if (yych <= 'Z') goto yy1258;
-			goto yy849;
+			goto yy854;
 		} else {
 			if (yych == 'm') goto yy1263;
 			if (yych <= 'z') goto yy1258;
-			goto yy849;
+			goto yy854;
 		}
 	}
-yy1220:
-	YYDEBUG(1220, *YYCURSOR);
+yy1224:
+	YYDEBUG(1224, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0xA0) goto yy1265;
 	goto yy59;
-yy1221:
-	YYDEBUG(1221, *YYCURSOR);
+yy1225:
+	YYDEBUG(1225, *YYCURSOR);
 	++YYCURSOR;
 	if (YYLIMIT <= YYCURSOR) YYFILL(1);
 	yych = *YYCURSOR;
 	if (yych == 0x80) goto yy1266;
 	goto yy59;
-yy1222:
-	YYDEBUG(1222, *YYCURSOR);
-	++YYCURSOR;
-	YYDEBUG(1223, *YYCURSOR);
-#line 1931 "ext/date/lib/parse_date.re"
-	{
-		DEBUG_OUTPUT("dateshortwithtimeshort12 | dateshortwithtimelong12");
-		TIMELIB_INIT;
-		TIMELIB_HAVE_DATE();
-		s->time->m = timelib_get_month(&ptr);
-		s->time->d = timelib_get_nr(&ptr, 2);
-
-		TIMELIB_HAVE_TIME();
-		s->time->h = timelib_get_nr(&ptr, 2);
-		s->time->i = timelib_get_nr(&ptr, 2);
-		if (*ptr == ':' || *ptr == '.') {
-			s->time->s = timelib_get_nr(&ptr, 2);
-
-			if (*ptr == '.') {
-				s->time->us = timelib_get_frac_nr(&ptr);
-			}
-		}
-
-		s->time->h += timelib_meridian(&ptr, s->time->h);
-		TIMELIB_DEINIT;
-		return TIMELIB_SHORTDATE_WITH_TIME;
-	}
-#line 23072 "ext/date/lib/parse_date.c"
-yy1224:
-	YYDEBUG(1224, *YYCURSOR);
-	yych = *++YYCURSOR;
-	if (yych <= '\t') {
-		if (yych <= 0x00) goto yy1222;
-		if (yych <= 0x08) goto yy59;
-		goto yy1222;
-	} else {
-		if (yych == ' ') goto yy1222;
-		goto yy59;
-	}
-yy1225:
-	YYDEBUG(1225, *YYCURSOR);
-	++YYCURSOR;
-	if ((YYLIMIT - YYCURSOR) < 5) YYFILL(5);
-	yych = *YYCURSOR;
-	if (yych <= '`') {
-		if (yych <= 'A') {
-			if (yych <= '@') goto yy59;
-			goto yy1083;
-		} else {
-			if (yych == 'P') goto yy1083;
-			goto yy59;
-		}
-	} else {
-		if (yych <= 'p') {
-			if (yych <= 'a') goto yy1083;
-			if (yych <= 'o') goto yy59;
-			goto yy1083;
-		} else {
-			if (yych == 0xE2) goto yy1085;
-			goto yy59;
-		}
-	}
 yy1226:
 	YYDEBUG(1226, *YYCURSOR);
 	yych = *++YYCURSOR;
@@ -23136,7 +23301,7 @@ yy1230:
 		goto yy59;
 	} else {
 		if (yych <= 'o') goto yy1228;
-		if (yych == 0xC2) goto yy1160;
+		if (yych == 0xC2) goto yy1164;
 		goto yy59;
 	}
 yy1231:
@@ -23155,14 +23320,14 @@ yy1232:
 yy1233:
 	YYDEBUG(1233, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'E') goto yy1086;
-	if (yych == 'e') goto yy1086;
+	if (yych == 'E') goto yy1094;
+	if (yych == 'e') goto yy1094;
 	goto yy59;
 yy1234:
 	YYDEBUG(1234, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'D') goto yy1086;
-	if (yych == 'd') goto yy1086;
+	if (yych == 'D') goto yy1094;
+	if (yych == 'd') goto yy1094;
 	goto yy59;
 yy1235:
 	YYDEBUG(1235, *YYCURSOR);
@@ -23186,7 +23351,7 @@ yy1238:
 	YYDEBUG(1238, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
 		goto yy1277;
 	} else {
@@ -23218,7 +23383,7 @@ yy1241:
 	if (yych <= '/') goto yy59;
 	if (yych <= '1') goto yy1282;
 	if (yych <= '2') goto yy1283;
-	if (yych <= '9') goto yy1184;
+	if (yych <= '9') goto yy1188;
 	goto yy59;
 yy1242:
 	YYDEBUG(1242, *YYCURSOR);
@@ -23285,7 +23450,7 @@ yy1249:
 yy1250:
 	YYDEBUG(1250, *YYCURSOR);
 	++YYCURSOR;
-	goto yy1070;
+	goto yy1083;
 yy1251:
 	YYDEBUG(1251, *YYCURSOR);
 	yych = *++YYCURSOR;
@@ -23311,18 +23476,18 @@ yy1253:
 	if (yych <= '`') {
 		if (yych <= 'A') {
 			if (yych <= '@') goto yy59;
-			goto yy1203;
+			goto yy1207;
 		} else {
-			if (yych == 'P') goto yy1203;
+			if (yych == 'P') goto yy1207;
 			goto yy59;
 		}
 	} else {
 		if (yych <= 'p') {
-			if (yych <= 'a') goto yy1203;
+			if (yych <= 'a') goto yy1207;
 			if (yych <= 'o') goto yy59;
-			goto yy1203;
+			goto yy1207;
 		} else {
-			if (yych == 0xC2) goto yy1204;
+			if (yych == 0xC2) goto yy1208;
 			goto yy59;
 		}
 	}
@@ -23337,43 +23502,43 @@ yy1255:
 	YYDEBUG(1255, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') goto yy849;
+	if (yych <= '/') goto yy854;
 	if (yych <= '9') goto yy1296;
 	if (yych <= ':') goto yy1297;
-	goto yy849;
+	goto yy854;
 yy1256:
 	YYDEBUG(1256, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '5') {
-		if (yych <= '/') goto yy849;
+		if (yych <= '/') goto yy854;
 		if (yych <= '4') goto yy1296;
 		goto yy1298;
 	} else {
-		if (yych <= '9') goto yy1078;
+		if (yych <= '9') goto yy1091;
 		if (yych <= ':') goto yy1297;
-		goto yy849;
+		goto yy854;
 	}
 yy1257:
 	YYDEBUG(1257, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') goto yy849;
+	if (yych <= '/') goto yy854;
 	if (yych <= '5') goto yy1298;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '9') goto yy1091;
 	if (yych <= ':') goto yy1297;
-	goto yy849;
+	goto yy854;
 yy1258:
 	YYDEBUG(1258, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
-		if (yych == ')') goto yy1078;
-		goto yy849;
+		if (yych == ')') goto yy1091;
+		goto yy854;
 	} else {
 		if (yych <= 'Z') goto yy1299;
-		if (yych <= '`') goto yy849;
+		if (yych <= '`') goto yy854;
 		if (yych <= 'z') goto yy1299;
-		goto yy849;
+		goto yy854;
 	}
 yy1259:
 	YYDEBUG(1259, *YYCURSOR);
@@ -23381,39 +23546,39 @@ yy1259:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
 		if (yych <= ',') {
-			if (yych == ')') goto yy1078;
-			goto yy849;
+			if (yych == ')') goto yy1091;
+			goto yy854;
 		} else {
-			if (yych == '.') goto yy849;
+			if (yych == '.') goto yy854;
 			goto yy1300;
 		}
 	} else {
 		if (yych <= '^') {
-			if (yych <= '@') goto yy849;
+			if (yych <= '@') goto yy854;
 			if (yych <= 'Z') goto yy1299;
-			goto yy849;
+			goto yy854;
 		} else {
 			if (yych <= '_') goto yy1300;
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1301;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1260:
 	YYDEBUG(1260, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= 'S') {
-		if (yych == ')') goto yy1078;
-		if (yych <= '@') goto yy849;
+		if (yych == ')') goto yy1091;
+		if (yych <= '@') goto yy854;
 		goto yy1299;
 	} else {
 		if (yych <= 'Z') {
 			if (yych <= 'T') goto yy1302;
 			goto yy1299;
 		} else {
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1299;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1261:
@@ -23423,21 +23588,21 @@ yy1261:
 	yych = *YYCURSOR;
 	if (yych <= '@') {
 		if (yych <= '*') {
-			if (yych == '(') goto yy1209;
+			if (yych == '(') goto yy1213;
 			goto yy59;
 		} else {
 			if (yych == ',') goto yy59;
-			if (yych <= '-') goto yy1210;
+			if (yych <= '-') goto yy1214;
 			goto yy59;
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych == 'G') goto yy1212;
-			if (yych <= 'Z') goto yy1211;
+			if (yych == 'G') goto yy1216;
+			if (yych <= 'Z') goto yy1215;
 			goto yy59;
 		} else {
-			if (yych <= 'z') goto yy1213;
-			if (yych == 0xC2) goto yy1214;
+			if (yych <= 'z') goto yy1217;
+			if (yych == 0xC2) goto yy1218;
 			goto yy59;
 		}
 	}
@@ -23454,23 +23619,23 @@ yy1263:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= ')') {
 		if (yych <= '\t') {
-			if (yych <= 0x00) goto yy1222;
-			if (yych <= 0x08) goto yy849;
-			goto yy1222;
+			if (yych <= 0x00) goto yy981;
+			if (yych <= 0x08) goto yy854;
+			goto yy981;
 		} else {
-			if (yych == ' ') goto yy1222;
-			if (yych <= '(') goto yy849;
-			goto yy1078;
+			if (yych == ' ') goto yy981;
+			if (yych <= '(') goto yy854;
+			goto yy1091;
 		}
 	} else {
 		if (yych <= '@') {
-			if (yych == '.') goto yy1224;
-			goto yy849;
+			if (yych == '.') goto yy983;
+			goto yy854;
 		} else {
 			if (yych <= 'Z') goto yy1299;
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1299;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1264:
@@ -23479,33 +23644,33 @@ yy1264:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '-') {
 		if (yych <= 0x1F) {
-			if (yych <= 0x00) goto yy1222;
-			if (yych == '\t') goto yy1222;
-			goto yy849;
+			if (yych <= 0x00) goto yy981;
+			if (yych == '\t') goto yy981;
+			goto yy854;
 		} else {
 			if (yych <= '(') {
-				if (yych <= ' ') goto yy1222;
-				goto yy849;
+				if (yych <= ' ') goto yy981;
+				goto yy854;
 			} else {
-				if (yych <= ')') goto yy1078;
-				if (yych <= ',') goto yy849;
+				if (yych <= ')') goto yy1091;
+				if (yych <= ',') goto yy854;
 				goto yy1300;
 			}
 		}
 	} else {
 		if (yych <= 'Z') {
-			if (yych <= '.') goto yy1224;
+			if (yych <= '.') goto yy983;
 			if (yych <= '/') goto yy1300;
-			if (yych <= '@') goto yy849;
+			if (yych <= '@') goto yy854;
 			goto yy1299;
 		} else {
 			if (yych <= '_') {
-				if (yych <= '^') goto yy849;
+				if (yych <= '^') goto yy854;
 				goto yy1300;
 			} else {
-				if (yych <= '`') goto yy849;
+				if (yych <= '`') goto yy854;
 				if (yych <= 'z') goto yy1301;
-				goto yy849;
+				goto yy854;
 			}
 		}
 	}
@@ -23518,37 +23683,37 @@ yy1265:
 		if (yych <= ',') {
 			if (yych <= '(') {
 				if (yych <= '\'') goto yy59;
-				goto yy1209;
+				goto yy1213;
 			} else {
-				if (yych == '+') goto yy1210;
+				if (yych == '+') goto yy1214;
 				goto yy59;
 			}
 		} else {
 			if (yych <= '@') {
-				if (yych <= '-') goto yy1210;
+				if (yych <= '-') goto yy1214;
 				goto yy59;
 			} else {
-				if (yych <= 'A') goto yy1218;
-				if (yych <= 'F') goto yy1211;
-				goto yy1212;
+				if (yych <= 'A') goto yy1222;
+				if (yych <= 'F') goto yy1215;
+				goto yy1216;
 			}
 		}
 	} else {
 		if (yych <= 'a') {
 			if (yych <= 'P') {
-				if (yych <= 'O') goto yy1211;
-				goto yy1218;
+				if (yych <= 'O') goto yy1215;
+				goto yy1222;
 			} else {
-				if (yych <= 'Z') goto yy1211;
+				if (yych <= 'Z') goto yy1215;
 				if (yych <= '`') goto yy59;
-				goto yy1219;
+				goto yy1223;
 			}
 		} else {
 			if (yych <= 'z') {
-				if (yych == 'p') goto yy1219;
-				goto yy1213;
+				if (yych == 'p') goto yy1223;
+				goto yy1217;
 			} else {
-				if (yych == 0xC2) goto yy1220;
+				if (yych == 0xC2) goto yy1224;
 				goto yy59;
 			}
 		}
@@ -23570,7 +23735,7 @@ yy1268:
 	YYDEBUG(1268, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(1269, *YYCURSOR);
-#line 1344 "ext/date/lib/parse_date.re"
+#line 1345 "ext/date/lib/parse_date.re"
 	{
 		timelib_sll i;
 		int         behavior = 0;
@@ -23591,28 +23756,28 @@ yy1268:
 		TIMELIB_DEINIT;
 		return TIMELIB_WEEK_DAY_OF_MONTH;
 	}
-#line 23595 "ext/date/lib/parse_date.c"
+#line 23760 "ext/date/lib/parse_date.c"
 yy1270:
 	YYDEBUG(1270, *YYCURSOR);
 	yyaccept = 24;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= 'S') {
 		if (yych <= 0x1F) {
-			if (yych == '\t') goto yy1157;
-			goto yy982;
+			if (yych == '\t') goto yy1161;
+			goto yy995;
 		} else {
-			if (yych <= ' ') goto yy1157;
-			if (yych <= 'R') goto yy982;
+			if (yych <= ' ') goto yy1161;
+			if (yych <= 'R') goto yy995;
 			goto yy1306;
 		}
 	} else {
 		if (yych <= 0xC1) {
 			if (yych == 's') goto yy1306;
-			goto yy982;
+			goto yy995;
 		} else {
-			if (yych <= 0xC2) goto yy1160;
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
+			if (yych <= 0xC2) goto yy1164;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
 		}
 	}
 yy1271:
@@ -23625,7 +23790,7 @@ yy1271:
 		goto yy59;
 	} else {
 		if (yych <= 'o') goto yy1228;
-		if (yych == 0xE2) goto yy1161;
+		if (yych == 0xE2) goto yy1165;
 		goto yy59;
 	}
 yy1272:
@@ -23638,7 +23803,7 @@ yy1273:
 	YYDEBUG(1273, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(1274, *YYCURSOR);
-#line 1304 "ext/date/lib/parse_date.re"
+#line 1305 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("firstdayof | lastdayof");
 		TIMELIB_INIT;
@@ -23654,12 +23819,12 @@ yy1273:
 		TIMELIB_DEINIT;
 		return TIMELIB_LF_DAY_OF_MONTH;
 	}
-#line 23658 "ext/date/lib/parse_date.c"
+#line 23823 "ext/date/lib/parse_date.c"
 yy1275:
 	YYDEBUG(1275, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(1276, *YYCURSOR);
-#line 1540 "ext/date/lib/parse_date.re"
+#line 1541 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("iso8601datex");
 		TIMELIB_INIT;
@@ -23670,12 +23835,12 @@ yy1275:
 		TIMELIB_DEINIT;
 		return TIMELIB_ISO_DATE;
 	}
-#line 23674 "ext/date/lib/parse_date.c"
+#line 23839 "ext/date/lib/parse_date.c"
 yy1277:
 	YYDEBUG(1277, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
 		goto yy1308;
 	} else {
@@ -23773,7 +23938,7 @@ yy1290:
 	YYDEBUG(1290, *YYCURSOR);
 	++YYCURSOR;
 	YYDEBUG(1291, *YYCURSOR);
-#line 1384 "ext/date/lib/parse_date.re"
+#line 1385 "ext/date/lib/parse_date.re"
 	{
 		DEBUG_OUTPUT("mssqltime");
 		TIMELIB_INIT;
@@ -23792,7 +23957,7 @@ yy1290:
 		TIMELIB_DEINIT;
 		return TIMELIB_TIME24_WITH_ZONE;
 	}
-#line 23796 "ext/date/lib/parse_date.c"
+#line 23961 "ext/date/lib/parse_date.c"
 yy1292:
 	YYDEBUG(1292, *YYCURSOR);
 	yych = *++YYCURSOR;
@@ -23807,7 +23972,7 @@ yy1292:
 yy1293:
 	YYDEBUG(1293, *YYCURSOR);
 	++YYCURSOR;
-	goto yy1145;
+	goto yy1153;
 yy1294:
 	YYDEBUG(1294, *YYCURSOR);
 	yych = *++YYCURSOR;
@@ -23827,18 +23992,18 @@ yy1295:
 	if (yych <= '`') {
 		if (yych <= 'A') {
 			if (yych <= '@') goto yy59;
-			goto yy1203;
+			goto yy1207;
 		} else {
-			if (yych == 'P') goto yy1203;
+			if (yych == 'P') goto yy1207;
 			goto yy59;
 		}
 	} else {
 		if (yych <= 'p') {
-			if (yych <= 'a') goto yy1203;
+			if (yych <= 'a') goto yy1207;
 			if (yych <= 'o') goto yy59;
-			goto yy1203;
+			goto yy1207;
 		} else {
-			if (yych == 0xE2) goto yy1205;
+			if (yych == 0xE2) goto yy1209;
 			goto yy59;
 		}
 	}
@@ -23846,35 +24011,35 @@ yy1296:
 	YYDEBUG(1296, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') goto yy849;
+	if (yych <= '/') goto yy854;
 	if (yych <= '5') goto yy1318;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '9') goto yy1091;
 	if (yych <= ':') goto yy1319;
-	goto yy849;
+	goto yy854;
 yy1297:
 	YYDEBUG(1297, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '5') goto yy1298;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '9') goto yy1091;
 	goto yy59;
 yy1298:
 	YYDEBUG(1298, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy849;
-	if (yych <= '9') goto yy1078;
-	goto yy849;
+	if (yych <= '/') goto yy854;
+	if (yych <= '9') goto yy1091;
+	goto yy854;
 yy1299:
 	YYDEBUG(1299, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
-		if (yych == ')') goto yy1078;
-		goto yy849;
+		if (yych == ')') goto yy1091;
+		goto yy854;
 	} else {
 		if (yych <= 'Z') goto yy1320;
-		if (yych <= '`') goto yy849;
+		if (yych <= '`') goto yy854;
 		if (yych <= 'z') goto yy1320;
-		goto yy849;
+		goto yy854;
 	}
 yy1300:
 	YYDEBUG(1300, *YYCURSOR);
@@ -23892,22 +24057,22 @@ yy1301:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
 		if (yych <= ',') {
-			if (yych == ')') goto yy1078;
-			goto yy849;
+			if (yych == ')') goto yy1091;
+			goto yy854;
 		} else {
-			if (yych == '.') goto yy849;
+			if (yych == '.') goto yy854;
 			goto yy1300;
 		}
 	} else {
 		if (yych <= '^') {
-			if (yych <= '@') goto yy849;
+			if (yych <= '@') goto yy854;
 			if (yych <= 'Z') goto yy1320;
-			goto yy849;
+			goto yy854;
 		} else {
 			if (yych <= '_') goto yy1300;
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1323;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1302:
@@ -23916,21 +24081,21 @@ yy1302:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= ',') {
 		if (yych <= ')') {
-			if (yych <= '(') goto yy849;
-			goto yy1078;
+			if (yych <= '(') goto yy854;
+			goto yy1091;
 		} else {
-			if (yych == '+') goto yy1210;
-			goto yy849;
+			if (yych == '+') goto yy1214;
+			goto yy854;
 		}
 	} else {
 		if (yych <= 'Z') {
-			if (yych <= '-') goto yy1210;
-			if (yych <= '@') goto yy849;
+			if (yych <= '-') goto yy1214;
+			if (yych <= '@') goto yy854;
 			goto yy1320;
 		} else {
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1320;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1303:
@@ -23940,21 +24105,21 @@ yy1303:
 	yych = *YYCURSOR;
 	if (yych <= '@') {
 		if (yych <= '*') {
-			if (yych == '(') goto yy1209;
+			if (yych == '(') goto yy1213;
 			goto yy59;
 		} else {
 			if (yych == ',') goto yy59;
-			if (yych <= '-') goto yy1210;
+			if (yych <= '-') goto yy1214;
 			goto yy59;
 		}
 	} else {
 		if (yych <= '`') {
-			if (yych == 'G') goto yy1212;
-			if (yych <= 'Z') goto yy1211;
+			if (yych == 'G') goto yy1216;
+			if (yych <= 'Z') goto yy1215;
 			goto yy59;
 		} else {
-			if (yych <= 'z') goto yy1213;
-			if (yych == 0xE2) goto yy1215;
+			if (yych <= 'z') goto yy1217;
+			if (yych == 0xE2) goto yy1219;
 			goto yy59;
 		}
 	}
@@ -23967,37 +24132,37 @@ yy1304:
 		if (yych <= ',') {
 			if (yych <= '(') {
 				if (yych <= '\'') goto yy59;
-				goto yy1209;
+				goto yy1213;
 			} else {
-				if (yych == '+') goto yy1210;
+				if (yych == '+') goto yy1214;
 				goto yy59;
 			}
 		} else {
 			if (yych <= '@') {
-				if (yych <= '-') goto yy1210;
+				if (yych <= '-') goto yy1214;
 				goto yy59;
 			} else {
-				if (yych <= 'A') goto yy1218;
-				if (yych <= 'F') goto yy1211;
-				goto yy1212;
+				if (yych <= 'A') goto yy1222;
+				if (yych <= 'F') goto yy1215;
+				goto yy1216;
 			}
 		}
 	} else {
 		if (yych <= 'a') {
 			if (yych <= 'P') {
-				if (yych <= 'O') goto yy1211;
-				goto yy1218;
+				if (yych <= 'O') goto yy1215;
+				goto yy1222;
 			} else {
-				if (yych <= 'Z') goto yy1211;
+				if (yych <= 'Z') goto yy1215;
 				if (yych <= '`') goto yy59;
-				goto yy1219;
+				goto yy1223;
 			}
 		} else {
 			if (yych <= 'z') {
-				if (yych == 'p') goto yy1219;
-				goto yy1213;
+				if (yych == 'p') goto yy1223;
+				goto yy1217;
 			} else {
-				if (yych == 0xE2) goto yy1221;
+				if (yych == 0xE2) goto yy1225;
 				goto yy59;
 			}
 		}
@@ -24013,16 +24178,16 @@ yy1306:
 	yyaccept = 24;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= ' ') {
-		if (yych == '\t') goto yy1157;
-		if (yych <= 0x1F) goto yy982;
-		goto yy1157;
+		if (yych == '\t') goto yy1161;
+		if (yych <= 0x1F) goto yy995;
+		goto yy1161;
 	} else {
 		if (yych <= 0xC2) {
-			if (yych <= 0xC1) goto yy982;
-			goto yy1160;
+			if (yych <= 0xC1) goto yy995;
+			goto yy1164;
 		} else {
-			if (yych == 0xE2) goto yy1161;
-			goto yy982;
+			if (yych == 0xE2) goto yy1165;
+			goto yy995;
 		}
 	}
 yy1307:
@@ -24035,7 +24200,7 @@ yy1308:
 	YYDEBUG(1308, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
 		goto yy1326;
 	} else {
@@ -24103,27 +24268,27 @@ yy1317:
 yy1318:
 	YYDEBUG(1318, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy849;
+	if (yych <= '/') goto yy854;
 	if (yych <= '9') goto yy1333;
-	goto yy849;
+	goto yy854;
 yy1319:
 	YYDEBUG(1319, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
 	if (yych <= '5') goto yy1334;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '9') goto yy1091;
 	goto yy59;
 yy1320:
 	YYDEBUG(1320, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
-		if (yych == ')') goto yy1078;
-		goto yy849;
+		if (yych == ')') goto yy1091;
+		goto yy854;
 	} else {
 		if (yych <= 'Z') goto yy1335;
-		if (yych <= '`') goto yy849;
+		if (yych <= '`') goto yy854;
 		if (yych <= 'z') goto yy1335;
-		goto yy849;
+		goto yy854;
 	}
 yy1321:
 	YYDEBUG(1321, *YYCURSOR);
@@ -24134,21 +24299,21 @@ yy1321:
 	YYDEBUG(1322, *YYCURSOR);
 	if (yych <= '@') {
 		if (yych <= '-') {
-			if (yych <= ',') goto yy849;
+			if (yych <= ',') goto yy854;
 			goto yy1300;
 		} else {
 			if (yych == '/') goto yy1300;
-			goto yy849;
+			goto yy854;
 		}
 	} else {
 		if (yych <= '_') {
 			if (yych <= 'Z') goto yy1321;
-			if (yych <= '^') goto yy849;
+			if (yych <= '^') goto yy854;
 			goto yy1300;
 		} else {
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1321;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1323:
@@ -24157,41 +24322,41 @@ yy1323:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
 		if (yych <= ',') {
-			if (yych == ')') goto yy1078;
-			goto yy849;
+			if (yych == ')') goto yy1091;
+			goto yy854;
 		} else {
-			if (yych == '.') goto yy849;
+			if (yych == '.') goto yy854;
 			goto yy1300;
 		}
 	} else {
 		if (yych <= '^') {
-			if (yych <= '@') goto yy849;
+			if (yych <= '@') goto yy854;
 			if (yych <= 'Z') goto yy1335;
-			goto yy849;
+			goto yy854;
 		} else {
 			if (yych <= '_') goto yy1300;
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1336;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1324:
 	YYDEBUG(1324, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'T') goto yy1086;
-	if (yych == 't') goto yy1086;
+	if (yych == 'T') goto yy1094;
+	if (yych == 't') goto yy1094;
 	goto yy59;
 yy1325:
 	YYDEBUG(1325, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == 'O') goto yy1167;
-	if (yych == 'o') goto yy1167;
+	if (yych == 'O') goto yy1171;
+	if (yych == 'o') goto yy1171;
 	goto yy59;
 yy1326:
 	YYDEBUG(1326, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '9') {
-		if (yych == '-') goto yy893;
+		if (yych == '-') goto yy902;
 		if (yych <= '/') goto yy196;
 		goto yy1337;
 	} else {
@@ -24216,7 +24381,7 @@ yy1328:
 	if (yych <= '9') goto yy1331;
 yy1329:
 	YYDEBUG(1329, *YYCURSOR);
-#line 1687 "ext/date/lib/parse_date.re"
+#line 1688 "ext/date/lib/parse_date.re"
 	{
 		int tz_not_found;
 		DEBUG_OUTPUT("xmlrpc | xmlrpcnocolon | soap | wddx | exif");
@@ -24241,7 +24406,7 @@ yy1329:
 		TIMELIB_DEINIT;
 		return TIMELIB_XMLRPC_SOAP;
 	}
-#line 24245 "ext/date/lib/parse_date.c"
+#line 24410 "ext/date/lib/parse_date.c"
 yy1330:
 	YYDEBUG(1330, *YYCURSOR);
 	yych = *++YYCURSOR;
@@ -24261,27 +24426,27 @@ yy1333:
 	YYDEBUG(1333, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
-	if (yych <= '/') goto yy849;
+	if (yych <= '/') goto yy854;
 	if (yych <= '5') goto yy1340;
 	if (yych <= '6') goto yy1341;
-	goto yy849;
+	goto yy854;
 yy1334:
 	YYDEBUG(1334, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych <= '/') goto yy849;
+	if (yych <= '/') goto yy854;
 	if (yych <= '9') goto yy1342;
-	goto yy849;
+	goto yy854;
 yy1335:
 	YYDEBUG(1335, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '@') {
-		if (yych == ')') goto yy1078;
-		goto yy849;
+		if (yych == ')') goto yy1091;
+		goto yy854;
 	} else {
 		if (yych <= 'Z') goto yy1343;
-		if (yych <= '`') goto yy849;
+		if (yych <= '`') goto yy854;
 		if (yych <= 'z') goto yy1343;
-		goto yy849;
+		goto yy854;
 	}
 yy1336:
 	YYDEBUG(1336, *YYCURSOR);
@@ -24289,28 +24454,28 @@ yy1336:
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '/') {
 		if (yych <= ',') {
-			if (yych == ')') goto yy1078;
-			goto yy849;
+			if (yych == ')') goto yy1091;
+			goto yy854;
 		} else {
-			if (yych == '.') goto yy849;
+			if (yych == '.') goto yy854;
 			goto yy1300;
 		}
 	} else {
 		if (yych <= '^') {
-			if (yych <= '@') goto yy849;
+			if (yych <= '@') goto yy854;
 			if (yych <= 'Z') goto yy1343;
-			goto yy849;
+			goto yy854;
 		} else {
 			if (yych <= '_') goto yy1300;
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1344;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1337:
 	YYDEBUG(1337, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy893;
+	if (yych == '-') goto yy902;
 	if (yych <= '/') goto yy59;
 	if (yych <= '9') goto yy1345;
 	goto yy59;
@@ -24331,51 +24496,51 @@ yy1340:
 	YYDEBUG(1340, *YYCURSOR);
 	yych = *++YYCURSOR;
 	if (yych <= '/') goto yy59;
-	if (yych <= '9') goto yy1078;
+	if (yych <= '9') goto yy1091;
 	goto yy59;
 yy1341:
 	YYDEBUG(1341, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '0') goto yy1078;
+	if (yych == '0') goto yy1091;
 	goto yy59;
 yy1342:
 	YYDEBUG(1342, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych == ':') goto yy1348;
-	goto yy849;
+	goto yy854;
 yy1343:
 	YYDEBUG(1343, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == ')') goto yy1078;
-	goto yy849;
+	if (yych == ')') goto yy1091;
+	goto yy854;
 yy1344:
 	YYDEBUG(1344, *YYCURSOR);
 	yyaccept = 20;
 	yych = *(YYMARKER = ++YYCURSOR);
 	if (yych <= '.') {
 		if (yych <= ')') {
-			if (yych <= '(') goto yy849;
-			goto yy1078;
+			if (yych <= '(') goto yy854;
+			goto yy1091;
 		} else {
 			if (yych == '-') goto yy1300;
-			goto yy849;
+			goto yy854;
 		}
 	} else {
 		if (yych <= '_') {
 			if (yych <= '/') goto yy1300;
-			if (yych <= '^') goto yy849;
+			if (yych <= '^') goto yy854;
 			goto yy1300;
 		} else {
-			if (yych <= '`') goto yy849;
+			if (yych <= '`') goto yy854;
 			if (yych <= 'z') goto yy1349;
-			goto yy849;
+			goto yy854;
 		}
 	}
 yy1345:
 	YYDEBUG(1345, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy893;
+	if (yych == '-') goto yy902;
 	if (yych <= '/') goto yy59;
 	if (yych <= '9') goto yy1351;
 	goto yy59;
@@ -24419,7 +24584,7 @@ yy1349:
 yy1351:
 	YYDEBUG(1351, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy893;
+	if (yych == '-') goto yy902;
 	if (yych <= '/') goto yy59;
 	if (yych <= '9') goto yy1354;
 	goto yy59;
@@ -24441,7 +24606,7 @@ yy1353:
 yy1354:
 	YYDEBUG(1354, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy893;
+	if (yych == '-') goto yy902;
 	if (yych <= '/') goto yy59;
 	if (yych <= '9') goto yy1359;
 	goto yy59;
@@ -24470,7 +24635,7 @@ yy1358:
 yy1359:
 	YYDEBUG(1359, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy893;
+	if (yych == '-') goto yy902;
 	if (yych <= '/') goto yy59;
 	if (yych <= '9') goto yy1362;
 	goto yy59;
@@ -24499,7 +24664,7 @@ yy1361:
 yy1362:
 	YYDEBUG(1362, *YYCURSOR);
 	yych = *++YYCURSOR;
-	if (yych == '-') goto yy893;
+	if (yych == '-') goto yy902;
 	goto yy59;
 yy1363:
 	YYDEBUG(1363, *YYCURSOR);
@@ -24611,7 +24776,7 @@ yy1374:
 	if (yych <= ':') goto yy1383;
 yy1375:
 	YYDEBUG(1375, *YYCURSOR);
-#line 1793 "ext/date/lib/parse_date.re"
+#line 1794 "ext/date/lib/parse_date.re"
 	{
 		int tz_not_found;
 		DEBUG_OUTPUT("clf");
@@ -24634,7 +24799,7 @@ yy1375:
 		TIMELIB_DEINIT;
 		return TIMELIB_CLF;
 	}
-#line 24638 "ext/date/lib/parse_date.c"
+#line 24803 "ext/date/lib/parse_date.c"
 yy1376:
 	YYDEBUG(1376, *YYCURSOR);
 	yyaccept = 33;
@@ -24866,7 +25031,7 @@ yy1406:
 	if (yych == ':') goto yy1286;
 	goto yy1329;
 }
-#line 2021 "ext/date/lib/parse_date.re"
+#line 2024 "ext/date/lib/parse_date.re"
 
 }
 
