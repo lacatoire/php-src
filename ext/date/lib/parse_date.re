@@ -1061,7 +1061,12 @@ minutelz = [0-5][0-9];
 second = minute | "60";
 secondlz = minutelz | "60";
 meridian = ([AaPp] "."? [Mm] "."?) [\000\t ];
-tz = "("? [A-Za-z]{1,6} ")"? | [A-Z][a-z]+([_/-][A-Za-z]+)+;
+/* identifiers that the generic form below does not match */
+tzidentifier = "US/" [A-Za-z]+([_-][A-Za-z]+)* | "Etc/GMT" [+-]? [0-9]{1,2} | [A-Z]{3} [0-9] [A-Z]{3} | "GMT0"
+	| "W-SU" | "NZ-CHAT" | "GB-Eire" | "Factory" | "Greenwich" | "Hongkong" | "Iceland" | "Jamaica" | "Kwajalein"
+	| "Portugal" | "Singapore" | "Universal";
+
+tz = "("? [A-Za-z]{1,6} ")"? | [A-Z][a-z]+([_/-][A-Za-z]+)+ | tzidentifier;
 tzcorrection = "GMT"? [+-] ((hour24 (":"? minute)?) | (hour24lz minutelz secondlz) | (hour24lz ":" minutelz ":" secondlz));
 
 daysuf = "st" | "nd" | "rd" | "th";
