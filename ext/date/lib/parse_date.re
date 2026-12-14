@@ -1745,6 +1745,11 @@ weekdayof        = (reltextnumber|reltexttext) space (dayfulls|dayfull|dayabbr) 
 		s->time->d = timelib_get_nr(&ptr, 3);
 		s->time->m = 1;
 		TIMELIB_PROCESS_YEAR(s->time->y, length);
+		/* Turn the day of the year into a month and a day; an out of range one stays invalid */
+		while (s->time->m < 12 && s->time->d > timelib_days_in_month(s->time->y, s->time->m)) {
+			s->time->d -= timelib_days_in_month(s->time->y, s->time->m);
+			s->time->m++;
+		}
 		TIMELIB_DEINIT;
 		return TIMELIB_PG_YEARDAY;
 	}
