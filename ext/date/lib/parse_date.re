@@ -2042,6 +2042,13 @@ weekdayof        = (reltextnumber|reltexttext) space (dayfulls|dayfull|dayabbr) 
 	any
 	{
 		add_error(s, TIMELIB_ERR_UNEXPECTED_CHARACTER, "Unexpected character");
+		/* A sign followed by a sign starts no token either: consume them here, or each one rescans the run */
+		if (*s->tok == '+' || *s->tok == '-') {
+			while ((*cursor == '+' || *cursor == '-') && (cursor[1] == '+' || cursor[1] == '-')) {
+				s->tok = cursor++;
+				add_error(s, TIMELIB_ERR_UNEXPECTED_CHARACTER, "Unexpected character");
+			}
+		}
 		goto std;
 	}
 */

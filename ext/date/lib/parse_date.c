@@ -1270,6 +1270,13 @@ yy5:
 #line 2043 "ext/date/lib/parse_date.re"
 	{
 		add_error(s, TIMELIB_ERR_UNEXPECTED_CHARACTER, "Unexpected character");
+		/* A sign followed by a sign starts no token either: consume them here, or each one rescans the run */
+		if (*s->tok == '+' || *s->tok == '-') {
+			while ((*cursor == '+' || *cursor == '-') && (cursor[1] == '+' || cursor[1] == '-')) {
+				s->tok = cursor++;
+				add_error(s, TIMELIB_ERR_UNEXPECTED_CHARACTER, "Unexpected character");
+			}
+		}
 		goto std;
 	}
 #line 1276 "ext/date/lib/parse_date.c"
