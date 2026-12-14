@@ -2705,6 +2705,11 @@ timelib_time *timelib_parse_from_format_with_map(const char *format, const char 
 
 void timelib_fill_holes(timelib_time *parsed, timelib_time *now, int options)
 {
+	/* A time of day taken over from the base keeps its occurrence in a repeated hour */
+	if (!parsed->have_date && parsed->h == TIMELIB_UNSET && parsed->i == TIMELIB_UNSET && parsed->s == TIMELIB_UNSET && !parsed->tz_info && now->tz_info) {
+		parsed->have_zone = 1;
+	}
+
 	if (!(options & TIMELIB_OVERRIDE_TIME) && parsed->have_date && !parsed->have_time) {
 		parsed->h = 0;
 		parsed->i = 0;
