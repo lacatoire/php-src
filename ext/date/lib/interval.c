@@ -316,11 +316,10 @@ timelib_time *timelib_add_wall(timelib_time *old_time, timelib_rel_time *interva
 
 			do_range_limit(0, 1000000, 1000000, &temp_interval->us, &temp_interval->s);
 			t->sse += bias * timelib_hms_to_seconds(temp_interval->h, temp_interval->i, temp_interval->s);
-			timelib_update_from_sse(t);
 			t->us += temp_interval->us * bias;
-
-			timelib_do_normalize(t);
-			timelib_update_ts(t, NULL);
+			/* Carry on the SSE: going through the wall clock can pick the wrong occurrence of a repeated hour */
+			do_range_limit(0, 1000000, 1000000, &t->us, &t->sse);
+			timelib_update_from_sse(t);
 
 			timelib_rel_time_dtor(temp_interval);
 		}
@@ -369,11 +368,10 @@ timelib_time *timelib_sub_wall(timelib_time *old_time, timelib_rel_time *interva
 
 			do_range_limit(0, 1000000, 1000000, &temp_interval->us, &temp_interval->s);
 			t->sse -= bias * timelib_hms_to_seconds(temp_interval->h, temp_interval->i, temp_interval->s);
-			timelib_update_from_sse(t);
 			t->us -= temp_interval->us * bias;
-
-			timelib_do_normalize(t);
-			timelib_update_ts(t, NULL);
+			/* Carry on the SSE: going through the wall clock can pick the wrong occurrence of a repeated hour */
+			do_range_limit(0, 1000000, 1000000, &t->us, &t->sse);
+			timelib_update_from_sse(t);
 
 			timelib_rel_time_dtor(temp_interval);
 		}
