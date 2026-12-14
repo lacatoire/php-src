@@ -227,6 +227,7 @@ timelib_time *timelib_add(timelib_time *old_time, timelib_rel_time *interval)
 		t->relative.i = interval->i * bias;
 		t->relative.s = interval->s * bias;
 		t->relative.us = interval->us * bias;
+		t->relative.first_last_day_of = interval->first_last_day_of;
 	}
 	t->have_relative = 1;
 	t->sse_uptodate = 0;
@@ -303,8 +304,9 @@ timelib_time *timelib_add_wall(timelib_time *old_time, timelib_rel_time *interva
 		t->relative.y = interval->y * bias;
 		t->relative.m = interval->m * bias;
 		t->relative.d = interval->d * bias;
+		t->relative.first_last_day_of = interval->first_last_day_of;
 
-		if (t->relative.y || t->relative.m || t->relative.d) {
+		if (t->relative.y || t->relative.m || t->relative.d || t->relative.first_last_day_of) {
 			timelib_update_ts(t, NULL);
 		}
 
