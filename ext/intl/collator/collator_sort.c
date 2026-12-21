@@ -22,6 +22,7 @@
 #include "collator_class.h"
 #include "collator_sort.h"
 #include "collator_convert.h"
+#include "collator_is_numeric.h"
 #include "intl_convert.h"
 
 #if !defined(HAVE_PTRDIFF_T) && !defined(_PTRDIFF_T_DEFINED)
@@ -112,6 +113,19 @@ static int collator_regular_compare_function(zval *result, zval *op1, zval *op2)
 		}
 
 		rc = compare_function( result, norm1_p, norm2_p );
+
+		/* Integer strings that overflow become equal doubles: compare them as strings, like PHP does. */
+		if( rc == SUCCESS && Z_TYPE_P(result) == IS_LONG && Z_LVAL_P(result) == 0 && num1_p && num2_p &&
+			Z_TYPE_P(num1_p) == IS_DOUBLE && Z_TYPE_P(num2_p) == IS_DOUBLE &&
+			collator_is_integer_string( (UChar*) Z_STRVAL_P(str1_p), UCHARS( Z_STRLEN_P(str1_p) ) ) &&
+			collator_is_integer_string( (UChar*) Z_STRVAL_P(str2_p), UCHARS( Z_STRLEN_P(str2_p) ) ) )
+		{
+			ZEND_ASSERT(INTL_G(current_collator) != NULL);
+			ZVAL_LONG(result, ucol_strcoll(
+						INTL_G(current_collator),
+						INTL_ZSTR_VAL(Z_STR_P(str1_p)), INTL_ZSTR_LEN(Z_STR_P(str1_p)),
+						INTL_ZSTR_VAL(Z_STR_P(str2_p)), INTL_ZSTR_LEN(Z_STR_P(str2_p)) ));
+		}
 
 		zval_ptr_dtor( norm1_p );
 		zval_ptr_dtor( norm2_p );
