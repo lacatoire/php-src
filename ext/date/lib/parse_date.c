@@ -25098,9 +25098,13 @@ timelib_time *timelib_parse_from_format_with_map(const char *format, const char 
 	in.time->is_localtime = 0;
 	in.time->zone_type = 0;
 
+	in.str = (unsigned char *) string; /* add_error() positions are relative to it */
+
 	/* Loop over the format string */
 	while (*fptr && *ptr) {
 		begin = ptr;
+		/* add_error() reports the position of the current token */
+		in.tok = (unsigned char *) ptr;
 
 		if (prefix_char) {
 			/* There are 2 cases where the input string and format string
