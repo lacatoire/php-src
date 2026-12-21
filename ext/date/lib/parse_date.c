@@ -165,6 +165,11 @@ static const timelib_tz_lookup_table timelib_timezone_utc[] = {
 	{ "utc", 0, 0, "UTC" },
 };
 
+/* Same as the row of the lookup table, which is its last one */
+static const timelib_tz_lookup_table timelib_timezone_z[] = {
+	{ "z", 0, 0, NULL },
+};
+
 #if defined(_POSIX_TZNAME_MAX)
 /* Solaris exposes _POSIX_TZNAME_MAX = 3 unless _XPG6 is defined.
  * That is too small for real-world timezone abbreviations ("EDT", "CEST", ...).
@@ -829,6 +834,9 @@ static const timelib_tz_lookup_table* abbr_search(const char *word, timelib_long
 
 	if (timelib_strcasecmp("utc", word) == 0 || timelib_strcasecmp("gmt", word) == 0) {
 		return timelib_timezone_utc;
+	}
+	if (timelib_strcasecmp("z", word) == 0) {
+		return timelib_timezone_z;
 	}
 
 	for (tp = timelib_timezone_lookup; tp->name; tp++) {
