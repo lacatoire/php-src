@@ -808,8 +808,11 @@ static bool zend_optimizer_ignore_class(zval *ce_zv, zend_string *filename)
 			return false;
 		}
 	}
-	return ce->type == ZEND_USER_CLASS
-		&& (!ce->info.user.filename || ce->info.user.filename != filename);
+	if (ce->type == ZEND_INTERNAL_CLASS) {
+		/* An alias created by class_alias() only lives until the end of the request */
+		return Z_TYPE_P(ce_zv) == IS_ALIAS_PTR;
+	}
+	return !ce->info.user.filename || ce->info.user.filename != filename;
 }
 
 static bool zend_optimizer_ignore_function(zval *fbc_zv, zend_string *filename)
