@@ -207,6 +207,34 @@ PHP_FUNCTION(curl_multi_select)
 /* }}} */
 
 /* {{{ Run the sub-connections of the current cURL handle */
+/* An error handler called for a closed stream can remove handles or close the multi handle,
+ * so the list is not walked while it runs: a snapshot of referenced handles is. */
+static void php_curl_multi_verify_handlers(php_curlm *mh)
+{
+	size_t count = zend_llist_count(&mh->easyh);
+	if (count == 0) {
+		return;
+	}
+
+	zend_object **handles = safe_emalloc(count, sizeof(zend_object *), 0);
+	size_t n = 0;
+	zend_llist_position pos;
+	for (zval *pz_ch = (zval *)zend_llist_get_first_ex(&mh->easyh, &pos); pz_ch;
+		pz_ch = (zval *)zend_llist_get_next_ex(&mh->easyh, &pos)) {
+		handles[n] = Z_OBJ_P(pz_ch);
+		GC_ADDREF(handles[n]);
+		n++;
+	}
+
+	for (size_t i = 0; i < n; i++) {
+		_php_curl_verify_handlers(curl_from_obj(handles[i]), /* reporterror */ true);
+	}
+	for (size_t i = 0; i < n; i++) {
+		OBJ_RELEASE(handles[i]);
+	}
+	efree(handles);
+}
+
 PHP_FUNCTION(curl_multi_exec)
 {
 	zval      *z_mh;
@@ -222,18 +250,7 @@ PHP_FUNCTION(curl_multi_exec)
 
 	mh = Z_CURL_MULTI_P(z_mh);
 
-	{
-		zend_llist_position pos;
-		php_curl *ch;
-		zval	*pz_ch;
-
-		for (pz_ch = (zval *)zend_llist_get_first_ex(&mh->easyh, &pos); pz_ch;
-			pz_ch = (zval *)zend_llist_get_next_ex(&mh->easyh, &pos)) {
-			ch = Z_CURL_P(pz_ch);
-
-			_php_curl_verify_handlers(ch, /* reporterror */ true);
-		}
-	}
+	php_curl_multi_verify_handlers(mh);
 
 	still_running = zval_get_long(z_still_running);
 	error = curl_multi_perform(mh->multi, &still_running);
@@ -329,10 +346,11 @@ PHP_FUNCTION(curl_multi_close)
 
 	mh = Z_CURL_MULTI_P(z_mh);
 
+	php_curl_multi_verify_handlers(mh);
+
 	for (pz_ch = (zval *)zend_llist_get_first_ex(&mh->easyh, &pos); pz_ch;
 		pz_ch = (zval *)zend_llist_get_next_ex(&mh->easyh, &pos)) {
 		php_curl *ch = Z_CURL_P(pz_ch);
-		_php_curl_verify_handlers(ch, /* reporterror */ true);
 		curl_multi_remove_handle(mh->multi, ch->cp);
 	}
 	zend_llist_clean(&mh->easyh);
