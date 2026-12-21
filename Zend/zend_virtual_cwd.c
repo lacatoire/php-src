@@ -122,8 +122,19 @@ static int php_is_dir_ok(const cwd_state *state)  /* {{{ */
 {
 	zend_stat_t buf = {0};
 
-	if (php_sys_stat(state->cwd, &buf) == 0 && S_ISDIR(buf.st_mode))
+	if (php_sys_stat(state->cwd, &buf) == 0) {
+		if (!S_ISDIR(buf.st_mode)) {
+			errno = ENOTDIR;
+			return (1);
+		}
+#ifndef ZEND_WIN32
+		/* The directory must be searchable, as chdir() requires. */
+		if (access(state->cwd, X_OK) != 0) {
+			return (1);
+		}
+#endif
 		return (0);
+	}
 
 	return (1);
 }
