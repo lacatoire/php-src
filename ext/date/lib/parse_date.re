@@ -2316,7 +2316,7 @@ timelib_time *timelib_parse_from_format_with_map(const char *format, const char 
 					const timelib_relunit* tmprel = 0;
 
 					tmprel = timelib_lookup_relunit(&ptr);
-					if (!tmprel) {
+					if (!tmprel || tmprel->unit != TIMELIB_WEEKDAY) {
 						add_pbf_error(s, TIMELIB_ERR_NO_TEXTUAL_DAY, "A textual day could not be found", string, begin);
 						break;
 					} else {
