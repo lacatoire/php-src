@@ -2159,6 +2159,7 @@ static zend_object *date_object_clone_interval(zend_object *this_ptr) /* {{{ */
 	zend_objects_clone_members(&new_obj->std, &old_obj->std);
 	new_obj->civil_or_wall = old_obj->civil_or_wall;
 	new_obj->from_string = old_obj->from_string;
+	new_obj->fields_written = old_obj->fields_written;
 	if (old_obj->date_string) {
 		new_obj->date_string = zend_string_copy(old_obj->date_string);
 	}
@@ -2188,7 +2189,9 @@ static void date_interval_object_to_hash(php_interval_obj *intervalobj, HashTabl
 		zend_hash_str_update(props, "from_string", strlen("from_string"), &zv);
 		ZVAL_STR_COPY(&zv, intervalobj->date_string);
 		zend_hash_str_update(props, "date_string", strlen("date_string"), &zv);
-		return;
+		if (!intervalobj->fields_written) {
+			return;
+		}
 	}
 
 #define PHP_DATE_INTERVAL_ADD_PROPERTY(n,f) \
@@ -4593,6 +4596,7 @@ static zval *date_interval_write_property(zend_object *object, zend_string *name
 #define SET_VALUE_FROM_STRUCT(n,m) \
 	if (zend_string_equals_literal(name, m)) { \
 		obj->diff->n = zval_get_long(value); \
+		obj->fields_written = true; \
 		break; \
 	}
 
@@ -4605,6 +4609,7 @@ static zval *date_interval_write_property(zend_object *object, zend_string *name
 		SET_VALUE_FROM_STRUCT(s, "s");
 		if (zend_string_equals_literal(name, "f")) {
 			obj->diff->us = zend_dval_to_lval(zval_get_double(value) * 1000000.0);
+			obj->fields_written = true;
 			break;
 		}
 		SET_VALUE_FROM_STRUCT(invert, "invert");
@@ -4695,10 +4700,24 @@ static void php_date_interval_initialize_from_hash(php_interval_obj *intobj, con
 		intobj->initialized = true;
 		intobj->civil_or_wall = PHP_DATE_CIVIL;
 		intobj->from_string = true;
+		intobj->fields_written = false;
 		intobj->date_string = zend_string_copy(Z_STR_P(date_str));
 
 		timelib_time_dtor(time);
 		timelib_error_container_dtor(err);
+
+		/* Fields are only present if they were written after creation */
+		for (const char *field = "ymdhisf"; *field; field++) {
+			zval *z_arg = zend_hash_str_find(myht, field, 1);
+			if (z_arg && Z_TYPE_P(z_arg) <= IS_STRING) {
+				date_interval_write_property(&intobj->std, ZSTR_CHAR((zend_uchar) *field), z_arg, NULL);
+			}
+		}
+		const zval *invert = zend_hash_str_find(myht, "invert", strlen("invert"));
+		if (invert && Z_TYPE_P(invert) <= IS_STRING) {
+			intobj->diff->invert = zval_get_long(invert);
+			intobj->fields_written = true;
+		}
 
 		return;
 	}

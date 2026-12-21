@@ -91,6 +91,7 @@ struct _php_interval_obj {
 	int               civil_or_wall;
 	bool              initialized;
 	bool              from_string;
+	bool              fields_written; /* fields written after creation from a string */
 	zend_string      *date_string;
 	zend_object       std;
 };
