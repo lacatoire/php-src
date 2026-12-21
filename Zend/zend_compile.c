@@ -4221,10 +4221,13 @@ static bool fbc_is_finalized(zend_function *fbc) {
 	return !ZEND_USER_CODE(fbc->type) || (fbc->common.fn_flags & ZEND_ACC_DONE_PASS_TWO);
 }
 
-static bool zend_compile_ignore_class(zend_class_entry *ce, zend_string *filename)
+static bool zend_compile_ignore_class(zend_class_entry *ce, zend_string *name, zend_string *filename)
 {
 	if (ce->type == ZEND_INTERNAL_CLASS) {
-		return CG(compiler_options) & ZEND_COMPILE_IGNORE_INTERNAL_CLASSES;
+		/* An alias created by class_alias() only lives until the end of the request */
+		return (CG(compiler_options) & ZEND_COMPILE_IGNORE_INTERNAL_CLASSES)
+			|| ((CG(compiler_options) & ZEND_COMPILE_IGNORE_OTHER_FILES)
+				&& !zend_string_equals_ci(ce->name, name));
 	} else {
 		return (CG(compiler_options) & ZEND_COMPILE_IGNORE_OTHER_FILES)
 			&& ce->info.user.filename != filename;
@@ -5373,7 +5376,7 @@ static void zend_compile_static_call(znode *result, zend_ast *ast, uint32_t type
 			zend_string *lcname = Z_STR_P(CT_CONSTANT(opline->op1) + 1);
 			ce = zend_hash_find_ptr(CG(class_table), lcname);
 			if (ce) {
-				if (zend_compile_ignore_class(ce, CG(active_op_array)->filename)) {
+				if (zend_compile_ignore_class(ce, lcname, CG(active_op_array)->filename)) {
 					ce = NULL;
 				}
 			} else if (CG(active_class_entry)
@@ -9158,7 +9161,7 @@ static void zend_compile_class_decl(znode *result, zend_ast *ast, bool toplevel)
 					ce->parent_name, NULL, ZEND_FETCH_CLASS_NO_AUTOLOAD);
 
 				if (parent_ce
-				 && !zend_compile_ignore_class(parent_ce, ce->info.user.filename)) {
+				 && !zend_compile_ignore_class(parent_ce, ce->parent_name, ce->info.user.filename)) {
 					if (zend_try_early_bind(ce, parent_ce, lcname, NULL)) {
 						zend_string_release(lcname);
 						return;
