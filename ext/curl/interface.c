@@ -1172,8 +1172,8 @@ void init_curl_handle(php_curl *ch)
 
 	memset(&ch->err, 0, sizeof(struct _php_curl_error));
 
-	zend_llist_init(&ch->to_free->post,  sizeof(struct HttpPost *), (llist_dtor_func_t)curl_free_post,   0);
-	zend_llist_init(&ch->to_free->stream, sizeof(struct mime_data_cb_arg *), (llist_dtor_func_t)curl_free_cb_arg, 0);
+	zend_llist_init(&ch->post,  sizeof(struct HttpPost *), (llist_dtor_func_t)curl_free_post,   0);
+	zend_llist_init(&ch->stream, sizeof(struct mime_data_cb_arg *), (llist_dtor_func_t)curl_free_cb_arg, 0);
 
 	ch->to_free->slist = emalloc(sizeof(HashTable));
 	zend_hash_init(ch->to_free->slist, 4, NULL, curl_free_slist, 0);
@@ -1529,7 +1529,7 @@ static inline zend_result build_mime_structure_from_hash(php_curl *ch, zval *zpo
 					|| (form_error = curl_mime_type(part, type ? type : "application/octet-stream")) != CURLE_OK) {
 					error = form_error;
 				}
-				zend_llist_add_element(&ch->to_free->stream, &cb_arg);
+				zend_llist_add_element(&ch->stream, &cb_arg);
 			}
 
 			zend_string_release_ex(string_key, 0);
@@ -1611,10 +1611,8 @@ static inline zend_result build_mime_structure_from_hash(php_curl *ch, zval *zpo
 		goto out_mime;
 	}
 
-	if ((*ch->clone) == 1) {
-		zend_llist_clean(&ch->to_free->post);
-	}
-	zend_llist_add_element(&ch->to_free->post, &mime);
+	zend_llist_clean(&ch->post);
+	zend_llist_add_element(&ch->post, &mime);
 	error = curl_easy_setopt(ch->cp, CURLOPT_MIMEPOST, mime);
 
 	SAVE_CURL_ERROR(ch, error);
@@ -2869,11 +2867,11 @@ static void curl_free_obj(zend_object *object)
 
 	curl_easy_cleanup(ch->cp);
 
+	zend_llist_clean(&ch->post);
+	zend_llist_clean(&ch->stream);
+
 	/* cURL destructors should be invoked only by last curl handle */
 	if (--(*ch->clone) == 0) {
-		zend_llist_clean(&ch->to_free->post);
-		zend_llist_clean(&ch->to_free->stream);
-
 		zend_hash_destroy(ch->to_free->slist);
 		efree(ch->to_free->slist);
 		efree(ch->to_free);
