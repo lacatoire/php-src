@@ -36,7 +36,6 @@ END_EXTERN_C()
 using icu::Locale;
 using icu::DateFormat;
 using icu::GregorianCalendar;
-using icu::StringPiece;
 using icu::SimpleDateFormat;
 
 static constexpr DateFormat::EStyle valid_styles[] = {
@@ -192,11 +191,12 @@ U_CFUNC PHP_FUNCTION(datefmt_format_object)
 	}
 
 	if (pattern) {
-		StringPiece sp(Z_STRVAL_P(format));
-		df = std::unique_ptr<DateFormat>(new SimpleDateFormat(
-			UnicodeString::fromUTF8(sp),
-			locale,
-			status));
+		UnicodeString pattern_str;
+		if (intl_stringFromChar(pattern_str, Z_STRVAL_P(format), Z_STRLEN_P(format), &status) == FAILURE) {
+			intl_error_set(NULL, status, "error converting pattern to UTF-16");
+			RETURN_FALSE;
+		}
+		df = std::unique_ptr<DateFormat>(new SimpleDateFormat(pattern_str, locale, status));
 
 		if (U_FAILURE(status)) {
 			intl_error_set(NULL, status, "could not create SimpleDateFormat");
