@@ -85,6 +85,9 @@ PHP 8.7 UPGRADE NOTES
     a pattern, intl_get_error_code() now returns the ICU error code.
     Previously, it returned U_ZERO_ERROR. With intl.use_exceptions enabled,
     IntlException::getCode() now returns the same ICU error code.
+  . With strict_types enabled, the $timezone argument of the IntlDateFormatter
+    and IntlCalendar functions and methods no longer accepts a stringable
+    object. A TypeError is thrown, as the declared type requires.
 
 - PDO:
   . PDOStatement::bindColumn() now throws a ValueError when the column name is
