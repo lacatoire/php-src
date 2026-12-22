@@ -254,6 +254,7 @@ CWD_API char *virtual_getcwd_ex(size_t *length) /* {{{ */
 	state = &CWDG(cwd);
 
 	if (state->cwd_length == 0) {
+#ifdef ZEND_WIN32
 		char *retval;
 
 		*length = 1;
@@ -261,6 +262,11 @@ CWD_API char *virtual_getcwd_ex(size_t *length) /* {{{ */
 		retval[0] = DEFAULT_SLASH;
 		retval[1] = '\0';
 		return retval;
+#else
+		/* getcwd() failed at startup */
+		*length = 0;
+		return NULL;
+#endif
 	}
 
 #ifdef ZEND_WIN32
@@ -1679,6 +1685,11 @@ CWD_API FILE *virtual_popen(const char *command, const char *type) /* {{{ */
 	char *ptr, *dir;
 	FILE *retval;
 
+	if (CWDG(cwd).cwd_length == 0) {
+		/* getcwd() failed at startup: this is still the directory of the process */
+		return popen(command, type);
+	}
+
 	command_length = strlen(command);
 
 	dir_length = CWDG(cwd).cwd_length;
@@ -1694,25 +1705,21 @@ CWD_API FILE *virtual_popen(const char *command, const char *type) /* {{{ */
 	ptr = command_line = (char *) emalloc(command_length + sizeof("cd '' ; ") + dir_length + extra+1+1);
 	ptr = zend_mempcpy(ptr, "cd ", sizeof("cd ") - 1);
 
-	if (CWDG(cwd).cwd_length == 0) {
-		*ptr++ = DEFAULT_SLASH;
-	} else {
-		*ptr++ = '\'';
-		while (dir_length > 0) {
-			switch (*dir) {
-			case '\'':
-				*ptr++ = '\'';
-				*ptr++ = '\\';
-				*ptr++ = '\'';
-				ZEND_FALLTHROUGH;
-			default:
-				*ptr++ = *dir;
-			}
-			dir++;
-			dir_length--;
+	*ptr++ = '\'';
+	while (dir_length > 0) {
+		switch (*dir) {
+		case '\'':
+			*ptr++ = '\'';
+			*ptr++ = '\\';
+			*ptr++ = '\'';
+			ZEND_FALLTHROUGH;
+		default:
+			*ptr++ = *dir;
 		}
-		*ptr++ = '\'';
+		dir++;
+		dir_length--;
 	}
+	*ptr++ = '\'';
 
 	*ptr++ = ' ';
 	*ptr++ = ';';
