@@ -1866,6 +1866,9 @@ consult the installation file that came with this distribution, or visit \n\
 
 			fpm_request_info();
 
+			/* Reset exit status from the previous execution */
+			EG(exit_status) = 0;
+
 			/* request startup only after we've done all we can to
 			 *            get path_translated */
 			if (UNEXPECTED(php_request_startup() == FAILURE)) {
@@ -1925,9 +1928,6 @@ consult the installation file that came with this distribution, or visit \n\
 				 * request shutdown is handled later. */
 			} else {
 				fpm_request_executing();
-
-				/* Reset exit status from the previous execution */
-				EG(exit_status) = 0;
 
 				php_execute_script(&file_handle);
 			}
