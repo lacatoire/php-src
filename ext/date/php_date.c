@@ -3484,7 +3484,7 @@ static void php_date_sub(zval *object, zval *interval, zval *return_value, const
 	intobj = Z_PHPINTERVAL_P(interval);
 	DATE_CHECK_INITIALIZED(intobj->initialized, Z_OBJCE_P(interval));
 
-	if (intobj->diff->have_weekday_relative || intobj->diff->have_special_relative) {
+	if (intobj->diff->have_weekday_relative || intobj->diff->have_special_relative || intobj->diff->first_last_day_of > 0) {
 		if (should_throw) {
 			zend_string *func_name = get_active_function_or_method_name();
 			zend_throw_exception_ex(date_ce_date_invalid_operation_exception, 0,

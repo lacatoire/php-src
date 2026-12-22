@@ -41,6 +41,11 @@ PHP 8.7 UPGRADE NOTES
     curl_setopt() return false, instead of being silently interpreted as a
     combination of redirect types.
 
+- Date:
+  . date_sub(), DateTime::sub() and DateTimeImmutable::sub() now refuse an
+    interval with "first day of" or "last day of", like other special relative
+    intervals. Previously, this part was silently ignored.
+
 - DOM:
   . While DOMXPath or Dom\XPath evaluates an expression with PHP functions
     registered, the nodes it can reach are read-only: the tree of the
