@@ -590,6 +590,8 @@ static void _const_string(smart_str *str, const zend_string *name, const zval *v
 
 	if (Z_TYPE_P(value) == IS_ARRAY) {
 		smart_str_append(str, ZSTR_KNOWN(ZEND_STR_ARRAY_CAPITALIZED));
+	} else if (Z_TYPE_P(value) == IS_OBJECT) {
+		smart_str_appends(str, "Object");
 	} else if (Z_TYPE_P(value) == IS_STRING) {
 		smart_str_append(str, Z_STR_P(value));
 	} else if (Z_TYPE_P(value) == IS_DOUBLE) {
