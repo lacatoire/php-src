@@ -523,9 +523,8 @@ PHP_FUNCTION(bzcompress)
 		zend_string_efree(dest);
 		RETURN_LONG(error);
 	} else {
-		/* Copy the buffer, we have perhaps allocate a lot more than we need,
-		   so we erealloc() the buffer to the proper size */
-		ZSTR_LEN(dest) = dest_len;
+		/* We have perhaps allocated a lot more than we need, shrink the buffer */
+		dest = zend_string_truncate(dest, dest_len, 0);
 		ZSTR_VAL(dest)[ZSTR_LEN(dest)] = '\0';
 		RETURN_NEW_STR(dest);
 	}
