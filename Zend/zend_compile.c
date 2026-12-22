@@ -1664,7 +1664,9 @@ static bool can_ct_eval_const(zend_constant *c) {
 	if (ZEND_CONSTANT_FLAGS(c) & CONST_DEPRECATED) {
 		return 0;
 	}
+	/* After dl(), a persistent constant may belong to an extension that the next request does not have */
 	if ((ZEND_CONSTANT_FLAGS(c) & CONST_PERSISTENT)
+			&& !EG(full_tables_cleanup)
 			&& !(CG(compiler_options) & ZEND_COMPILE_NO_PERSISTENT_CONSTANT_SUBSTITUTION)
 			&& !((ZEND_CONSTANT_FLAGS(c) & CONST_NO_FILE_CACHE)
 				&& (CG(compiler_options) & ZEND_COMPILE_WITH_FILE_CACHE))) {
