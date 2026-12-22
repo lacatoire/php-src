@@ -680,7 +680,7 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 				tp[0] = ':';
 				tp++;
 			}
-			if (n % 16 > 8) {
+			if (n % 16 >= 8) {
 				/* Partial short */
 				CHECKCP(1);
 				if (cp[0] != 0) {
@@ -689,7 +689,7 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 						tp[0] = ':';
 						tp++;
 					}
-					snprintf((char*)tp, sizeof(name) - (tp - (uint8_t *) name), "%x", cp[0] & 0xFF);
+					tp += snprintf((char*)tp, sizeof(name) - (tp - (uint8_t *) name), "%x", cp[0] & 0xFF);
 				} else {
 					if (!have_v6_break) {
 						have_v6_break = 1;

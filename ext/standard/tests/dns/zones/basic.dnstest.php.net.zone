@@ -1,6 +1,6 @@
 $TTL 86400
 @       IN      SOA     ns1.basic.dnstest.php.net. hostmaster.basic.dnstest.php.net. (
-                          2025100802 ; Serial
+                          2026122201 ; Serial
                           3600       ; Refresh
                           1800       ; Retry
                           604800     ; Expire
@@ -18,3 +18,9 @@ multimx IN      MX      20 mail.example.com.
 multimx IN      MX      30 multimx.basic.dnstest.php.net.
 
 txt1    IN      TXT     "This is a test TXT record"
+
+; A6 records (RFC 2874): prefix length, address suffix, prefix name
+a6-56   IN      TYPE38  \# 15 38045566778899aabbcc0163016400
+a6-60   IN      TYPE38  \# 15 3c045566778899aabbcc0163016400
+a6-64   IN      TYPE38  \# 14 405566778899aabbcc0163016400
+a6-68   IN      TYPE38  \# 14 440566778899aabbcc0163016400
