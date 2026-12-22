@@ -631,36 +631,11 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 			add_assoc_long(subarray, "minimum-ttl", n);
 			break;
 		case DNS_T_AAAA:
-			tp = (uint8_t*)name;
-			CHECKCP(8*2);
-			for(i=0; i < 8; i++) {
-				GETSHORT(s, cp);
-				if (s != 0) {
-					if (tp > (uint8_t *)name) {
-						in_v6_break = 0;
-						tp[0] = ':';
-						tp++;
-					}
-					tp += snprintf((char*)tp, sizeof(name) - (tp - (uint8_t *) name), "%x", s);
-				} else {
-					if (!have_v6_break) {
-						have_v6_break = 1;
-						in_v6_break = 1;
-						tp[0] = ':';
-						tp++;
-					} else if (!in_v6_break) {
-						tp[0] = ':';
-						tp++;
-						tp[0] = '0';
-						tp++;
-					}
-				}
+			CHECKCP(16);
+			if (!inet_ntop(AF_INET6, cp, name, sizeof(name))) {
+				goto fail;
 			}
-			if (have_v6_break && in_v6_break) {
-				tp[0] = ':';
-				tp++;
-			}
-			tp[0] = '\0';
+			cp += 16;
 			add_assoc_string(subarray, "type", "AAAA");
 			add_assoc_string(subarray, "ipv6", name);
 			break;

@@ -210,6 +210,9 @@ PHP 8.7 UPGRADE NOTES
     EAGAIN on a non-blocking socket, as socket_recv() and socket_sendmsg() do.
 
 - Standard:
+  . Except on Windows, dns_get_record() now writes the "ipv6" address of AAAA
+    records like inet_ntop() does: "::" replaces the longest run of zero
+    groups, and never a single one.
   . stream_select() no longer fails once a watched descriptor exceeds
     FD_SETSIZE. The descriptor set now grows on demand on both POSIX (bitset)
     and Windows (winsock fd_set), so code watching many streams works without
