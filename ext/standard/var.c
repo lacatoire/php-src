@@ -304,7 +304,9 @@ static void zval_object_property_dump(zend_property_info *prop_info, zval *zv, z
 				php_printf("\"%s\":\"%s\":private", prop_name, class_name);
 			}
 		} else {
-			php_printf("\"%s\"", prop_name);
+			php_printf("\"");
+			PHPWRITE(ZSTR_VAL(key), ZSTR_LEN(key));
+			php_printf("\"");
 		}
 		ZEND_PUTS("]=>\n");
 	}
