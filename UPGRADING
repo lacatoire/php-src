@@ -32,6 +32,11 @@ PHP 8.7 UPGRADE NOTES
     pcntl_signal() no longer unblocks the signal: a signal blocked with
     pcntl_sigprocmask() stays blocked.
 
+- Calendar:
+  . easter_date() with CAL_EASTER_ALWAYS_JULIAN now returns the timestamp of
+    the Orthodox Easter. Previously, the Julian date was read as a Gregorian
+    one, so the result was 13 days too early (14 from 2100).
+
 - Curl:
   . curl_multi_exec() now throws a TypeError when $still_running cannot be
     converted to an int.
