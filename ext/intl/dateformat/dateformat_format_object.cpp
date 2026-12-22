@@ -86,10 +86,6 @@ U_CFUNC PHP_FUNCTION(datefmt_format_object)
 		Z_PARAM_STRING_OR_NULL(locale_str, locale_len)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!locale_str) {
-		locale_str = (char *)intl_locale_get_default();
-	}
-
 	if (format == NULL || Z_TYPE_P(format) == IS_NULL) {
 		//nothing
 	} else if (Z_TYPE_P(format) == IS_ARRAY) {
@@ -149,6 +145,11 @@ U_CFUNC PHP_FUNCTION(datefmt_format_object)
 	//there's no support for relative time in ICU yet
 	if (timeStyle != DateFormat::NONE) {
 		timeStyle = (DateFormat::EStyle)(timeStyle & ~DateFormat::kRelative);
+	}
+
+	/* only now, as converting the format can run user code */
+	if (!locale_str) {
+		locale_str = (char *)intl_locale_get_default();
 	}
 
 	Locale locale = Locale::createFromName(locale_str);
