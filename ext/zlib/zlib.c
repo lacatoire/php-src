@@ -872,18 +872,13 @@ static bool zlib_create_dictionary_string(HashTable *options, char **dict, size_
 }
 
 /* {{{ Initialize an incremental inflate context with the specified encoding */
-PHP_FUNCTION(inflate_init)
+static void php_zlib_inflate_init(zval *return_value, zend_long encoding, HashTable *options)
 {
 	php_zlib_context *ctx;
-	zend_long encoding, window = 15;
+	zend_long window = 15;
 	char *dict = NULL;
 	size_t dictlen = 0;
-	HashTable *options = NULL;
 	zval *option_buffer;
-
-	if (SUCCESS != zend_parse_parameters(ZEND_NUM_ARGS(), "l|H", &encoding, &options)) {
-		RETURN_THROWS();
-	}
 
 	if (options && (option_buffer = zend_hash_str_find(options, ZEND_STRL("window"))) != NULL) {
 		ZVAL_DEINDIRECT(option_buffer);
@@ -943,6 +938,25 @@ PHP_FUNCTION(inflate_init)
 				break;
 			EMPTY_SWITCH_DEFAULT_CASE()
 		}
+	}
+}
+
+PHP_FUNCTION(inflate_init)
+{
+	zend_long encoding;
+	HashTable *options = NULL;
+
+	if (SUCCESS != zend_parse_parameters(ZEND_NUM_ARGS(), "l|H", &encoding, &options)) {
+		RETURN_THROWS();
+	}
+
+	/* An error handler may release the property table when the options are an object */
+	if (options) {
+		GC_TRY_ADDREF(options);
+	}
+	php_zlib_inflate_init(return_value, encoding, options);
+	if (options) {
+		zend_array_release(options);
 	}
 }
 /* }}} */
@@ -1109,18 +1123,13 @@ PHP_FUNCTION(inflate_get_read_len)
 /* }}} */
 
 /* {{{ Initialize an incremental deflate context using the specified encoding */
-PHP_FUNCTION(deflate_init)
+static void php_zlib_deflate_init(zval *return_value, zend_long encoding, HashTable *options)
 {
 	php_zlib_context *ctx;
-	zend_long encoding, level = -1, memory = 8, window = 15, strategy = Z_DEFAULT_STRATEGY;
+	zend_long level = -1, memory = 8, window = 15, strategy = Z_DEFAULT_STRATEGY;
 	char *dict = NULL;
 	size_t dictlen = 0;
-	HashTable *options = NULL;
 	zval *option_buffer;
-
-	if (SUCCESS != zend_parse_parameters(ZEND_NUM_ARGS(), "l|H", &encoding, &options)) {
-		RETURN_THROWS();
-	}
 
 	if (options && (option_buffer = zend_hash_str_find(options, ZEND_STRL("level"))) != NULL) {
 		ZVAL_DEINDIRECT(option_buffer);
@@ -1202,6 +1211,25 @@ PHP_FUNCTION(deflate_init)
 		int success = deflateSetDictionary(&ctx->Z, (Bytef *) dict, dictlen);
 		ZEND_ASSERT(success == Z_OK);
 		efree(dict);
+	}
+}
+
+PHP_FUNCTION(deflate_init)
+{
+	zend_long encoding;
+	HashTable *options = NULL;
+
+	if (SUCCESS != zend_parse_parameters(ZEND_NUM_ARGS(), "l|H", &encoding, &options)) {
+		RETURN_THROWS();
+	}
+
+	/* An error handler may release the property table when the options are an object */
+	if (options) {
+		GC_TRY_ADDREF(options);
+	}
+	php_zlib_deflate_init(return_value, encoding, options);
+	if (options) {
+		zend_array_release(options);
 	}
 }
 /* }}} */
