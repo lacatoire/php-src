@@ -1877,6 +1877,19 @@ ZEND_FUNCTION(debug_print_backtrace)
 
 /* }}} */
 
+static zval *zend_get_frameless_arg(const zend_op *opline, int op_type, const znode_op *node, zend_execute_data *call) /* {{{ */
+{
+	if (op_type == IS_CV && (ZEND_CALL_INFO(call) & ZEND_CALL_HAS_SYMBOL_TABLE)) {
+		/* An included file may have taken over the variables: the slot on the stack is stale. */
+		static zval undef;
+		zend_string *name = call->func->op_array.vars[EX_VAR_TO_NUM(node->var)];
+		zval *arg = zend_hash_find_ex_ind(call->symbol_table, name, true);
+		return arg ? arg : &undef;
+	}
+	return zend_get_zval_ptr(opline, op_type, node, call);
+}
+/* }}} */
+
 ZEND_API void zend_fetch_debug_backtrace(zval *return_value, int skip_last, int options, int limit) /* {{{ */
 {
 	zend_execute_data *call, *last_call = NULL;
@@ -1959,16 +1972,16 @@ ZEND_API void zend_fetch_debug_backtrace(zval *return_value, int skip_last, int 
 			int num_args = ZEND_FLF_NUM_ARGS(opline->opcode);
 			/* Check if any args were already freed. Skip the frame in that case. */
 			if (num_args >= 1) {
-				zval *arg = zend_get_zval_ptr(opline, opline->op1_type, &opline->op1, call);
+				zval *arg = zend_get_frameless_arg(opline, opline->op1_type, &opline->op1, call);
 				if (Z_TYPE_P(arg) == IS_UNDEF) goto not_frameless_call;
 			}
 			if (num_args >= 2) {
-				zval *arg = zend_get_zval_ptr(opline, opline->op2_type, &opline->op2, call);
+				zval *arg = zend_get_frameless_arg(opline, opline->op2_type, &opline->op2, call);
 				if (Z_TYPE_P(arg) == IS_UNDEF) goto not_frameless_call;
 			}
 			if (num_args >= 3) {
 				const zend_op *op_data = opline + 1;
-				zval *arg = zend_get_zval_ptr(op_data, op_data->op1_type, &op_data->op1, call);
+				zval *arg = zend_get_frameless_arg(op_data, op_data->op1_type, &op_data->op1, call);
 				if (Z_TYPE_P(arg) == IS_UNDEF) goto not_frameless_call;
 			}
 			zend_function *func = ZEND_FLF_FUNC(opline);
@@ -2008,18 +2021,18 @@ ZEND_API void zend_fetch_debug_backtrace(zval *return_value, int skip_last, int 
 				HashTable *args = zend_new_array(8);
 				zend_hash_real_init_mixed(args);
 				if (num_args >= 1) {
-					zval *arg = zend_get_zval_ptr(opline, opline->op1_type, &opline->op1, call);
+					zval *arg = zend_get_frameless_arg(opline, opline->op1_type, &opline->op1, call);
 					Z_TRY_ADDREF_P(arg);
 					zend_hash_next_index_insert_new(args, arg);
 				}
 				if (num_args >= 2) {
-					zval *arg = zend_get_zval_ptr(opline, opline->op2_type, &opline->op2, call);
+					zval *arg = zend_get_frameless_arg(opline, opline->op2_type, &opline->op2, call);
 					Z_TRY_ADDREF_P(arg);
 					zend_hash_next_index_insert_new(args, arg);
 				}
 				if (num_args >= 3) {
 					const zend_op *op_data = opline + 1;
-					zval *arg = zend_get_zval_ptr(op_data, op_data->op1_type, &op_data->op1, call);
+					zval *arg = zend_get_frameless_arg(op_data, op_data->op1_type, &op_data->op1, call);
 					Z_TRY_ADDREF_P(arg);
 					zend_hash_next_index_insert_new(args, arg);
 				}
