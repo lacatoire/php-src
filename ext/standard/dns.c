@@ -470,6 +470,7 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 	GETLONG(ttl, cp);
 	GETSHORT(dlen, cp);
 	CHECKCP(dlen);
+	end = cp + dlen; /* nothing is read after this record */
 	if (dlen == 0) {
 		/* No data in the response - nothing to do */
 		return NULL;
@@ -799,11 +800,10 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 		default:
 			zval_ptr_dtor(subarray);
 			ZVAL_UNDEF(subarray);
-			cp += dlen;
 			break;
 	}
 
-	return cp;
+	return end;
 
 fail:
 	/* Drop the partially built record, so that the caller does not publish it. */
