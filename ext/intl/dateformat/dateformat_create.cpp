@@ -205,7 +205,8 @@ error:
 		delete cal;
 	}
 
-	return U_FAILURE(intl_error_get_code(NULL)) ? FAILURE : SUCCESS;
+	/* not the global error, which user code can change */
+	return DATE_FORMAT_OBJECT(dfo) != NULL ? SUCCESS : FAILURE;
 }
 /* }}} */
 

@@ -1543,8 +1543,6 @@ PHP_FUNCTION(locale_lookup)
 	bool	boolCanonical	= 0;
 	zend_string* 	result_str	= NULL;
 
-	intl_error_reset( NULL );
-
 	ZEND_PARSE_PARAMETERS_START(2, 4)
 		Z_PARAM_ARRAY(arr)
 		Z_PARAM_STRING(loc_range, loc_range_len)
@@ -1552,6 +1550,9 @@ PHP_FUNCTION(locale_lookup)
 		Z_PARAM_BOOL(boolCanonical)
 		Z_PARAM_STR_OR_NULL(fallback_loc_str)
 	ZEND_PARSE_PARAMETERS_END();
+
+	/* only now, as parsing the arguments can run user code */
+	intl_error_reset( NULL );
 
 	if(loc_range_len == 0) {
 		if(fallback_loc_str) {
