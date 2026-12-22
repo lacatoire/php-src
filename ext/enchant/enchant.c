@@ -627,7 +627,7 @@ PHP_FUNCTION(enchant_dict_quick_check)
 		}
 
 		suggs = enchant_dict_suggest(pdict->pdict, word, wordlen, &n_sugg);
-		if (suggs && n_sugg) {
+		if (suggs) {
 			size_t i;
 			for (i = 0; i < n_sugg; i++) {
 				add_next_index_string(sugg, suggs[i]);
@@ -678,7 +678,7 @@ PHP_FUNCTION(enchant_dict_suggest)
 	array_init(return_value);
 
 	suggs = enchant_dict_suggest(pdict->pdict, word, wordlen, &n_sugg);
-	if (suggs && n_sugg) {
+	if (suggs) {
 		size_t i;
 
 		for (i = 0; i < n_sugg; i++) {
