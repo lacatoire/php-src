@@ -162,12 +162,12 @@ static php_stream* php_dir_get_directory_stream_from_user_arg(php_stream *dir_st
 	if (dir_stream == NULL) {
 		php_error_docref(NULL, E_DEPRECATED,
 			"Passing null is deprecated, instead the last opened directory stream should be provided");
-		if (UNEXPECTED(DIRG(default_dir) == NULL)) {
+		/* The default directory is already closed when it is being closed */
+		zend_resource *res = DIRG(default_dir);
+		if (UNEXPECTED(res == NULL || res->type != php_file_le_stream())) {
 			zend_type_error("No resource supplied");
 			return NULL;
 		}
-		zend_resource *res = DIRG(default_dir);
-		ZEND_ASSERT(res->type == php_file_le_stream());
 		dir_stream = (php_stream*) res->ptr;
 	}
 
