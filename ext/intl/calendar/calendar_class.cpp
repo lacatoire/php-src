@@ -81,8 +81,6 @@ static zend_object *Calendar_clone_obj(zend_object *object)
 	zend_object     *ret_val = Calendar_ce_ptr->create_object(object->ce);
 	Calendar_object  *co_new = php_intl_calendar_fetch_object(ret_val);
 
-	zend_objects_clone_members(&co_new->zo, &co_orig->zo);
-
 	if (co_orig->ucal != NULL) {
 		Calendar	*newCalendar;
 
@@ -94,6 +92,11 @@ static zend_object *Calendar_clone_obj(zend_object *object)
 		}
 	} else {
 		zend_throw_error(NULL, "Cannot clone uninitialized IntlCalendar");
+	}
+
+	/* last, as this calls __clone() */
+	if (!EG(exception)) {
+		zend_objects_clone_members(&co_new->zo, &co_orig->zo);
 	}
 
 	return ret_val;

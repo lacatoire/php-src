@@ -40,8 +40,6 @@ static zend_object *IntlDatePatternGenerator_object_clone(zend_object *object)
 	zend_object                        *ret_val = IntlDatePatternGenerator_ce_ptr->create_object(object->ce);
 	IntlDatePatternGenerator_object  *dtpgo_new = php_intl_datepatterngenerator_fetch_object(ret_val);
 
-	zend_objects_clone_members(&dtpgo_new->zo, &dtpgo_orig->zo);
-
 	if (dtpgo_orig->dtpg != NULL) {
 		DateTimePatternGenerator *newDtpg = dtpgo_orig->dtpg->clone();
 		if (!newDtpg) {
@@ -51,6 +49,11 @@ static zend_object *IntlDatePatternGenerator_object_clone(zend_object *object)
 		}
 	} else {
 		zend_throw_error(NULL, "Cannot clone uninitialized IntlDatePatternGenerator");
+	}
+
+	/* last, as this calls __clone() */
+	if (!EG(exception)) {
+		zend_objects_clone_members(&dtpgo_new->zo, &dtpgo_orig->zo);
 	}
 
 	return ret_val;

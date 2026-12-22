@@ -100,8 +100,6 @@ static zend_object *BreakIterator_clone_obj(zend_object *object)
 	zend_object *ret_val           = BreakIterator_ce_ptr->create_object(object->ce);
 	BreakIterator_object *bio_new  = php_intl_breakiterator_fetch_object(ret_val);
 
-	zend_objects_clone_members(&bio_new->zo, &bio_orig->zo);
-
 	if (bio_orig->biter != NULL) {
 		BreakIterator *new_biter = bio_orig->biter->clone();
 		if (!new_biter) {
@@ -115,6 +113,11 @@ static zend_object *BreakIterator_clone_obj(zend_object *object)
 		}
 	} else {
 		zend_throw_error(NULL, "Cannot clone uninitialized BreakIterator");
+	}
+
+	/* last, as this calls __clone() */
+	if (!EG(exception)) {
+		zend_objects_clone_members(&bio_new->zo, &bio_orig->zo);
 	}
 
 	return ret_val;
