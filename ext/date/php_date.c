@@ -4637,9 +4637,13 @@ static zval *date_interval_write_property(zend_object *object, zend_string *name
 
 #define SET_VALUE_FROM_STRUCT(n,m) \
 	if (zend_string_equals_literal(name, m)) { \
-		obj->diff->n = zval_get_long(value); \
+		zend_long lval = zval_get_long(value); \
+		obj->diff->n = lval; \
 		break; \
 	}
+
+	/* converting the value can call an error handler that releases the object */
+	GC_ADDREF(object);
 
 	do {
 		SET_VALUE_FROM_STRUCT(y, "y");
@@ -4649,13 +4653,16 @@ static zval *date_interval_write_property(zend_object *object, zend_string *name
 		SET_VALUE_FROM_STRUCT(i, "i");
 		SET_VALUE_FROM_STRUCT(s, "s");
 		if (zend_string_equals_literal(name, "f")) {
-			obj->diff->us = zend_dval_to_lval(zval_get_double(value) * 1000000.0);
+			double dval = zval_get_double(value);
+			obj->diff->us = zend_dval_to_lval(dval * 1000000.0);
 			break;
 		}
 		SET_VALUE_FROM_STRUCT(invert, "invert");
 		/* didn't find any */
 		value = zend_std_write_property(object, name, value, cache_slot);
 	} while(0);
+
+	OBJ_RELEASE(object);
 
 	return value;
 }
