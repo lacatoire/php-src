@@ -51,6 +51,7 @@ static void pdo_mysql_free_result(pdo_mysql_stmt *S)
 			efree(S->out_length);
 			S->bound_result = NULL;
 		}
+		S->current_data = NULL;
 #else
 		if (S->current_row) {
 			unsigned column_count = mysql_num_fields(S->result);
@@ -680,7 +681,7 @@ static int pdo_mysql_stmt_get_col(
 #ifdef PDO_USE_MYSQLND
 	if (S->stmt) {
 		ZVAL_COPY(result, &S->stmt->data->result_bind[colno].zv);
-	} else {
+	} else if (S->current_row) {
 		ZVAL_COPY(result, &S->current_row[colno]);
 	}
 	PDO_DBG_RETURN(1);
