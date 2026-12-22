@@ -5360,7 +5360,7 @@ static void php_array_intersect(INTERNAL_FUNCTION_PARAMETERS, int behavior, int 
 			arr_argc = 0;
 			goto out;
 		}
-		if (zend_hash_num_elements(Z_ARRVAL(args[i])) == 0 && (true)) {
+		if (zend_hash_num_elements(Z_ARRVAL(args[i])) == 0) {
 			sort_lists = false;
 		}
 	}
@@ -5980,7 +5980,7 @@ static void php_array_diff(INTERNAL_FUNCTION_PARAMETERS, int behavior, int data_
 			arr_argc = 0;
 			goto out;
 		}
-		if (zend_hash_num_elements(Z_ARRVAL(args[i])) == 0 && (i == 0)) {
+		if (i == 0 && zend_hash_num_elements(Z_ARRVAL(args[i])) == 0) {
 			sort_lists = false;
 		}
 	}
