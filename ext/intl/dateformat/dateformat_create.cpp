@@ -151,14 +151,6 @@ static zend_result datefmt_ctor(INTERNAL_FUNCTION_PARAMETERS)
 			(UDateFormatStyle)date_type, final_locale, NULL, 0, svalue,
 			slength, &INTL_DATA_ERROR_CODE(dfo));
 
-	if (pattern_str && pattern_str_len > 0) {
-		udat_applyPattern(DATE_FORMAT_OBJECT(dfo), true, svalue, slength);
-		if (U_FAILURE(INTL_DATA_ERROR_CODE(dfo))) {
-			intl_error_set(NULL, INTL_DATA_ERROR_CODE(dfo), "error applying pattern");
-			goto error;
-		}
-	}
-
 	if (!U_FAILURE(INTL_DATA_ERROR_CODE(dfo))) {
 		DateFormat *df = (DateFormat*)DATE_FORMAT_OBJECT(dfo);
 		if (calendar_owned) {
@@ -166,6 +158,11 @@ static zend_result datefmt_ctor(INTERNAL_FUNCTION_PARAMETERS)
 			calendar_owned = false;
 		} else {
 			df->setCalendar(*cal);
+		}
+
+		/* the pattern may depend on the calendar */
+		if (svalue) {
+			udat_applyPattern(DATE_FORMAT_OBJECT(dfo), false, svalue, slength);
 		}
 
 		if (timezone != NULL) {

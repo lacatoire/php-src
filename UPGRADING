@@ -85,6 +85,10 @@ PHP 8.7 UPGRADE NOTES
     a pattern, intl_get_error_code() now returns the ICU error code.
     Previously, it returned U_ZERO_ERROR. With intl.use_exceptions enabled,
     IntlException::getCode() now returns the same ICU error code.
+  . The pattern given to IntlDateFormatter::__construct() or datefmt_create()
+    is now applied like in IntlDateFormatter::setPattern(). Previously, it was
+    read as a localized pattern, without the given IntlCalendar object, and
+    could give another result.
 
 - PDO:
   . PDOStatement::bindColumn() now throws a ValueError when the column name is
