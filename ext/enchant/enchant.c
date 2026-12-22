@@ -487,13 +487,21 @@ PHP_FUNCTION(enchant_broker_request_pwl_dict)
 		RETURN_THROWS();
 	}
 
-	if (php_check_open_basedir(pwl)) {
+	PHP_ENCHANT_GET_BROKER;
+
+	/* the library keeps the path and opens it again: do not depend on the directory of the process */
+	char *fullpath = expand_filepath(pwl, NULL);
+	if (!fullpath) {
 		RETURN_FALSE;
 	}
 
-	PHP_ENCHANT_GET_BROKER;
+	if (php_check_open_basedir(fullpath)) {
+		efree(fullpath);
+		RETURN_FALSE;
+	}
 
-	pdict = enchant_broker_request_pwl_dict(pbroker->pbroker, pwl);
+	pdict = enchant_broker_request_pwl_dict(pbroker->pbroker, fullpath);
+	efree(fullpath);
 	if (pdict) {
 		pbroker->nb_dict++;
 
