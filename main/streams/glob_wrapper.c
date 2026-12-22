@@ -105,20 +105,21 @@ PHPAPI int _php_glob_stream_get_count(php_stream *stream, int *pflags STREAMS_DC
 }
 /* }}} */
 
-static void php_glob_stream_path_split(glob_s_t *pglob, const char *path, int get_path, const char **p_file) /* {{{ */
+static void php_glob_stream_path_split(glob_s_t *pglob, const char *path, int get_path, const char **p_file, size_t *p_file_len) /* {{{ */
 {
-	const char *pos, *gpath = path;
+	const char *gpath = path, *end = path + strlen(path);
 
-	if ((pos = strrchr(path, '/')) != NULL) {
-		path = pos+1;
+	/* A pattern with a trailing slash gives paths with a trailing slash */
+	while (end - gpath > 1 && IS_SLASH(end[-1])) {
+		end--;
 	}
-#ifdef PHP_WIN32
-	if ((pos = strrchr(path, '\\')) != NULL) {
-		path = pos+1;
+	path = end;
+	while (path > gpath && !IS_SLASH(path[-1])) {
+		path--;
 	}
-#endif
 
 	*p_file = path;
+	*p_file_len = end - path;
 
 	if (get_path) {
 		if (pglob->path) {
@@ -138,6 +139,7 @@ static ssize_t php_glob_stream_read(php_stream *stream, char *buf, size_t count)
 	glob_s_t *pglob = (glob_s_t *)stream->abstract;
 	php_stream_dirent *ent = (php_stream_dirent*)buf;
 	const char *path;
+	size_t path_len;
 	int glob_result_count;
 	size_t index;
 
@@ -147,9 +149,9 @@ static ssize_t php_glob_stream_read(php_stream *stream, char *buf, size_t count)
 		if (pglob->index < (size_t) glob_result_count) {
 			index = pglob->open_basedir_used && pglob->open_basedir_indexmap ?
 					pglob->open_basedir_indexmap[pglob->index] : pglob->index;
-			php_glob_stream_path_split(pglob, pglob->glob.gl_pathv[index], pglob->flags & GLOB_APPEND, &path);
+			php_glob_stream_path_split(pglob, pglob->glob.gl_pathv[index], pglob->flags & GLOB_APPEND, &path, &path_len);
 			++pglob->index;
-			PHP_STRLCPY(ent->d_name, path, sizeof(ent->d_name), strlen(path));
+			PHP_STRLCPY(ent->d_name, path, sizeof(ent->d_name), path_len);
 			ent->d_type = DT_UNKNOWN;
 			return sizeof(php_stream_dirent);
 		}
@@ -218,6 +220,7 @@ static php_stream *php_glob_stream_opener(php_stream_wrapper *wrapper, const cha
 	glob_s_t *pglob;
 	int ret, i;
 	const char *tmp, *pos;
+	size_t tmp_len;
 
 	if (!strncmp(path, "glob://", sizeof("glob://")-1)) {
 		path += sizeof("glob://")-1;
@@ -305,9 +308,9 @@ static php_stream *php_glob_stream_opener(php_stream_wrapper *wrapper, const cha
 	pglob->flags |= GLOB_APPEND;
 
 	if (pglob->glob.gl_pathc) {
-		php_glob_stream_path_split(pglob, pglob->glob.gl_pathv[0], 1, &tmp);
+		php_glob_stream_path_split(pglob, pglob->glob.gl_pathv[0], 1, &tmp, &tmp_len);
 	} else {
-		php_glob_stream_path_split(pglob, path, 1, &tmp);
+		php_glob_stream_path_split(pglob, path, 1, &tmp, &tmp_len);
 	}
 
 	return php_stream_alloc(&php_glob_stream_ops, pglob, 0, mode);
