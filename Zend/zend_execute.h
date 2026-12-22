@@ -224,6 +224,7 @@ static zend_always_inline void zend_safe_assign_to_variable_noref(zval *variable
 
 static zend_always_inline void zend_cast_zval_to_object(zval *result, zval *expr, uint8_t op1_type) {
 	HashTable *ht;
+	zval nan_value;
 
 	ZVAL_OBJ(result, zend_objects_new(zend_standard_class_def));
 	if (Z_TYPE_P(expr) == IS_ARRAY) {
@@ -235,6 +236,9 @@ static zend_always_inline void zend_cast_zval_to_object(zval *result, zval *expr
 		Z_OBJ_P(result)->properties = ht;
 	} else if (Z_TYPE_P(expr) != IS_NULL) {
 		if (UNEXPECTED(Z_TYPE_P(expr) == IS_DOUBLE && zend_isnan(Z_DVAL_P(expr)))) {
+			/* the error handler may change the variable */
+			ZVAL_COPY_VALUE(&nan_value, expr);
+			expr = &nan_value;
 			zend_nan_coerced_to_type_warning(IS_OBJECT);
 		}
 		Z_OBJ_P(result)->properties = ht = zend_new_array(1);
@@ -249,9 +253,13 @@ static zend_always_inline void zend_cast_zval_to_object(zval *result, zval *expr
 
 static zend_always_inline void zend_cast_zval_to_array(zval *result, zval *expr, uint8_t op1_type) {
 	extern ZEND_API zend_class_entry *zend_ce_closure;
+	zval nan_value;
 	if (op1_type == IS_CONST || Z_TYPE_P(expr) != IS_OBJECT || Z_OBJCE_P(expr) == zend_ce_closure) {
 		if (Z_TYPE_P(expr) != IS_NULL) {
 			if (UNEXPECTED(Z_TYPE_P(expr) == IS_DOUBLE && zend_isnan(Z_DVAL_P(expr)))) {
+				/* the error handler may change the variable */
+				ZVAL_COPY_VALUE(&nan_value, expr);
+				expr = &nan_value;
 				zend_nan_coerced_to_type_warning(IS_ARRAY);
 			}
 			ZVAL_ARR(result, zend_new_array(1));
