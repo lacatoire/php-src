@@ -41,7 +41,7 @@ final class EnchantDictionary
 function enchant_broker_init(): EnchantBroker|false {}
 
 #[\Deprecated(since: '8.0', message: 'as EnchantBroker objects are freed automatically')]
-function enchant_broker_free(EnchantBroker $broker): bool {}
+function enchant_broker_free(EnchantBroker $broker): true {}
 
 function enchant_broker_get_error(EnchantBroker $broker): string|false {}
 
@@ -62,11 +62,11 @@ function enchant_broker_request_dict(EnchantBroker $broker, string $tag): Enchan
 function enchant_broker_request_pwl_dict(EnchantBroker $broker, string $filename): EnchantDictionary|false {}
 
 #[\Deprecated(since: '8.0', message: 'as EnchantDictionary objects are freed automatically')]
-function enchant_broker_free_dict(EnchantDictionary $dictionary): bool {}
+function enchant_broker_free_dict(EnchantDictionary $dictionary): true {}
 
 function enchant_broker_dict_exists(EnchantBroker $broker, string $tag): bool {}
 
-function enchant_broker_set_ordering(EnchantBroker $broker, string $tag, string $ordering): bool {}
+function enchant_broker_set_ordering(EnchantBroker $broker, string $tag, string $ordering): true {}
 
 /**
  * @return array<int, array>
