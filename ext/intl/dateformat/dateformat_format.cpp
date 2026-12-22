@@ -118,6 +118,10 @@ static UDate internal_get_timestamp(IntlDateFormatter_object *dfo,
 
 #undef INTL_GET_ELEM
 
+	if (U_FAILURE(err->code)) {
+		return 0;
+	}
+
 	pcal = ucal_clone(udat_getCalendar(DATE_FORMAT_OBJECT(dfo)),
 			&INTL_DATA_ERROR_CODE(dfo));
 
@@ -133,6 +137,9 @@ static UDate internal_get_timestamp(IntlDateFormatter_object *dfo,
 	/* Fetch the timestamp from the UCalendar */
 	result = ucal_getMillis(pcal, &INTL_DATA_ERROR_CODE(dfo));
 	ucal_close(pcal);
+	if (U_FAILURE(err->code)) {
+		intl_errors_set(err, err->code, "date formatting failed");
+	}
 	return result;
 }
 
@@ -161,12 +168,11 @@ U_CFUNC PHP_FUNCTION(datefmt_format)
 		}
 
 		timestamp = internal_get_timestamp(dfo, hash_arr);
-		INTL_METHOD_CHECK_STATUS(dfo, "date formatting failed")
 	} else {
 		timestamp = intl_zval_to_millis(zarg, INTL_DATA_ERROR_P(dfo));
-		if (U_FAILURE(INTL_DATA_ERROR_CODE(dfo))) {
-			RETURN_FALSE;
-		}
+	}
+	if (U_FAILURE(INTL_DATA_ERROR_CODE(dfo))) {
+		RETURN_FALSE;
 	}
 
 	internal_format( dfo, timestamp, return_value);
