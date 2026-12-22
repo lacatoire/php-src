@@ -172,15 +172,12 @@ U_CFUNC PHP_FUNCTION(datefmt_parse)
 			zend_argument_type_error(hasThis() ? 2 : 3, "must be of type int, %s given", zend_zval_value_name(z_parse_pos));
 			RETURN_THROWS();
 		}
-		if (!ZEND_IN_RANGE_OF(long_parse_pos, int32_t)) {
+		if (!ZEND_IN_RANGE_OF(long_parse_pos, int32_t) || (size_t)long_parse_pos > text_len) {
 			intl_error_set_code(NULL, U_ILLEGAL_ARGUMENT_ERROR);
 			intl_error_set_custom_msg(NULL, "String index is out of valid range.");
 			RETURN_FALSE;
 		}
 		parse_pos = (int32_t)long_parse_pos;
-		if ((size_t)parse_pos > text_len) {
-			RETURN_FALSE;
-		}
 	}
 	internal_parse_to_timestamp( dfo, text_to_parse, text_len, z_parse_pos ? &parse_pos : NULL, false, return_value);
 	if (z_parse_pos) {
@@ -215,15 +212,13 @@ U_CFUNC PHP_METHOD(IntlDateFormatter, parseToCalendar)
 			zend_argument_type_error(2, "must be of type int, %s given", zend_zval_value_name(z_parse_pos));
 			RETURN_THROWS();
 		}
-		if (!ZEND_IN_RANGE_OF(long_parse_pos, int32_t)) {
+		if (!ZEND_IN_RANGE_OF(long_parse_pos, int32_t)
+				|| (long_parse_pos != -1 && (size_t)long_parse_pos > ZSTR_LEN(text_to_parse))) {
 			intl_error_set_code(NULL, U_ILLEGAL_ARGUMENT_ERROR);
 			intl_error_set_custom_msg(NULL, "String index is out of valid range.");
 			RETURN_FALSE;
 		}
 		parse_pos = (int32_t)long_parse_pos;
-		if (parse_pos != -1 && (size_t)parse_pos > ZSTR_LEN(text_to_parse)) {
-			RETURN_FALSE;
-		}
 	}
 	internal_parse_to_timestamp( dfo, ZSTR_VAL(text_to_parse), ZSTR_LEN(text_to_parse), z_parse_pos ? &parse_pos : NULL, true, return_value);
 	if (z_parse_pos) {
@@ -257,15 +252,12 @@ U_CFUNC PHP_FUNCTION(datefmt_localtime)
 			zend_argument_type_error(hasThis() ? 2 : 3, "must be of type int, %s given", zend_zval_value_name(z_parse_pos));
 			RETURN_THROWS();
 		}
-		if (!ZEND_IN_RANGE_OF(long_parse_pos, int32_t)) {
+		if (!ZEND_IN_RANGE_OF(long_parse_pos, int32_t) || (size_t)long_parse_pos > text_len) {
 			intl_error_set_code(NULL, U_ILLEGAL_ARGUMENT_ERROR);
 			intl_error_set_custom_msg(NULL, "String index is out of valid range.");
 			RETURN_FALSE;
 		}
 		parse_pos = (int32_t)long_parse_pos;
-		if((size_t)parse_pos > text_len) {
-			RETURN_FALSE;
-		}
 	}
 	internal_parse_to_localtime( dfo, text_to_parse, text_len, z_parse_pos?&parse_pos:NULL, return_value);
 	if (z_parse_pos) {
