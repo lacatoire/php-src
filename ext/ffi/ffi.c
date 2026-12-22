@@ -973,6 +973,11 @@ static void zend_ffi_callback_trampoline(ffi_cif* cif, void* ret, void** args, v
 	free_alloca(params, use_heap);
 
 	if (EG(exception)) {
+		if (zend_is_unwind_exit(EG(exception))) {
+			/* exit() cannot unwind the C frames, leave them as a fatal error does */
+			zend_clear_exception();
+			zend_bailout();
+		}
 		zend_error_noreturn(E_ERROR, "Throwing from FFI callbacks is not allowed");
 	}
 
