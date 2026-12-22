@@ -169,6 +169,7 @@ PHP_FUNCTION(disk_total_space)
 	ZEND_PARSE_PARAMETERS_END();
 
 	if (!expand_filepath(path, fullpath)) {
+		php_error_docref(NULL, E_WARNING, "No such file or directory");
 		RETURN_FALSE;
 	}
 
@@ -251,6 +252,7 @@ PHP_FUNCTION(disk_free_space)
 	ZEND_PARSE_PARAMETERS_END();
 
 	if (!expand_filepath(path, fullpath)) {
+		php_error_docref(NULL, E_WARNING, "No such file or directory");
 		RETURN_FALSE;
 	}
 
