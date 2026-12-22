@@ -2020,6 +2020,10 @@ PHPAPI zend_result php_register_url_stream_wrapper(const char *protocol, const p
 
 	str = zend_string_init_interned(protocol, protocol_len, 1);
 	ret = zend_hash_add_ptr(&url_stream_wrappers_hash, str, (void*)wrapper) ? SUCCESS : FAILURE;
+	if (ret == SUCCESS && EG(current_module) && EG(current_module)->type == MODULE_TEMPORARY && FG(stream_wrappers)) {
+		/* dl() after a userland registration: this request uses its own copy */
+		zend_hash_add_ptr(FG(stream_wrappers), str, (void*)wrapper);
+	}
 	zend_string_release_ex(str, 1);
 	return ret;
 }
