@@ -84,7 +84,14 @@ ZEND_API void zend_highlight(zend_syntax_highlighter_ini *syntax_highlighter_ini
 
 	zend_printf("<pre><code style=\"color: %s\">", last_color);
 	/* highlight stuff coming back from zendlex() */
-	while ((token_type=lex_scan(&token, NULL))) {
+	while (!EG(exception)) {
+		token_type = lex_scan(&token, NULL);
+		/* Discard parse errors thrown during tokenization */
+		zend_clear_exception();
+		if (!token_type) {
+			break;
+		}
+
 		switch (token_type) {
 			case T_INLINE_HTML:
 				next_color = syntax_highlighter_ini->highlight_html;
@@ -155,13 +162,15 @@ ZEND_API void zend_highlight(zend_syntax_highlighter_ini *syntax_highlighter_ini
 		ZVAL_UNDEF(&token);
 	}
 
+	if (EG(exception)) {
+		/* thrown by an output callback */
+		return;
+	}
+
 	if (last_color != syntax_highlighter_ini->highlight_html) {
 		zend_printf("</span>");
 	}
 	zend_printf("</code></pre>");
-
-	/* Discard parse errors thrown during tokenization */
-	zend_clear_exception();
 }
 
 ZEND_API void zend_strip(void)
