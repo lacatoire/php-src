@@ -367,7 +367,7 @@ static void _php_dns_free_res(struct __res_state *res) { /* {{{ */
 PHP_FUNCTION(dns_check_record)
 {
 	HEADER *hp;
-	querybuf answer = {0};
+	querybuf *answer;
 	char *hostname;
 	size_t hostname_len;
 	zend_string *rectype = NULL;
@@ -426,14 +426,18 @@ PHP_FUNCTION(dns_check_record)
 	res_init();
 #endif
 
-	i = php_dns_search(handle, hostname, C_IN, type, answer.qb2, sizeof answer);
+	/* too large for the stack */
+	answer = ecalloc(1, sizeof(querybuf));
+	i = php_dns_search(handle, hostname, C_IN, type, answer->qb2, sizeof(querybuf));
 	php_dns_free_handle(handle);
 
 	if (i < 0) {
+		efree(answer);
 		RETURN_FALSE;
 	}
-	hp = (HEADER *)&answer;
-	RETURN_BOOL(ntohs(hp->ancount) != 0);
+	hp = (HEADER *)answer;
+	RETVAL_BOOL(ntohs(hp->ancount) != 0);
+	efree(answer);
 }
 /* }}} */
 
@@ -831,7 +835,7 @@ PHP_FUNCTION(dns_get_record)
 	struct __res_state *handle = &state;
 #endif
 	HEADER *hp;
-	querybuf answer = {0};
+	querybuf *answer;
 	uint8_t *cp = NULL, *end = NULL;
 	int n, qd, an, ns = 0, ar = 0;
 	int type, first_query = 1, store_results = 1;
@@ -967,11 +971,14 @@ PHP_FUNCTION(dns_get_record)
 			res_init();
 #endif
 
-			n = php_dns_search(handle, hostname, C_IN, type_to_fetch, answer.qb2, sizeof answer);
+			/* too large for the stack */
+			answer = ecalloc(1, sizeof(querybuf));
+			n = php_dns_search(handle, hostname, C_IN, type_to_fetch, answer->qb2, sizeof(querybuf));
 
 			if (n < 0) {
 				dns_errno = php_dns_errno(handle);
 				php_dns_free_handle(handle);
+				efree(answer);
 				switch (dns_errno) {
 					case NO_DATA:
 					case HOST_NOT_FOUND:
@@ -992,9 +999,9 @@ PHP_FUNCTION(dns_get_record)
 				RETURN_FALSE;
 			}
 
-			cp = answer.qb2 + HFIXEDSZ;
-			end = answer.qb2 + n;
-			hp = (HEADER *)&answer;
+			cp = answer->qb2 + HFIXEDSZ;
+			end = answer->qb2 + n;
+			hp = (HEADER *)answer;
 			qd = ntohs(hp->qdcount);
 			an = ntohs(hp->ancount);
 			ns = ntohs(hp->nscount);
@@ -1007,6 +1014,7 @@ PHP_FUNCTION(dns_get_record)
 					php_error_docref(NULL, E_WARNING, "Unable to parse DNS data received");
 					zend_array_destroy(Z_ARR_P(return_value));
 					php_dns_free_handle(handle);
+					efree(answer);
 					RETURN_FALSE;
 				}
 				cp += n + QFIXEDSZ;
@@ -1016,7 +1024,7 @@ PHP_FUNCTION(dns_get_record)
 			while (an-- && cp && cp < end) {
 				zval retval;
 
-				cp = php_parserr(cp, end, &answer, type_to_fetch, store_results, raw, &retval);
+				cp = php_parserr(cp, end, answer, type_to_fetch, store_results, raw, &retval);
 				if (Z_TYPE(retval) != IS_UNDEF && store_results) {
 					add_next_index_zval(return_value, &retval);
 				}
@@ -1029,7 +1037,7 @@ PHP_FUNCTION(dns_get_record)
 				while (ns-- > 0 && cp && cp < end) {
 					zval retval;
 
-					cp = php_parserr(cp, end, &answer, DNS_T_ANY, authns != NULL, raw, &retval);
+					cp = php_parserr(cp, end, answer, DNS_T_ANY, authns != NULL, raw, &retval);
 					if (Z_TYPE(retval) != IS_UNDEF) {
 						add_next_index_zval(authns, &retval);
 					}
@@ -1041,13 +1049,14 @@ PHP_FUNCTION(dns_get_record)
 				while (ar-- > 0 && cp && cp < end) {
 					zval retval;
 
-					cp = php_parserr(cp, end, &answer, DNS_T_ANY, 1, raw, &retval);
+					cp = php_parserr(cp, end, answer, DNS_T_ANY, 1, raw, &retval);
 					if (Z_TYPE(retval) != IS_UNDEF) {
 						add_next_index_zval(addtl, &retval);
 					}
 				}
 			}
 			php_dns_free_handle(handle);
+			efree(answer);
 		}
 	}
 }
@@ -1061,7 +1070,7 @@ PHP_FUNCTION(dns_get_mx)
 	zval *mx_list, *weight_list = NULL;
 	int count, qdc;
 	u_short type, weight;
-	querybuf answer = {0};
+	querybuf *answer;
 	char buf[MAXHOSTNAMELEN] = {0};
 	HEADER *hp;
 	uint8_t *cp, *end, *rdend;
@@ -1108,17 +1117,21 @@ PHP_FUNCTION(dns_get_mx)
 	res_init();
 #endif
 
-	i = php_dns_search(handle, hostname, C_IN, DNS_T_MX, answer.qb2, sizeof(answer));
+	/* too large for the stack */
+	answer = ecalloc(1, sizeof(querybuf));
+	i = php_dns_search(handle, hostname, C_IN, DNS_T_MX, answer->qb2, sizeof(querybuf));
 	if (i < 0) {
 		php_dns_free_handle(handle);
+		efree(answer);
 		RETURN_FALSE;
 	}
-	hp = (HEADER *)&answer;
-	cp = answer.qb2 + HFIXEDSZ;
-	end = answer.qb2 + i;
+	hp = (HEADER *)answer;
+	cp = answer->qb2 + HFIXEDSZ;
+	end = answer->qb2 + i;
 	for (qdc = ntohs((unsigned short)hp->qdcount); qdc--; cp += i + QFIXEDSZ) {
 		if ((i = dn_skipname(cp, end)) < 0 ) {
 			php_dns_free_handle(handle);
+			efree(answer);
 			RETURN_FALSE;
 		}
 	}
@@ -1126,11 +1139,13 @@ PHP_FUNCTION(dns_get_mx)
 	while (--count >= 0 && cp < end) {
 		if ((i = dn_skipname(cp, end)) < 0 ) {
 			php_dns_free_handle(handle);
+			efree(answer);
 			RETURN_FALSE;
 		}
 		cp += i;
 		if (cp + 10 > end) {
 			php_dns_free_handle(handle);
+			efree(answer);
 			RETURN_FALSE;
 		}
 		GETSHORT(type, cp);
@@ -1143,11 +1158,13 @@ PHP_FUNCTION(dns_get_mx)
 		rdend = cp + i;
 		if (i < 2 || rdend > end) {
 			php_dns_free_handle(handle);
+			efree(answer);
 			RETURN_FALSE;
 		}
 		GETSHORT(weight, cp);
-		if ((i = dn_expand(answer.qb2, rdend, cp, buf, sizeof(buf)-1)) < 0) {
+		if ((i = dn_expand(answer->qb2, rdend, cp, buf, sizeof(buf)-1)) < 0) {
 			php_dns_free_handle(handle);
+			efree(answer);
 			RETURN_FALSE;
 		}
 		cp = rdend;
@@ -1157,6 +1174,7 @@ PHP_FUNCTION(dns_get_mx)
 		}
 	}
 	php_dns_free_handle(handle);
+	efree(answer);
 	RETURN_BOOL(zend_hash_num_elements(Z_ARRVAL_P(mx_list)) != 0);
 }
 /* }}} */
