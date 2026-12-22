@@ -819,7 +819,7 @@ static void zend_fiber_object_destroy(zend_object *object)
 
 	zval_ptr_dtor(&graceful_exit);
 
-	if (transfer.flags & ZEND_FIBER_TRANSFER_FLAG_ERROR) {
+	if ((transfer.flags & ZEND_FIBER_TRANSFER_FLAG_ERROR) && !(exception && zend_is_unwind_exit(exception))) {
 		EG(exception) = Z_OBJ(transfer.value);
 
 		if (!exception && EG(current_execute_data) && EG(current_execute_data)->func
@@ -833,8 +833,9 @@ static void zend_fiber_object_destroy(zend_object *object)
 			zend_exception_error(EG(exception), E_ERROR);
 		}
 	} else {
-		zval_ptr_dtor(&transfer.value);
+		/* Don't replace unwinding exception with different exception. */
 		EG(exception) = exception;
+		zval_ptr_dtor(&transfer.value);
 	}
 }
 
