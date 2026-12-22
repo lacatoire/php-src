@@ -1224,6 +1224,12 @@ PHP_FUNCTION(deflate_init)
 		RETURN_THROWS();
 	}
 
+	if (dict && encoding == PHP_ZLIB_ENCODING_GZIP) {
+		efree(dict);
+		zend_value_error("deflate_init(): \"dictionary\" option cannot be used with ZLIB_ENCODING_GZIP");
+		RETURN_THROWS();
+	}
+
 	object_init_ex(return_value, deflate_context_ce);
 	ctx = Z_DEFLATE_CONTEXT_P(return_value);
 

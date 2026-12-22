@@ -139,6 +139,10 @@ PHP 8.7 UPGRADE NOTES
     outside the bcrypt alphabet or has non-zero padding bits. Such strings
     could never be verified by password_verify().
 
+- Zlib:
+  . deflate_init() now throws a ValueError when the "dictionary" option is used
+    with ZLIB_ENCODING_GZIP. Previously, the dictionary was silently ignored.
+
 ========================================
 2. New Features
 ========================================
