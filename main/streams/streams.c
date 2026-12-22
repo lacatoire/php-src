@@ -1732,14 +1732,15 @@ PHPAPI zend_result _php_stream_copy_to_stream_ex(php_stream *src, php_stream *de
 			src->writepos == src->readpos) {
 		/* both php_stream instances are backed by a file descriptor, are not filtered and the
 		 * read buffer is empty: we can use copy_file_range() */
-		int src_fd, dest_fd, dest_open_flags = 0;
+		int src_fd, dest_fd, dest_fd_flags;
 
 		/* copy_file_range does not work with O_APPEND */
 		if (php_stream_cast(src, PHP_STREAM_AS_FD, (void*)&src_fd, 0) == SUCCESS &&
 				php_stream_cast(dest, PHP_STREAM_AS_FD, (void*)&dest_fd, 0) == SUCCESS &&
-				/* get dest open flags to check if the stream is open in append mode */
-				php_stream_parse_fopen_modes(dest->mode, &dest_open_flags) == SUCCESS &&
-				!(dest_open_flags & O_APPEND)) {
+				/* check the flags of the descriptor itself: it may be in append mode even if the
+				 * stream was opened without it, e.g. php://stdout redirected with >> */
+				(dest_fd_flags = fcntl(dest_fd, F_GETFL)) != -1 &&
+				!(dest_fd_flags & O_APPEND)) {
 
 			/* clamp to INT_MAX to avoid EOVERFLOW */
 			const size_t cfr_max = MIN(maxlen, (size_t)SSIZE_MAX);
