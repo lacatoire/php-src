@@ -1318,11 +1318,11 @@ PHP_FUNCTION(deflate_add)
 
 	switch (status) {
 		case Z_OK:
-			ZSTR_LEN(out) = (char *) ctx->Z.next_out - ZSTR_VAL(out);
+			out = zend_string_truncate(out, (char *) ctx->Z.next_out - ZSTR_VAL(out), 0);
 			ZSTR_VAL(out)[ZSTR_LEN(out)] = 0;
 			RETURN_STR(out);
 		case Z_STREAM_END:
-			ZSTR_LEN(out) = (char *) ctx->Z.next_out - ZSTR_VAL(out);
+			out = zend_string_truncate(out, (char *) ctx->Z.next_out - ZSTR_VAL(out), 0);
 			ZSTR_VAL(out)[ZSTR_LEN(out)] = 0;
 			deflateReset(&ctx->Z);
 			RETURN_STR(out);
