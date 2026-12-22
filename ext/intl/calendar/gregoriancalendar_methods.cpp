@@ -132,6 +132,12 @@ static void _php_intlgregcal_constructor_body(INTERNAL_FUNCTION_PARAMETERS, bool
 		RETURN_THROWS();
 	}
 
+	/* only now, as parsing the arguments can run user code */
+	if (hasThis()) {
+		INTL_G(use_exceptions) = true;
+		INTL_G(error_level) = 0;
+	}
+
 	// instantion of ICU object
 	Calendar_object *co = Z_INTL_CALENDAR_P(return_value);
 	std::unique_ptr<GregorianCalendar> gcal;
@@ -216,8 +222,6 @@ U_CFUNC PHP_METHOD(IntlGregorianCalendar, __construct)
 {
 	const bool old_use_exception = INTL_G(use_exceptions);
 	const zend_long old_error_level = INTL_G(error_level);
-	INTL_G(use_exceptions) = true;
-	INTL_G(error_level) = 0;
 
 	return_value = ZEND_THIS;
 	_php_intlgregcal_constructor_body(INTERNAL_FUNCTION_PARAM_PASSTHRU, /* is_constructor */ true);

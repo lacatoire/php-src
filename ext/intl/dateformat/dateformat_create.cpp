@@ -83,6 +83,12 @@ static zend_result datefmt_ctor(INTERNAL_FUNCTION_PARAMETERS)
 		Z_PARAM_STRING_OR_NULL(pattern_str, pattern_str_len)
 	ZEND_PARSE_PARAMETERS_END_EX(return FAILURE);
 
+	/* only now, as parsing the arguments can run user code */
+	if (hasThis()) {
+		INTL_G(use_exceptions) = true;
+		INTL_G(error_level) = 0;
+	}
+
 	DATE_FORMAT_METHOD_FETCH_OBJECT_NO_CHECK;
 
 	if (DATE_FORMAT_OBJECT(dfo) != NULL) {
@@ -199,7 +205,8 @@ error:
 		delete cal;
 	}
 
-	return U_FAILURE(intl_error_get_code(NULL)) ? FAILURE : SUCCESS;
+	/* not the global error, which user code can change */
+	return DATE_FORMAT_OBJECT(dfo) != NULL ? SUCCESS : FAILURE;
 }
 /* }}} */
 
@@ -219,8 +226,6 @@ U_CFUNC PHP_METHOD( IntlDateFormatter, __construct )
 {
 	const bool old_use_exception = INTL_G(use_exceptions);
 	const zend_long old_error_level = INTL_G(error_level);
-	INTL_G(use_exceptions) = true;
-	INTL_G(error_level) = 0;
 
 	/* return_value param is being changed, therefore we will always return
 	 * NULL here */

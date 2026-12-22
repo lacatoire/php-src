@@ -35,6 +35,12 @@ static int collator_ctor(INTERNAL_FUNCTION_PARAMETERS)
 		Z_PARAM_STRING(locale, locale_len)
 	ZEND_PARSE_PARAMETERS_END_EX(return FAILURE);
 
+	/* only now, as parsing the arguments can run user code */
+	if (hasThis()) {
+		INTL_G(use_exceptions) = true;
+		INTL_G(error_level) = 0;
+	}
+
 	INTL_CHECK_LOCALE_LEN_OR_FAILURE(locale_len);
 	COLLATOR_METHOD_FETCH_OBJECT;
 	if (co->ucoll) {
@@ -69,8 +75,6 @@ PHP_METHOD( Collator, __construct )
 {
 	const bool old_use_exception = INTL_G(use_exceptions);
 	const zend_long old_error_level = INTL_G(error_level);
-	INTL_G(use_exceptions) = true;
-	INTL_G(error_level) = 0;
 
 	return_value = ZEND_THIS;
 	if (collator_ctor(INTERNAL_FUNCTION_PARAM_PASSTHRU) == FAILURE) {

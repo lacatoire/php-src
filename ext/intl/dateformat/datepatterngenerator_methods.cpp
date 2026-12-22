@@ -44,6 +44,12 @@ static zend_result dtpg_ctor(INTERNAL_FUNCTION_PARAMETERS)
 		Z_PARAM_STRING_OR_NULL(locale_str, locale_len)
 	ZEND_PARSE_PARAMETERS_END_EX(return FAILURE);
 
+	/* only now, as parsing the arguments can run user code */
+	if (hasThis()) {
+		INTL_G(use_exceptions) = true;
+		INTL_G(error_level) = 0;
+	}
+
 	DTPATTERNGEN_METHOD_FETCH_OBJECT_NO_CHECK;
 
 	if (dtpgo->dtpg != NULL) {
@@ -88,8 +94,6 @@ U_CFUNC PHP_METHOD( IntlDatePatternGenerator, __construct )
 {
 	const bool old_use_exception = INTL_G(use_exceptions);
 	const zend_long old_error_level = INTL_G(error_level);
-	INTL_G(use_exceptions) = true;
-	INTL_G(error_level) = 0;
 
 	/* return_value param is being changed, therefore we will always return
 	 * NULL here */
