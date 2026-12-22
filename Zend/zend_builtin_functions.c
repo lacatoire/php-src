@@ -2028,6 +2028,10 @@ ZEND_API void zend_fetch_debug_backtrace(zval *return_value, int skip_last, int 
 			}
 			ZVAL_ARR(&tmp, stack_frame);
 			zend_hash_next_index_insert_new(Z_ARRVAL_P(return_value), &tmp);
+			frameno++;
+			if (limit != 0 && frameno >= limit) {
+				break;
+			}
 		}
 not_frameless_call:
 
