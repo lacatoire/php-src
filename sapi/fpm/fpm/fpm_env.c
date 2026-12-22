@@ -159,6 +159,9 @@ int fpm_env_init_child(struct fpm_worker_pool_s *wp) /* {{{ */
 		setenv("HOME", wp->home, 1);
 	}
 
+	/* TZ may have changed, localtime_r() does not read it again by itself */
+	tzset();
+
 	return 0;
 }
 /* }}} */
