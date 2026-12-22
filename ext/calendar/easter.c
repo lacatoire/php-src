@@ -127,6 +127,10 @@ static void _cal_easter(INTERNAL_FUNCTION_PARAMETERS, bool gm)
 		te.tm_min = 0;
 		te.tm_hour = 0;
 
+		if (method == CAL_EASTER_ALWAYS_JULIAN) {
+			easter += year / 100 - year / 400 - 2;	/* convert to the Gregorian calendar */
+		}
+
 		if (easter < 11) {
 			te.tm_mon = 2;			/* March */
 			te.tm_mday = easter+21;
