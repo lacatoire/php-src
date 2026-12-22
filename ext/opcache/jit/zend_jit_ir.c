@@ -17761,17 +17761,29 @@ static bool jit_frameless_icall2(zend_jit_ctx *jit, const zend_op *opline, uint3
 	ir_ref op1_ref = jit_ZVAL_ADDR(jit, op1_addr);
 	ir_ref op2_ref = jit_ZVAL_ADDR(jit, op2_addr);
 	jit_set_Z_TYPE_INFO(jit, res_addr, IS_NULL);
+	bool may_be_undef = (opline->op1_type == IS_CV && (op1_info & MAY_BE_UNDEF))
+		|| (opline->op2_type == IS_CV && (op2_info & MAY_BE_UNDEF));
+	bool free_on_exception = may_be_undef && ((opline->op1_type | opline->op2_type) & (IS_VAR|IS_TMP_VAR));
 	if (opline->op1_type == IS_CV && (op1_info & MAY_BE_UNDEF)) {
-		op1_ref = zend_jit_zval_check_undef(jit, op1_ref, opline->op1.var, opline, 1);
+		op1_ref = zend_jit_zval_check_undef(jit, op1_ref, opline->op1.var, opline, !free_on_exception);
 		op1_info &= ~MAY_BE_UNDEF;
 		op1_info |= MAY_BE_NULL;
 		op1_addr = ZEND_ADDR_REF_ZVAL(op1_ref);
 	}
 	if (opline->op2_type == IS_CV && (op2_info & MAY_BE_UNDEF)) {
-		op2_ref = zend_jit_zval_check_undef(jit, op2_ref, opline->op2.var, opline, 1);
+		op2_ref = zend_jit_zval_check_undef(jit, op2_ref, opline->op2.var, opline, !free_on_exception);
 		op2_info &= ~MAY_BE_UNDEF;
 		op2_info |= MAY_BE_NULL;
 		op2_addr = ZEND_ADDR_REF_ZVAL(op2_ref);
+	}
+	if (free_on_exception) {
+		/* The "undefined variable" warning may throw: free the other operands. */
+		ir_ref if_exception = ir_IF(ir_LOAD_A(jit_EG_exception(jit)));
+		ir_IF_TRUE_cold(if_exception);
+		jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, NULL);
+		jit_FREE_OP(jit, opline->op2_type, opline->op2, op2_info, NULL);
+		ir_IJMP(jit_STUB_ADDR(jit, jit_stub_exception_handler));
+		ir_IF_FALSE(if_exception);
 	}
 	if (op1_info & MAY_BE_REF) {
 		op1_ref = jit_ZVAL_DEREF_ref(jit, op1_ref);
@@ -17837,23 +17849,37 @@ static bool jit_frameless_icall3(zend_jit_ctx *jit, const zend_op *opline, uint3
 	ir_ref op2_ref = jit_ZVAL_ADDR(jit, op2_addr);
 	ir_ref op3_ref = jit_ZVAL_ADDR(jit, op3_addr);
 	jit_set_Z_TYPE_INFO(jit, res_addr, IS_NULL);
+	bool may_be_undef = (opline->op1_type == IS_CV && (op1_info & MAY_BE_UNDEF))
+		|| (opline->op2_type == IS_CV && (op2_info & MAY_BE_UNDEF))
+		|| (op_data_type == IS_CV && (op1_data_info & MAY_BE_UNDEF));
+	bool free_on_exception = may_be_undef && ((opline->op1_type | opline->op2_type | op_data_type) & (IS_VAR|IS_TMP_VAR));
 	if (opline->op1_type == IS_CV && (op1_info & MAY_BE_UNDEF)) {
-		op1_ref = zend_jit_zval_check_undef(jit, op1_ref, opline->op1.var, opline, 1);
+		op1_ref = zend_jit_zval_check_undef(jit, op1_ref, opline->op1.var, opline, !free_on_exception);
 		op1_info &= ~MAY_BE_UNDEF;
 		op1_info |= MAY_BE_NULL;
 		op1_addr = ZEND_ADDR_REF_ZVAL(op1_ref);
 	}
 	if (opline->op2_type == IS_CV && (op2_info & MAY_BE_UNDEF)) {
-		op2_ref = zend_jit_zval_check_undef(jit, op2_ref, opline->op2.var, opline, 1);
+		op2_ref = zend_jit_zval_check_undef(jit, op2_ref, opline->op2.var, opline, !free_on_exception);
 		op2_info &= ~MAY_BE_UNDEF;
 		op2_info |= MAY_BE_NULL;
 		op2_addr = ZEND_ADDR_REF_ZVAL(op2_ref);
 	}
 	if ((opline+1)->op1_type == IS_CV && (op1_data_info & MAY_BE_UNDEF)) {
-		op3_ref = zend_jit_zval_check_undef(jit, op3_ref, (opline+1)->op1.var, opline, 1);
+		op3_ref = zend_jit_zval_check_undef(jit, op3_ref, (opline+1)->op1.var, opline, !free_on_exception);
 		op1_data_info &= ~MAY_BE_UNDEF;
 		op1_data_info |= MAY_BE_NULL;
 		op3_addr = ZEND_ADDR_REF_ZVAL(op3_ref);
+	}
+	if (free_on_exception) {
+		/* The "undefined variable" warning may throw: free the other operands. */
+		ir_ref if_exception = ir_IF(ir_LOAD_A(jit_EG_exception(jit)));
+		ir_IF_TRUE_cold(if_exception);
+		jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, NULL);
+		jit_FREE_OP(jit, opline->op2_type, opline->op2, op2_info, NULL);
+		jit_FREE_OP(jit, op_data_type, (opline + 1)->op1, op1_data_info, NULL);
+		ir_IJMP(jit_STUB_ADDR(jit, jit_stub_exception_handler));
+		ir_IF_FALSE(if_exception);
 	}
 	if (op1_info & MAY_BE_REF) {
 		op1_ref = jit_ZVAL_DEREF_ref(jit, op1_ref);
