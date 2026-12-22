@@ -1286,7 +1286,7 @@ PHP_FUNCTION(deflate_add)
 			RETURN_THROWS();
 	}
 
-	if (in_len <= 0 && flush_type != Z_FINISH) {
+	if (in_len == 0 && flush_type == Z_NO_FLUSH) {
 		RETURN_EMPTY_STRING();
 	}
 
@@ -1318,6 +1318,7 @@ PHP_FUNCTION(deflate_add)
 
 	switch (status) {
 		case Z_OK:
+		case Z_BUF_ERROR: /* nothing to flush */
 			ZSTR_LEN(out) = (char *) ctx->Z.next_out - ZSTR_VAL(out);
 			ZSTR_VAL(out)[ZSTR_LEN(out)] = 0;
 			RETURN_STR(out);
