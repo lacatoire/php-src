@@ -819,6 +819,8 @@ static bool zlib_create_dictionary_string(HashTable *options, char **dict, size_
 					zend_string **strings = safe_emalloc(zend_hash_num_elements(dictionary), sizeof(zend_string *), 0);
 					zend_string **end, **ptr = strings - 1;
 
+					/* __toString() may change the array */
+					GC_TRY_ADDREF(dictionary);
 					ZEND_HASH_FOREACH_VAL(dictionary, cur) {
 						*++ptr = zval_get_string(cur);
 						ZEND_ASSERT(*ptr);
@@ -827,6 +829,7 @@ static bool zlib_create_dictionary_string(HashTable *options, char **dict, size_
 								zend_string_release(*ptr);
 							} while (--ptr >= strings);
 							efree(strings);
+							zend_array_release(dictionary);
 							if (!EG(exception)) {
 								zend_argument_value_error(2, "must not contain empty strings");
 							}
@@ -837,6 +840,7 @@ static bool zlib_create_dictionary_string(HashTable *options, char **dict, size_
 								zend_string_release(*ptr);
 							} while (--ptr >= strings);
 							efree(strings);
+							zend_array_release(dictionary);
 							zend_argument_value_error(2, "must not contain strings with null bytes");
 							return 0;
 						}
@@ -854,6 +858,7 @@ static bool zlib_create_dictionary_string(HashTable *options, char **dict, size_
 						zend_string_release_ex(*ptr, 0);
 					} while (++ptr != end);
 					efree(strings);
+					zend_array_release(dictionary);
 				}
 			} break;
 
