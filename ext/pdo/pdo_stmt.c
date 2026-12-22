@@ -478,17 +478,13 @@ PHP_METHOD(PDOStatement, execute)
 	}
 	if (stmt->methods->executer(stmt)) {
 		stmt->execute_incomplete = 0;
-		if (!stmt->executed) {
-			/* this is the first execute */
-
-			if (stmt->dbh->alloc_own_columns && !stmt->columns) {
-				/* for "big boy" drivers, we need to allocate memory to fetch
-				 * the results into, so lets do that now */
-				ret = pdo_stmt_describe_columns(stmt);
-			}
-
-			stmt->executed = 1;
+		if (stmt->dbh->alloc_own_columns && !stmt->columns) {
+			/* for "big boy" drivers, we need to allocate memory to fetch
+			 * the results into, so lets do that now */
+			ret = pdo_stmt_describe_columns(stmt);
 		}
+
+		stmt->executed = 1;
 
 		if (ret && !dispatch_param_event(stmt, PDO_PARAM_EVT_EXEC_POST)) {
 			PDO_HANDLE_STMT_ERR();
