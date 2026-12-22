@@ -596,6 +596,20 @@ BOOL WINAPI php_cli_win32_ctrl_handler(DWORD sig)
 #endif
 /*}}}*/
 
+/* Returns true if the code called exit() */
+static bool cli_eval_code(const char *code, const char *name) /* {{{ */
+{
+	zend_eval_string_ex(code, NULL, name, false);
+	if (!EG(exception)) {
+		return false;
+	}
+
+	bool exited = zend_is_unwind_exit(EG(exception));
+	zend_exception_error(EG(exception), E_ERROR);
+	return exited;
+}
+/* }}} */
+
 static int do_cli(int argc, char **argv) /* {{{ */
 {
 	int c;
@@ -981,6 +995,7 @@ do_repeat:
 				char *input;
 				size_t len, index = 0;
 				zval argn, argi;
+				bool exited = false;
 
 				if (!exec_run && script_file) {
 					zend_string_release_ex(file_handle.filename, 0);
@@ -990,9 +1005,9 @@ do_repeat:
 				cli_register_file_handles();
 
 				if (exec_begin) {
-					zend_eval_string_ex(exec_begin, NULL, "Command line begin code", 1);
+					exited = cli_eval_code(exec_begin, "Command line begin code");
 				}
-				while (EG(exit_status) == SUCCESS && (input = php_stream_gets(s_in_process, NULL, 0)) != NULL) {
+				while (!exited && EG(exit_status) == SUCCESS && (input = php_stream_gets(s_in_process, NULL, 0)) != NULL) {
 					len = strlen(input);
 					while (len > 0 && len-- && (input[len]=='\n' || input[len]=='\r')) {
 						input[len] = '\0';
@@ -1002,7 +1017,7 @@ do_repeat:
 					ZVAL_LONG(&argi, ++index);
 					zend_hash_str_update(&EG(symbol_table), "argi", sizeof("argi")-1, &argi);
 					if (exec_run) {
-						zend_eval_string_ex(exec_run, NULL, "Command line run code", 1);
+						exited = cli_eval_code(exec_run, "Command line run code");
 					} else {
 						if (script_file) {
 							if (cli_seek_file_begin(&file_handle, script_file) == FAILURE) {
@@ -1015,7 +1030,7 @@ do_repeat:
 					}
 					efree(input);
 				}
-				if (exec_end) {
+				if (exec_end && !exited) {
 					zend_eval_string_ex(exec_end, NULL, "Command line end code", 1);
 				}
 
