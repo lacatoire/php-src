@@ -91,6 +91,13 @@ zval *timezone_convert_to_datetimezone(const TimeZone *timeZone,
 			return nullptr;
 		}
 
+		object_init_ex(ret, php_date_get_timezone_ce());
+		if (php_date_timezone_initialize_from_id(Z_PHPTIMEZONE_P(ret), ZSTR_VAL(u8str))) {
+			zend_string_release_ex(u8str, false);
+			return ret;
+		}
+		zval_ptr_dtor(ret);
+
 		zval arg;
 		ZVAL_STR(&arg, u8str);
 		/* Instantiate the object and call the constructor */

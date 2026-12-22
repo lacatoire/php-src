@@ -582,6 +582,19 @@ PHPAPI timelib_tzinfo *get_timezone_info(void)
 	return tzi;
 }
 
+/* Unlike the DateTimeZone constructor, reads "CET" as an identifier and not as an abbreviation */
+PHPAPI bool php_date_timezone_initialize_from_id(php_timezone_obj *tzobj, const char *id)
+{
+	timelib_tzinfo *tzi = php_date_parse_tzfile(id, DATE_TIMEZONEDB);
+	if (!tzi) {
+		return false;
+	}
+	tzobj->initialized = true;
+	tzobj->type = TIMELIB_ZONETYPE_ID;
+	tzobj->tzi.tz = tzi;
+	return true;
+}
+
 static void update_property(zend_object *object, zend_string *key, zval *prop_val)
 {
 	if (ZSTR_LEN(key) > 0 && ZSTR_VAL(key)[0] == '\0') { // not public
