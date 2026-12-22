@@ -2196,6 +2196,7 @@ skip_frame:
 		 && ZEND_USER_CODE(prev->func->common.type)
 		 && prev->opline->opcode == ZEND_INCLUDE_OR_EVAL) {
 			fake_frame = 1;
+			include_filename = NULL;
 		} else {
 			fake_frame = 0;
 			include_filename = filename;
