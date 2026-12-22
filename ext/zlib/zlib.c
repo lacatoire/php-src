@@ -394,7 +394,7 @@ static zend_string *php_zlib_encode(const char *in_buf, size_t in_len, int encod
 	Z.zfree = php_zlib_free;
 
 	if (Z_OK == (status = deflateInit2(&Z, level, Z_DEFLATED, encoding, MAX_MEM_LEVEL, Z_DEFAULT_STRATEGY))) {
-		out = zend_string_falloc(PHP_ZLIB_BUFFER_SIZE_GUESS(in_len), 0, /* fallible */ true);
+		out = zend_string_falloc(deflateBound(&Z, in_len), 0, /* fallible */ true);
 		if (UNEXPECTED(!out)) {
 			deflateEnd(&Z);
 			return NULL;
