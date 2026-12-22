@@ -402,21 +402,19 @@ static zend_function *curl_get_constructor(zend_object *object) {
 	return NULL;
 }
 
-static zend_object *curl_clone_obj(zend_object *object) {
+static zend_result curl_clone_handle(zend_object *object, zend_object **clone_object) {
 	php_curl *ch;
 	CURL *cp;
 	zval *postfields;
-	zend_object *clone_object;
 	php_curl *clone_ch;
 
-	clone_object = curl_create_object(curl_ce);
-	clone_ch = curl_from_obj(clone_object);
+	*clone_object = curl_create_object(curl_ce);
+	clone_ch = curl_from_obj(*clone_object);
 
 	ch = curl_from_obj(object);
 	cp = curl_easy_duphandle(ch->cp);
 	if (!cp) {
-		zend_throw_exception(NULL, "Failed to clone CurlHandle", 0);
-		return &clone_ch->std;
+		return FAILURE;
 	}
 
 	init_curl_handle(clone_ch);
@@ -425,13 +423,20 @@ static zend_object *curl_clone_obj(zend_object *object) {
 
 	postfields = &ch->postfields;
 	if (Z_TYPE_P(postfields) != IS_UNDEF) {
-		if (build_mime_structure_from_hash(clone_ch, postfields) == FAILURE) {
-			zend_throw_exception(NULL, "Failed to clone CurlHandle", 0);
-			return &clone_ch->std;
-		}
+		return build_mime_structure_from_hash(clone_ch, postfields);
 	}
 
-	return &clone_ch->std;
+	return SUCCESS;
+}
+
+static zend_object *curl_clone_obj(zend_object *object) {
+	zend_object *clone_object;
+
+	if (curl_clone_handle(object, &clone_object) == FAILURE && !EG(exception)) {
+		zend_throw_exception(NULL, "Failed to clone CurlHandle", 0);
+	}
+
+	return clone_object;
 }
 
 static HashTable *curl_get_gc(zend_object *object, zval **table, int *n)
@@ -1591,12 +1596,15 @@ PHP_FUNCTION(curl_copy_handle)
 		Z_PARAM_OBJECT_OF_CLASS(zid, curl_ce)
 	ZEND_PARSE_PARAMETERS_END();
 
-	zend_object *new_object = Z_OBJ_P(zid)->handlers->clone_obj(Z_OBJ_P(zid));
+	zend_object *new_object;
+	zend_result result = curl_clone_handle(Z_OBJ_P(zid), &new_object);
 	if (EG(exception)) {
-		if (new_object != NULL) {
-			OBJ_RELEASE(new_object);
-		}
-		zend_clear_exception();
+		/* thrown by user code while the POST fields were copied */
+		OBJ_RELEASE(new_object);
+		RETURN_THROWS();
+	}
+	if (result == FAILURE) {
+		OBJ_RELEASE(new_object);
 		php_error_docref(NULL, E_WARNING, "Cannot duplicate cURL handle");
 		RETURN_FALSE;
 	}
