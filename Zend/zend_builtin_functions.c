@@ -2009,17 +2009,20 @@ ZEND_API void zend_fetch_debug_backtrace(zval *return_value, int skip_last, int 
 				zend_hash_real_init_mixed(args);
 				if (num_args >= 1) {
 					zval *arg = zend_get_zval_ptr(opline, opline->op1_type, &opline->op1, call);
+					ZVAL_DEREF(arg);
 					Z_TRY_ADDREF_P(arg);
 					zend_hash_next_index_insert_new(args, arg);
 				}
 				if (num_args >= 2) {
 					zval *arg = zend_get_zval_ptr(opline, opline->op2_type, &opline->op2, call);
+					ZVAL_DEREF(arg);
 					Z_TRY_ADDREF_P(arg);
 					zend_hash_next_index_insert_new(args, arg);
 				}
 				if (num_args >= 3) {
 					const zend_op *op_data = opline + 1;
 					zval *arg = zend_get_zval_ptr(op_data, op_data->op1_type, &op_data->op1, call);
+					ZVAL_DEREF(arg);
 					Z_TRY_ADDREF_P(arg);
 					zend_hash_next_index_insert_new(args, arg);
 				}
