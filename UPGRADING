@@ -85,6 +85,9 @@ PHP 8.7 UPGRADE NOTES
     a pattern, intl_get_error_code() now returns the ICU error code.
     Previously, it returned U_ZERO_ERROR. With intl.use_exceptions enabled,
     IntlException::getCode() now returns the same ICU error code.
+  . IntlDateFormatter::formatObject() and datefmt_format_object() now return
+    false and set an error when the pattern is not valid UTF-8. Previously, the
+    invalid bytes were replaced, and the pattern was cut at the first null byte.
 
 - PDO:
   . PDOStatement::bindColumn() now throws a ValueError when the column name is
