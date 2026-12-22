@@ -972,6 +972,10 @@ PHP_FUNCTION(dns_get_record)
 			if (n < 0) {
 				dns_errno = php_dns_errno(handle);
 				php_dns_free_handle(handle);
+				if (!store_results) {
+					/* only the additional query failed, keep the records already found */
+					continue;
+				}
 				switch (dns_errno) {
 					case NO_DATA:
 					case HOST_NOT_FOUND:
