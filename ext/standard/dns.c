@@ -858,7 +858,7 @@ PHP_FUNCTION(dns_get_record)
 	}
 
 	if (!raw) {
-		if ((type_param & ~PHP_DNS_ALL) && (type_param != PHP_DNS_ANY)) {
+		if ((type_param & ~(PHP_DNS_ALL | PHP_DNS_A6)) && (type_param != PHP_DNS_ANY)) {
 			zend_argument_value_error(2, "must be a DNS_* constant");
 			RETURN_THROWS();
 		}

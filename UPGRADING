@@ -210,6 +210,8 @@ PHP 8.7 UPGRADE NOTES
     EAGAIN on a non-blocking socket, as socket_recv() and socket_sendmsg() do.
 
 - Standard:
+  . DNS_ALL no longer includes DNS_A6, an obsolete type that some resolvers
+    refuse, which made dns_get_record() fail. DNS_A6 can still be passed.
   . stream_select() no longer fails once a watched descriptor exceeds
     FD_SETSIZE. The descriptor set now grows on demand on both POSIX (bitset)
     and Windows (winsock fd_set), so code watching many streams works without
