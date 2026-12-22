@@ -91,7 +91,7 @@ static void php_object_property_dump(zend_property_info *prop_info, zval *zv, ze
 		ZEND_PUTS("]=>\n");
 	}
 
-	if (Z_TYPE_P(zv) == IS_UNDEF) {
+	if (prop_info && Z_TYPE_P(zv) == IS_UNDEF) {
 		ZEND_ASSERT(ZEND_TYPE_IS_SET(prop_info->type));
 		zend_string *type_str = zend_type_to_string(prop_info->type);
 		php_printf("%*cuninitialized(%s)\n",
@@ -146,11 +146,15 @@ again:
 		case IS_DOUBLE:
 			php_printf_unchecked("%sfloat(%.*H)\n", COMMON, (int) PG(serialize_precision), Z_DVAL_P(struc));
 			break;
-		case IS_STRING:
-			php_printf("%sstring(%zd) \"", COMMON, Z_STRLEN_P(struc));
-			PHPWRITE(Z_STRVAL_P(struc), Z_STRLEN_P(struc));
+		case IS_STRING: {
+			/* an output callback may change the value between the writes */
+			zend_string *str = zend_string_copy(Z_STR_P(struc));
+			php_printf("%sstring(%zd) \"", COMMON, ZSTR_LEN(str));
+			PHPWRITE(ZSTR_VAL(str), ZSTR_LEN(str));
 			PUTS("\"\n");
+			zend_string_release(str);
 			break;
+		}
 		case IS_ARRAY:
 			myht = Z_ARRVAL_P(struc);
 			if (!(GC_FLAGS(myht) & GC_IMMUTABLE)) {
@@ -349,15 +353,21 @@ PHPAPI void php_debug_zval_dump(zval *struc, int level) /* {{{ */
 	case IS_DOUBLE:
 		php_printf_unchecked("float(%.*H)\n", (int) PG(serialize_precision), Z_DVAL_P(struc));
 		break;
-	case IS_STRING:
-		php_printf("string(%zd) \"", Z_STRLEN_P(struc));
-		PHPWRITE(Z_STRVAL_P(struc), Z_STRLEN_P(struc));
-		if (Z_REFCOUNTED_P(struc)) {
-			php_printf("\" refcount(%u)\n", Z_REFCOUNT_P(struc));
+	case IS_STRING: {
+		/* an output callback may change the value between the writes */
+		zend_string *str = Z_STR_P(struc);
+		uint32_t refcount = Z_REFCOUNTED_P(struc) ? GC_REFCOUNT(str) : 0;
+		zend_string_addref(str);
+		php_printf("string(%zd) \"", ZSTR_LEN(str));
+		PHPWRITE(ZSTR_VAL(str), ZSTR_LEN(str));
+		if (refcount) {
+			php_printf("\" refcount(%u)\n", refcount);
 		} else {
 			PUTS("\" interned\n");
 		}
+		zend_string_release(str);
 		break;
+	}
 	case IS_ARRAY:
 		myht = Z_ARRVAL_P(struc);
 		if (!(GC_FLAGS(myht) & GC_IMMUTABLE)) {
@@ -436,14 +446,19 @@ PHPAPI void php_debug_zval_dump(zval *struc, int level) /* {{{ */
 		php_printf("resource(" ZEND_LONG_FMT ") of type (%s) refcount(%u)\n", Z_RES_P(struc)->handle, type_name ? type_name : "Unknown", Z_REFCOUNT_P(struc));
 		break;
 	}
-	case IS_REFERENCE:
-		php_printf("reference refcount(%u) {\n", Z_REFCOUNT_P(struc));
-		php_debug_zval_dump(Z_REFVAL_P(struc), level + 2);
+	case IS_REFERENCE: {
+		/* an output callback may release the reference between the writes */
+		zend_reference *ref = Z_REF_P(struc);
+		uint32_t refcount = GC_ADDREF(ref) - 1;
+		php_printf("reference refcount(%u) {\n", refcount);
+		php_debug_zval_dump(&ref->val, level + 2);
 		if (level > 1) {
 			php_printf("%*c", level - 1, ' ');
 		}
 		PUTS("}\n");
+		GC_DTOR(ref);
 		break;
+	}
 	default:
 		PUTS("UNKNOWN:0\n");
 		break;
