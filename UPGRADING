@@ -85,6 +85,10 @@ PHP 8.7 UPGRADE NOTES
     a pattern, intl_get_error_code() now returns the ICU error code.
     Previously, it returned U_ZERO_ERROR. With intl.use_exceptions enabled,
     IntlException::getCode() now returns the same ICU error code.
+  . The offset of a DateTimeZone holding an abbreviation is now used. An
+    abbreviation that ICU does not know, such as "Z" or "CEST", is no longer
+    refused, and one that ICU reads as another time zone, such as "BST", now
+    keeps the offset of the DateTimeZone object.
 
 - PDO:
   . PDOStatement::bindColumn() now throws a ValueError when the column name is

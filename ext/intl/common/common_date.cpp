@@ -30,14 +30,25 @@ using icu::UnicodeString;
 
 #include "zend_portability.h"
 
+static TimeZone *timezone_from_offset(timelib_sll offset)
+{
+	char	id[] = "GMT+00:00:00";
+	int		seconds = abs((int)offset);
+	int32_t	id_len = slprintf(id, sizeof(id), "GMT%c%02d:%02d",
+		offset < 0 ? '-' : '+', seconds / 3600, seconds / 60 % 60);
+	if (seconds % 60 != 0) {
+		id_len += slprintf(id + id_len, sizeof(id) - id_len, ":%02d", seconds % 60);
+	}
+	return TimeZone::createTimeZone(UnicodeString(id, id_len, US_INV));
+}
+
 /* {{{ timezone_convert_datetimezone
  *      The timezone in DateTime and DateTimeZone is not unified. */
 TimeZone *timezone_convert_datetimezone(
 	int type, void *object, bool is_datetime,
 	intl_error *outside_error)
 {
-	char		*id = NULL,
-				offset_id[] = "GMT+00:00:00";
+	char		*id = NULL;
 	int32_t		id_len = 0;
 	char		*message;
 	TimeZone	*timeZone;
@@ -60,21 +71,30 @@ TimeZone *timezone_convert_datetimezone(
 				return NULL;
 			}
 
-			int seconds = abs((int)offset);
-			id = offset_id;
-			id_len = slprintf(id, sizeof(offset_id), "GMT%c%02d:%02d",
-				offset < 0 ? '-' : '+', seconds / 3600, seconds / 60 % 60);
-			if (seconds % 60 != 0) {
-				id_len += slprintf(id + id_len, sizeof(offset_id) - id_len, ":%02d", seconds % 60);
-			}
-			break;
+			return timezone_from_offset(offset);
 		}
-		case TIMELIB_ZONETYPE_ABBR:
-			id = is_datetime
-				? ((php_date_obj*)object)->time->tz_abbr
-				: ((php_timezone_obj*)object)->tzi.z.abbr;
-			id_len = strlen(id);
-			break;
+		case TIMELIB_ZONETYPE_ABBR: {
+			timelib_sll utc_offset;
+			int dst;
+			if (is_datetime) {
+				const timelib_time *time = ((php_date_obj*)object)->time;
+				id = time->tz_abbr;
+				utc_offset = time->z;
+				dst = time->dst;
+			} else {
+				const php_timezone_obj *tzobj = (php_timezone_obj*)object;
+				id = tzobj->tzi.z.abbr;
+				utc_offset = tzobj->tzi.z.utc_offset;
+				dst = tzobj->tzi.z.dst;
+			}
+			timeZone = TimeZone::createTimeZone(UnicodeString(id, -1, US_INV));
+			/* ICU does not know every abbreviation, and gives another meaning to some of them */
+			if (*timeZone == TimeZone::getUnknown() || timeZone->getRawOffset() != utc_offset * 1000) {
+				delete timeZone;
+				return timezone_from_offset(utc_offset + dst * 3600);
+			}
+			return timeZone;
+		}
 	}
 
 	UnicodeString s = UnicodeString(id, id_len, US_INV);
