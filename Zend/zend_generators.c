@@ -336,10 +336,15 @@ static void zend_generator_dtor_storage(zend_object *object) /* {{{ */
 					EG(current_execute_data)->opline = EG(exception_op);
 					EG(opline_before_exception) = old_opline_before_exception;
 				}
-				if (EG(exception)) {
-					zend_exception_set_previous(EG(exception), old_exception);
+				zend_object *new_exception = EG(exception);
+				if (new_exception && !zend_is_unwind_exit(old_exception)) {
+					zend_exception_set_previous(new_exception, old_exception);
 				} else {
 					EG(exception) = old_exception;
+					if (new_exception) {
+						/* Don't replace unwinding exception with different exception. */
+						OBJ_RELEASE(new_exception);
+					}
 				}
 			}
 
