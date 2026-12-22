@@ -104,6 +104,7 @@ typedef enum _zend_ffi_flags {
 	ZEND_FFI_FLAG_CONST      = (1 << 0),
 	ZEND_FFI_FLAG_OWNED      = (1 << 1),
 	ZEND_FFI_FLAG_PERSISTENT = (1 << 2),
+	ZEND_FFI_FLAG_DUMPED     = (1 << 3), /* element of a dump, dump_parent is set */
 } zend_ffi_flags;
 
 struct _zend_ffi_type {
@@ -193,6 +194,7 @@ typedef struct _zend_ffi_cdata {
 	zend_ffi_type         *type;
 	void                  *ptr;
 	void                  *ptr_holder;
+	struct _zend_ffi_cdata *dump_parent;
 	zend_ffi_flags         flags;
 } zend_ffi_cdata;
 
@@ -2044,6 +2046,31 @@ static zend_object_iterator *zend_ffi_cdata_get_iterator(zend_class_entry *ce, z
 }
 /* }}} */
 
+/* Remember which object an element was dumped from, to find the pointers that lead back to it */
+static void zend_ffi_set_dump_parent(zval *element, zend_ffi_cdata *parent) /* {{{ */
+{
+	if (Z_TYPE_P(element) == IS_OBJECT) {
+		zend_ffi_cdata *cdata = (zend_ffi_cdata*)Z_OBJ_P(element);
+
+		GC_ADDREF(&parent->std);
+		cdata->dump_parent = parent;
+		cdata->flags |= ZEND_FFI_FLAG_DUMPED;
+	}
+}
+/* }}} */
+
+static bool zend_ffi_is_being_dumped(const zend_ffi_cdata *cdata, const void *ptr, const zend_ffi_type *type) /* {{{ */
+{
+	while (cdata->ptr != ptr || ZEND_FFI_TYPE(cdata->type) != type) {
+		if (!(cdata->flags & ZEND_FFI_FLAG_DUMPED)) {
+			return false;
+		}
+		cdata = cdata->dump_parent;
+	}
+	return true;
+}
+/* }}} */
+
 static HashTable *zend_ffi_cdata_get_debug_info(zend_object *obj, int *is_temp) /* {{{ */
 {
 	zend_ffi_cdata *cdata = (zend_ffi_cdata*)obj;
@@ -2092,7 +2119,9 @@ static HashTable *zend_ffi_cdata_get_debug_info(zend_object *obj, int *is_temp) 
 				zend_hash_index_add_new(ht, 0, &tmp);
 				*is_temp = 1;
 				return ht;
-			} else if (ZEND_FFI_TYPE(type->pointer.type)->kind == ZEND_FFI_TYPE_VOID) {
+			} else if (ZEND_FFI_TYPE(type->pointer.type)->kind == ZEND_FFI_TYPE_VOID
+			 || zend_ffi_is_being_dumped(cdata, *(void**)ptr, ZEND_FFI_TYPE(type->pointer.type))) {
+				/* nothing to follow, or a cycle: show the address */
 				ZVAL_LONG(&tmp, (uintptr_t)*(void**)ptr);
 				ht = zend_new_array(1);
 				zend_hash_index_add_new(ht, 0, &tmp);
@@ -2100,6 +2129,7 @@ static HashTable *zend_ffi_cdata_get_debug_info(zend_object *obj, int *is_temp) 
 				return ht;
 			} else {
 				zend_ffi_cdata_to_zval(NULL, *(void**)ptr, ZEND_FFI_TYPE(type->pointer.type), BP_VAR_R, &tmp, ZEND_FFI_FLAG_CONST, 0, 0);
+				zend_ffi_set_dump_parent(&tmp, cdata);
 				ht = zend_new_array(1);
 				zend_hash_index_add_new(ht, 0, &tmp);
 				*is_temp = 1;
@@ -2113,6 +2143,7 @@ static HashTable *zend_ffi_cdata_get_debug_info(zend_object *obj, int *is_temp) 
 					if (!f->bits) {
 						void *f_ptr = (void*)(((char*)ptr) + f->offset);
 						zend_ffi_cdata_to_zval(NULL, f_ptr, ZEND_FFI_TYPE(f->type), BP_VAR_R, &tmp, ZEND_FFI_FLAG_CONST, 0, type->attr & ZEND_FFI_ATTR_UNION);
+						zend_ffi_set_dump_parent(&tmp, cdata);
 						zend_hash_add(ht, key, &tmp);
 					} else {
 						zend_ffi_bit_field_to_zval(ptr, f, &tmp);
@@ -2126,6 +2157,7 @@ static HashTable *zend_ffi_cdata_get_debug_info(zend_object *obj, int *is_temp) 
 			ht = zend_new_array(type->array.length);
 			for (n = 0; n < type->array.length; n++) {
 				zend_ffi_cdata_to_zval(NULL, ptr, ZEND_FFI_TYPE(type->array.type), BP_VAR_R, &tmp, ZEND_FFI_FLAG_CONST, 0, 0);
+				zend_ffi_set_dump_parent(&tmp, cdata);
 				zend_hash_index_add(ht, n, &tmp);
 				ptr = (void*)(((char*)ptr) + ZEND_FFI_TYPE(type->array.type)->size);
 			}
@@ -2403,6 +2435,9 @@ static void zend_ffi_tag_hash_persistent_dtor(zval *zv) /* {{{ */
 
 static void zend_ffi_cdata_dtor(zend_ffi_cdata *cdata) /* {{{ */
 {
+	if (cdata->flags & ZEND_FFI_FLAG_DUMPED) {
+		OBJ_RELEASE(&cdata->dump_parent->std);
+	}
 	zend_ffi_type_dtor(cdata->type);
 	if (cdata->flags & ZEND_FFI_FLAG_OWNED) {
 		if (cdata->ptr != (void*)&cdata->ptr_holder) {
