@@ -224,6 +224,8 @@ PHP_MINIT_FUNCTION(pcntl)
 
 PHP_MSHUTDOWN_FUNCTION(pcntl)
 {
+	zend_interrupt_function = orig_interrupt_function;
+
 	return SUCCESS;
 }
 
