@@ -1971,6 +1971,11 @@ void php_request_shutdown(void *dummy)
 	/* 6. Shutdown output layer (send the set HTTP headers, cleanup output handlers, etc.) */
 	zend_try {
 		php_output_deactivate();
+	} zend_catch {
+		/* the header callback ended with exit() or an exception, it will not run again */
+		zend_try {
+			php_output_deactivate();
+		} zend_end_try();
 	} zend_end_try();
 
 	/* 7. Free shutdown functions */
