@@ -184,6 +184,18 @@ static void php_enchant_dict_free(zend_object *object) /* {{{ */
 }
 /* }}} */
 
+static HashTable *php_enchant_dict_get_gc(zend_object *object, zval **table, int *n) /* {{{ */
+{
+	enchant_dict *dict = enchant_dict_from_obj(object);
+
+	/* zbroker is stale once the dictionary has been freed */
+	*table = &dict->zbroker;
+	*n = dict->pdict ? 1 : 0;
+
+	return zend_std_get_properties(object);
+}
+/* }}} */
+
 /* {{{ PHP_MINIT_FUNCTION */
 PHP_MINIT_FUNCTION(enchant)
 {
@@ -204,6 +216,7 @@ PHP_MINIT_FUNCTION(enchant)
 	memcpy(&enchant_dict_handlers, &std_object_handlers, sizeof(zend_object_handlers));
 	enchant_dict_handlers.offset = XtOffsetOf(enchant_dict, std);
 	enchant_dict_handlers.free_obj = php_enchant_dict_free;
+	enchant_dict_handlers.get_gc = php_enchant_dict_get_gc;
 	enchant_dict_handlers.clone_obj = NULL;
 	enchant_dict_handlers.compare = zend_objects_not_comparable;
 
