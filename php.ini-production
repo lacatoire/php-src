@@ -380,7 +380,8 @@ zend.exception_ignore_args = On
 
 ; Allows setting the maximum string length in an argument of a stringified stack trace
 ; to a value between 0 and 1000000.
-; This has no effect when zend.exception_ignore_args is enabled.
+; This has no effect on exceptions when zend.exception_ignore_args is enabled,
+; but debug_print_backtrace() still uses it.
 ; Default Value: 15
 ; Development Value: 15
 ; Production Value: 0
