@@ -1480,8 +1480,10 @@ PHP_METHOD(SoapServer, handle)
 		/* If new session or something weird happned */
 		if (soap_obj == NULL) {
 			if (UNEXPECTED(object_init_ex(&tmp_soap, service->soap_class.ce) != SUCCESS)) {
-				php_output_discard();
-				_soap_server_exception(service, function, ZEND_THIS);
+				if (!zend_is_unwind_exit(EG(exception))) {
+					php_output_discard();
+					_soap_server_exception(service, function, ZEND_THIS);
+				}
 				goto fail;
 			}
 
@@ -1491,8 +1493,10 @@ PHP_METHOD(SoapServer, handle)
 					service->soap_class.ce->constructor, Z_OBJ(tmp_soap), NULL,
 					service->soap_class.argc, service->soap_class.argv);
 				if (EG(exception)) {
-					php_output_discard();
-					_soap_server_exception(service, function, ZEND_THIS);
+					if (!zend_is_unwind_exit(EG(exception))) {
+						php_output_discard();
+						_soap_server_exception(service, function, ZEND_THIS);
+					}
 					zval_ptr_dtor(&tmp_soap);
 					goto fail;
 				}
@@ -1563,8 +1567,10 @@ PHP_METHOD(SoapServer, handle)
 					}
 					goto fail;
 				} else if (EG(exception)) {
-					php_output_discard();
-					_soap_server_exception(service, function, ZEND_THIS);
+					if (!zend_is_unwind_exit(EG(exception))) {
+						php_output_discard();
+						_soap_server_exception(service, function, ZEND_THIS);
+					}
 					if (service->type == SOAP_CLASS && soap_obj) {
 						if (service->soap_class.persistence != SOAP_PERSISTENCE_SESSION) {
 							zval_ptr_dtor(soap_obj);
@@ -1638,8 +1644,10 @@ PHP_METHOD(SoapServer, handle)
 	}
 
 	if (EG(exception)) {
-		php_output_discard();
-		_soap_server_exception(service, function, ZEND_THIS);
+		if (!zend_is_unwind_exit(EG(exception))) {
+			php_output_discard();
+			_soap_server_exception(service, function, ZEND_THIS);
+		}
 		if (service->type == SOAP_CLASS) {
 			if (soap_obj && service->soap_class.persistence != SOAP_PERSISTENCE_SESSION) {
 				zval_ptr_dtor(soap_obj);
