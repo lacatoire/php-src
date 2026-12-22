@@ -136,7 +136,19 @@ static void _cal_easter(INTERNAL_FUNCTION_PARAMETERS, bool gm)
 			te.tm_mon = 3;			/* April */
 			te.tm_mday = easter-10;
 		}
-	    result = mktime(&te);
+		int month = te.tm_mon, day = te.tm_mday;
+		result = mktime(&te);
+		if (te.tm_mday != day) {
+			/* Midnight does not exist that day (DST) and mktime() went back to the day before */
+			te.tm_isdst = -1;
+			te.tm_year = year-1900;
+			te.tm_mon = month;
+			te.tm_mday = day;
+			te.tm_hour = 1;
+			te.tm_min = 0;
+			te.tm_sec = 0;
+			result = mktime(&te);
+		}
 	} else {							/* return the days after March 21 */
 	    result = easter;
 	}
