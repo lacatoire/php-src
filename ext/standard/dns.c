@@ -591,7 +591,8 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 						// Invalid chunk length, truncate
 						n = dlen - (l1 + 1);
 					}
-					if (n) {
+					/* Keep an empty string, but not the length byte of a truncated one */
+					if (n || cp[l1] == 0) {
 						memcpy(ZSTR_VAL(tp) + l2 , cp + l1 + 1, n);
 						add_next_index_stringl(&entries, (char *) cp + l1 + 1, n);
 					}
