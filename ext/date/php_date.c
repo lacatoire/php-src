@@ -3366,6 +3366,7 @@ static bool php_date_modify(zval *object, char *modify, size_t modify_len) /* {{
 
 	/* Reset timezone to UTC if we detect a "@<ts>" modification */
 	if (
+		!tmp_time->have_date &&
 		tmp_time->y == 1970 && tmp_time->m == 1 && tmp_time->d == 1 &&
 		tmp_time->h == 0 && tmp_time->i == 0 && tmp_time->s == 0 && tmp_time->us == 0 &&
 		tmp_time->have_zone && tmp_time->zone_type == TIMELIB_ZONETYPE_OFFSET &&
