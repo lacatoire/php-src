@@ -146,6 +146,7 @@ PHPAPI zend_string *php_format_date_obj(const char *format, size_t format_len, c
 /* Mechanism to set new TZ database */
 PHPAPI void php_date_set_tzdb(timelib_tzdb *tzdb);
 PHPAPI timelib_tzinfo *get_timezone_info(void);
+PHPAPI bool php_date_timezone_initialize_from_id(php_timezone_obj *tzobj, const char *id);
 
 /* Grabbing CE's so that other exts can use the date objects too */
 PHPAPI zend_class_entry *php_date_get_date_ce(void);
