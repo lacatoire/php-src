@@ -609,8 +609,14 @@ static int readline_shell_run(void) /* {{{ */
 		zend_file_handle prepend_file;
 
 		zend_stream_init_filename(&prepend_file, PG(auto_prepend_file));
-		zend_execute_scripts(ZEND_REQUIRE, NULL, 1, &prepend_file);
+		zend_result result = zend_execute_scripts(ZEND_REQUIRE, NULL, 1, &prepend_file);
 		zend_destroy_file_handle(&prepend_file);
+		if (result == FAILURE) {
+			/* exit(), uncaught exception or parse error: do not open the shell */
+			efree(code);
+			zend_string_release_ex(prompt, 0);
+			return EG(exit_status);
+		}
 	}
 
 #ifndef PHP_WIN32
