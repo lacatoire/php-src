@@ -446,14 +446,19 @@ PHPAPI void php_debug_zval_dump(zval *struc, int level) /* {{{ */
 		php_printf("resource(" ZEND_LONG_FMT ") of type (%s) refcount(%u)\n", Z_RES_P(struc)->handle, type_name ? type_name : "Unknown", Z_REFCOUNT_P(struc));
 		break;
 	}
-	case IS_REFERENCE:
-		php_printf("reference refcount(%u) {\n", Z_REFCOUNT_P(struc));
-		php_debug_zval_dump(Z_REFVAL_P(struc), level + 2);
+	case IS_REFERENCE: {
+		/* an output callback may release the reference between the writes */
+		zend_reference *ref = Z_REF_P(struc);
+		uint32_t refcount = GC_ADDREF(ref) - 1;
+		php_printf("reference refcount(%u) {\n", refcount);
+		php_debug_zval_dump(&ref->val, level + 2);
 		if (level > 1) {
 			php_printf("%*c", level - 1, ' ');
 		}
 		PUTS("}\n");
+		GC_DTOR(ref);
 		break;
+	}
 	default:
 		PUTS("UNKNOWN:0\n");
 		break;
