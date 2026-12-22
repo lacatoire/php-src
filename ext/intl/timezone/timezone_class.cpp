@@ -152,6 +152,10 @@ TimeZone *timezone_process_timezone_argument(
 			php_timezone_obj *tz_obj = php_timezone_obj_from_obj(timezone_object);
 
 			return timezone_convert_datetimezone(tz_obj->type, tz_obj, false, outside_error);
+		} else if (ZEND_ARG_USES_STRICT_TYPES()) {
+			zend_argument_type_error(arg_num, "must be of type IntlTimeZone|DateTimeZone|string|null, %s given",
+				ZSTR_VAL(timezone_object->ce->name));
+			return nullptr;
 		} else {
 			zval tmp;
 			zend_result status = timezone_object->handlers->cast_object(timezone_object, &tmp, IS_STRING);
