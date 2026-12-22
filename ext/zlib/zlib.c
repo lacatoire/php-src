@@ -226,6 +226,7 @@ static zend_result php_zlib_output_handler_ex(php_zlib_context *ctx, php_output_
 
 		switch (deflate(&ctx->Z, flags)) {
 			case Z_OK:
+			case Z_BUF_ERROR: /* nothing to flush */
 				if (flags == Z_FINISH) {
 					deflateEnd(&ctx->Z);
 					return FAILURE;
