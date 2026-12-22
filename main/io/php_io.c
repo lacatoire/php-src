@@ -42,13 +42,14 @@ PHPAPI zend_result php_io_copy(php_io_fd *src, php_io_fd *dest, size_t maxlen, s
 
 zend_result php_io_generic_copy_fallback(int src_fd, int dest_fd, size_t maxlen, size_t *copied)
 {
-	char buf[PHP_IO_COPY_BUFSIZE];
+	/* too large for the stack */
+	char *buf = emalloc(PHP_IO_COPY_BUFSIZE);
 	size_t total_copied = 0;
 	size_t remaining = (maxlen == PHP_IO_COPY_ALL) ? SIZE_MAX : maxlen;
 	zend_result result = SUCCESS;
 
 	while (remaining > 0) {
-		size_t to_read = (remaining < sizeof(buf)) ? remaining : sizeof(buf);
+		size_t to_read = MIN(remaining, PHP_IO_COPY_BUFSIZE);
 		ssize_t bytes_read;
 		do {
 			bytes_read = read(src_fd, buf, to_read);
@@ -86,6 +87,7 @@ zend_result php_io_generic_copy_fallback(int src_fd, int dest_fd, size_t maxlen,
 		}
 	}
 
+	efree(buf);
 	*copied = total_copied;
 	return result;
 }
@@ -120,7 +122,8 @@ static int php_io_generic_wait_for_data(php_io_fd *fd)
 
 zend_result php_io_generic_copy(php_io_fd *src, php_io_fd *dest, size_t maxlen, size_t *copied)
 {
-	char buf[PHP_IO_COPY_BUFSIZE];
+	/* too large for the stack */
+	char *buf = emalloc(PHP_IO_COPY_BUFSIZE);
 	size_t total_copied = 0;
 	size_t remaining = (maxlen == PHP_IO_COPY_ALL) ? SIZE_MAX : maxlen;
 	zend_result result = SUCCESS;
@@ -135,7 +138,7 @@ zend_result php_io_generic_copy(php_io_fd *src, php_io_fd *dest, size_t maxlen, 
 			break;
 		}
 
-		size_t to_read = (remaining < sizeof(buf)) ? remaining : sizeof(buf);
+		size_t to_read = MIN(remaining, PHP_IO_COPY_BUFSIZE);
 		ssize_t bytes_read;
 		do {
 			bytes_read = read(src->fd, buf, to_read);
@@ -173,6 +176,7 @@ zend_result php_io_generic_copy(php_io_fd *src, php_io_fd *dest, size_t maxlen, 
 		}
 	}
 
+	efree(buf);
 	*copied = total_copied;
 	return result;
 }
