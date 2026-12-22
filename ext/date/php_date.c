@@ -4168,6 +4168,15 @@ static bool php_date_timezone_initialize_from_hash(zval **return_value, php_time
 	if (Z_TYPE_P(z_timezone) != IS_STRING) {
 		return false;
 	}
+	/* An identifier such as "CET" is also an abbreviation, which timezone_initialize() prefers */
+	if (Z_LVAL_P(z_timezone_type) == TIMELIB_ZONETYPE_ID && !zend_str_has_nul_byte(Z_STR_P(z_timezone))) {
+		timelib_tzinfo *tzi = php_date_parse_tzfile(Z_STRVAL_P(z_timezone), DATE_TIMEZONEDB);
+		if (tzi) {
+			timelib_time time = {.zone_type = TIMELIB_ZONETYPE_ID, .tz_info = tzi};
+			set_timezone_from_timelib_time(*tzobj, &time);
+			return true;
+		}
+	}
 	return timezone_initialize(*tzobj, Z_STRVAL_P(z_timezone), Z_STRLEN_P(z_timezone), NULL);
 } /* }}} */
 
