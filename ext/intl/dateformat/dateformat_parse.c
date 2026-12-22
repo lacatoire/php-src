@@ -25,6 +25,27 @@
 #include "dateformat_class.h"
 #include "dateformat_data.h"
 
+/* ICU combines a weekday parsed after the day with the week left in the calendar by a previous
+ * date. Clear that week, unless the text has no day and needs it. */
+static void clear_week_fields(IntlDateFormatter_object *dfo, UCalendar *calendar, const UChar *text, int32_t text_len, const int32_t *parse_pos)
+{
+	UErrorCode status = U_ZERO_ERROR;
+	int32_t pos = parse_pos ? *parse_pos : 0;
+	UCalendar *parsed = ucal_clone(calendar, &status);
+
+	if (U_FAILURE(status)) {
+		return;
+	}
+	ucal_clear(parsed);
+	udat_parseCalendar(DATE_FORMAT_OBJECT(dfo), parsed, text, text_len, &pos, &status);
+	if (U_SUCCESS(status) && ucal_isSet(parsed, UCAL_DATE)) {
+		ucal_clearField(calendar, UCAL_WEEK_OF_YEAR);
+		ucal_clearField(calendar, UCAL_WEEK_OF_MONTH);
+		ucal_clearField(calendar, UCAL_DAY_OF_WEEK_IN_MONTH);
+	}
+	ucal_close(parsed);
+}
+
 /* {{{
  * Internal function which calls the udat_parse
  * param int store_error acts like a boolean
@@ -50,6 +71,7 @@ static void internal_parse_to_timestamp(IntlDateFormatter_object *dfo, char* tex
 
 	if (UNEXPECTED(update_calendar)) {
 		UCalendar *parsed_calendar = (UCalendar *)udat_getCalendar(DATE_FORMAT_OBJECT(dfo));
+		clear_week_fields(dfo, parsed_calendar, text_utf16, text_utf16_len, parse_pos);
 		udat_parseCalendar(DATE_FORMAT_OBJECT(dfo), parsed_calendar, text_utf16, text_utf16_len, parse_pos, &INTL_DATA_ERROR_CODE(dfo));
 		if (parse_pos) {
 			*parse_pos = intl_convert_utf16_offset_to_utf8(text_utf16, text_utf16_len, *parse_pos);
@@ -115,6 +137,7 @@ static void internal_parse_to_localtime(IntlDateFormatter_object *dfo, char* tex
 	}
 
 	parsed_calendar = (UCalendar *)udat_getCalendar(DATE_FORMAT_OBJECT(dfo));
+	clear_week_fields(dfo, parsed_calendar, text_utf16, text_utf16_len, parse_pos);
 	udat_parseCalendar( DATE_FORMAT_OBJECT(dfo), parsed_calendar, text_utf16, text_utf16_len, parse_pos, &INTL_DATA_ERROR_CODE(dfo));
 	if (parse_pos) {
 		*parse_pos = intl_convert_utf16_offset_to_utf8(text_utf16, text_utf16_len, *parse_pos);
