@@ -60,6 +60,8 @@ ZEND_GET_MODULE(bz2)
 struct php_bz2_stream_data_t {
 	BZFILE *bz_file;
 	zend_resource *stream_res;
+	/* Only set for writing, to be able to release the compressor after a write error */
+	FILE *file;
 };
 
 /* {{{ BZip2 stream implementation */
@@ -128,7 +130,19 @@ static int php_bz2iop_close(php_stream *stream, int close_handle)
 	int ret = EOF;
 
 	if (close_handle) {
-		BZ2_bzclose(self->bz_file);
+		if (self->file) {
+			int bzerror;
+
+			BZ2_bzWriteClose(&bzerror, self->bz_file, 0, NULL, NULL);
+			if (bzerror != BZ_OK) {
+				/* libbz2 frees nothing while the error flag of the file is set */
+				clearerr(self->file);
+				BZ2_bzWriteClose(NULL, self->bz_file, 1, NULL, NULL);
+			}
+			fclose(self->file);
+		} else {
+			BZ2_bzclose(self->bz_file);
+		}
 	}
 
 	/* The inner stream may have been closed by the user, only its resource is held */
@@ -166,16 +180,40 @@ const php_stream_ops php_stream_bz2io_ops = {
 
 /* {{{ Bzip2 stream openers */
 
-/* bzlib closes the descriptor it is given, so it gets a duplicate */
-static BZFILE *php_bz2_bzdopen(php_socket_t fd, const char *mode)
+/* Same settings as BZ2_bzopen(), but the caller owns the FILE. Closes it on failure. */
+static BZFILE *php_bz2_write_open(FILE *file, const char *mode)
 {
+	int bzerror;
+	const char *digit = strpbrk(mode, "0123456789");
+	BZFILE *bz = BZ2_bzWriteOpen(&bzerror, file, digit ? MAX(*digit - '0', 1) : 9, 0, 30);
+
+	if (!bz) {
+		fclose(file);
+	}
+
+	return bz;
+}
+
+/* bzlib closes the descriptor it is given, so it gets a duplicate */
+static BZFILE *php_bz2_bzdopen(php_socket_t fd, const char *mode, FILE **file)
+{
+	BZFILE *bz = NULL;
 	int dup_fd = dup((int) fd);
+
+	*file = NULL;
 	if (dup_fd == -1) {
 		return NULL;
 	}
 
-	BZFILE *bz = BZ2_bzdopen(dup_fd, mode);
-	if (!bz) {
+	if (strchr(mode, 'w')) {
+		FILE *write_file = fdopen(dup_fd, "wb");
+
+		if (!write_file) {
+			close(dup_fd);
+		} else if ((bz = php_bz2_write_open(write_file, mode))) {
+			*file = write_file;
+		}
+	} else if (!(bz = BZ2_bzdopen(dup_fd, mode))) {
 		close(dup_fd);
 	}
 
@@ -190,6 +228,7 @@ PHP_BZ2_API php_stream *_php_stream_bz2open_from_BZFILE(BZFILE *bz,
 	self = emalloc(sizeof(*self));
 
 	self->stream_res = NULL;
+	self->file = NULL;
 	if (innerstream) {
 		self->stream_res = innerstream->res;
 		GC_ADDREF(innerstream->res);
@@ -209,6 +248,7 @@ PHP_BZ2_API php_stream *_php_stream_bz2open(php_stream_wrapper *wrapper,
 	php_stream *retstream = NULL, *stream = NULL;
 	char *path_copy = NULL;
 	BZFILE *bz_file = NULL;
+	FILE *file = NULL;
 
 	if (strncasecmp("compress.bzip2://", path, 17) == 0) {
 		path += 17;
@@ -231,7 +271,15 @@ PHP_BZ2_API php_stream *_php_stream_bz2open(php_stream_wrapper *wrapper,
 	}
 
 	/* try and open it directly first */
-	bz_file = BZ2_bzopen(path_copy, mode);
+	if (strchr(mode, 'w')) {
+		FILE *write_file = VCWD_FOPEN(path_copy, "wb");
+
+		if (write_file && (bz_file = php_bz2_write_open(write_file, mode))) {
+			file = write_file;
+		}
+	} else {
+		bz_file = BZ2_bzopen(path_copy, mode);
+	}
 
 	if (opened_path && bz_file) {
 		*opened_path = zend_string_init(path_copy, strlen(path_copy), 0);
@@ -248,7 +296,7 @@ PHP_BZ2_API php_stream *_php_stream_bz2open(php_stream_wrapper *wrapper,
 		if (stream) {
 			php_socket_t fd;
 			if (SUCCESS == php_stream_cast(stream, PHP_STREAM_AS_FD, (void **) &fd, REPORT_ERRORS)) {
-				bz_file = php_bz2_bzdopen(fd, mode);
+				bz_file = php_bz2_bzdopen(fd, mode, &file);
 			}
 		}
 
@@ -263,6 +311,7 @@ PHP_BZ2_API php_stream *_php_stream_bz2open(php_stream_wrapper *wrapper,
 	if (bz_file) {
 		retstream = _php_stream_bz2open_from_BZFILE(bz_file, mode, stream STREAMS_REL_CC);
 		if (retstream) {
+			((struct php_bz2_stream_data_t *) retstream->abstract)->file = file;
 			return retstream;
 		}
 
@@ -424,12 +473,15 @@ PHP_FUNCTION(bzopen)
 			RETURN_FALSE;
 		}
 
-		bz = php_bz2_bzdopen(fd, mode);
+		FILE *file;
+
+		bz = php_bz2_bzdopen(fd, mode, &file);
 		if (!bz) {
 			RETURN_FALSE;
 		}
 
 		stream = php_stream_bz2open_from_BZFILE(bz, mode, stream);
+		((struct php_bz2_stream_data_t *) stream->abstract)->file = file;
 	} else {
 		zend_argument_type_error(1, "must be of type string or file-resource, %s given", zend_zval_value_name(file));
 		RETURN_THROWS();
