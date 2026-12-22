@@ -59,6 +59,9 @@ static void internal_parse_to_timestamp(IntlDateFormatter_object *dfo, char* tex
 		}
 		INTL_METHOD_CHECK_STATUS( dfo, "Calendar parsing failed" );
 		timestamp = ucal_getMillis( parsed_calendar, &INTL_DATA_ERROR_CODE(dfo));
+		/* Drop the zone and DST offsets set by the text, they would take
+		 * precedence over the time zone of the next text. */
+		ucal_setMillis(parsed_calendar, timestamp, &INTL_DATA_ERROR_CODE(dfo));
 	} else {
 		timestamp = udat_parse(DATE_FORMAT_OBJECT(dfo), text_utf16, text_utf16_len, parse_pos, &INTL_DATA_ERROR_CODE(dfo));
 		if (parse_pos) {
