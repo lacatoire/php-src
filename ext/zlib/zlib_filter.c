@@ -360,9 +360,8 @@ static php_stream_filter *php_zlib_filter_create(const char *filtername, zval *f
 			switch (Z_TYPE_P(filterparams)) {
 				case IS_ARRAY:
 				case IS_OBJECT: {
-					HashTable *ht = HASH_OF(filterparams);
-
-					if ((tmpzval = zend_hash_str_find_ind(ht, "memory", sizeof("memory") -1))) {
+					/* An error handler may replace the property table: get it again for each option */
+					if ((tmpzval = zend_hash_str_find_ind(HASH_OF(filterparams), "memory", sizeof("memory") -1))) {
 						/* Memory Level (1 - 9) */
 						tmp = zval_get_long(tmpzval);
 						if (tmp < 1 || tmp > MAX_MEM_LEVEL) {
@@ -372,7 +371,7 @@ static php_stream_filter *php_zlib_filter_create(const char *filtername, zval *f
 						}
 					}
 
-					if ((tmpzval = zend_hash_str_find_ind(ht, "window", sizeof("window") - 1))) {
+					if ((tmpzval = zend_hash_str_find_ind(HASH_OF(filterparams), "window", sizeof("window") - 1))) {
 						/* log-2 base of history window (9 - 15) */
 						tmp = zval_get_long(tmpzval);
 						if (tmp < -MAX_WBITS || tmp > MAX_WBITS + 16) {
@@ -382,7 +381,7 @@ static php_stream_filter *php_zlib_filter_create(const char *filtername, zval *f
 						}
 					}
 
-					if ((tmpzval = zend_hash_str_find_ind(ht, "level", sizeof("level") - 1))) {
+					if ((tmpzval = zend_hash_str_find_ind(HASH_OF(filterparams), "level", sizeof("level") - 1))) {
 						tmp = zval_get_long(tmpzval);
 
 						/* Pseudo pass through to catch level validating code */
