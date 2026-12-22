@@ -106,6 +106,14 @@ PHPAPI void *php_load_shlib(const char *path, char **errp)
 }
 /* }}} */
 
+static void php_unregister_failed_module(const zend_module_entry *module)
+{
+	zend_string *lcname = zend_string_alloc(strlen(module->name), false);
+	zend_str_tolower_copy(ZSTR_VAL(lcname), module->name, ZSTR_LEN(lcname));
+	zend_hash_del(&module_registry, lcname);
+	zend_string_release(lcname);
+}
+
 /* {{{ php_load_extension */
 PHPAPI int php_load_extension(const char *filename, int type, int start_now)
 {
@@ -239,6 +247,7 @@ PHPAPI int php_load_extension(const char *filename, int type, int start_now)
 	module_entry->handle = handle;
 
 	if ((type == MODULE_TEMPORARY || start_now) && zend_startup_module_ex(module_entry) == FAILURE) {
+		php_unregister_failed_module(module_entry);
 		DL_UNLOAD(handle);
 		return FAILURE;
 	}
@@ -246,6 +255,7 @@ PHPAPI int php_load_extension(const char *filename, int type, int start_now)
 	if ((type == MODULE_TEMPORARY || start_now) && module_entry->request_startup_func) {
 		if (module_entry->request_startup_func(type, module_entry->module_number) == FAILURE) {
 			php_error_docref(NULL, error_type, "Unable to initialize module '%s'", module_entry->name);
+			php_unregister_failed_module(module_entry);
 			DL_UNLOAD(handle);
 			return FAILURE;
 		}

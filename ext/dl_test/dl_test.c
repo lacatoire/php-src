@@ -179,6 +179,10 @@ PHP_RINIT_FUNCTION(dl_test)
 		fprintf(stderr, "DL TEST RINIT\n");
 	}
 
+	if (getenv("PHP_DL_TEST_FAIL_REQUEST_STARTUP")) {
+		return FAILURE;
+	}
+
 	return SUCCESS;
 }
 /* }}} */
