@@ -234,10 +234,12 @@ PHPAPI void php_output_handler_free(php_output_handler **handler);
 
 PHPAPI bool php_output_handler_conflict(const char *handler_new, size_t handler_new_len, const char *handler_set, size_t handler_set_len);
 PHPAPI zend_result php_output_handler_conflict_register(const char *handler_name, size_t handler_name_len, php_output_handler_conflict_check_t check_func);
+PHPAPI void php_output_handler_conflict_unregister(const char *handler_name, size_t handler_name_len);
 PHPAPI zend_result php_output_handler_reverse_conflict_register(const char *handler_name, size_t handler_name_len, php_output_handler_conflict_check_t check_func);
 
 PHPAPI php_output_handler_alias_ctor_t php_output_handler_alias(const char *handler_name, size_t handler_name_len);
 PHPAPI zend_result php_output_handler_alias_register(const char *handler_name, size_t handler_name_len, php_output_handler_alias_ctor_t func);
+PHPAPI void php_output_handler_alias_unregister(const char *handler_name, size_t handler_name_len);
 
 END_EXTERN_C()
 

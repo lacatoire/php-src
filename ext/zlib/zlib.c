@@ -1400,6 +1400,9 @@ static PHP_MINIT_FUNCTION(zlib)
 /* {{{ PHP_MSHUTDOWN_FUNCTION */
 static PHP_MSHUTDOWN_FUNCTION(zlib)
 {
+	php_output_handler_alias_unregister(ZEND_STRL("ob_gzhandler"));
+	php_output_handler_conflict_unregister(ZEND_STRL("ob_gzhandler"));
+	php_output_handler_conflict_unregister(ZEND_STRL(PHP_ZLIB_OUTPUT_HANDLER_NAME));
 	php_unregister_url_stream_wrapper("zlib");
 	php_stream_filter_unregister_factory("zlib.*");
 

@@ -618,6 +618,12 @@ PHPAPI zend_result php_output_handler_conflict_register(const char *name, size_t
 }
 /* }}} */
 
+/* Remove a conflict checking function on MSHUTDOWN */
+PHPAPI void php_output_handler_conflict_unregister(const char *name, size_t name_len)
+{
+	zend_hash_str_del(&php_output_handler_conflicts, name, name_len);
+}
+
 /* {{{ SUCCESS|FAILURE php_output_handler_reverse_conflict_register(zval *name, php_output_handler_conflict_check_t check_func)
  * Register a reverse conflict checking function on MINIT */
 PHPAPI zend_result php_output_handler_reverse_conflict_register(const char *name, size_t name_len, php_output_handler_conflict_check_t check_func)
@@ -671,6 +677,12 @@ PHPAPI zend_result php_output_handler_alias_register(const char *name, size_t na
 	return SUCCESS;
 }
 /* }}} */
+
+/* Remove an output handler alias on MSHUTDOWN */
+PHPAPI void php_output_handler_alias_unregister(const char *name, size_t name_len)
+{
+	zend_hash_str_del(&php_output_handler_aliases, name, name_len);
+}
 
 /* {{{ SUCCESS|FAILURE php_output_handler_hook(php_output_handler_hook_t type, void *arg)
  * Output handler hook for output handler functions to check/modify the current handlers abilities */
