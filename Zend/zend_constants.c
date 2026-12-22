@@ -540,9 +540,9 @@ ZEND_API zend_constant *zend_register_constant(zend_constant *c)
 
 	if (zend_string_equals(name, ZSTR_CHAR('_')) || zend_string_ends_with_literal(name, "\\_")) {
 		zend_error(E_DEPRECATED, "Calling a constant \"_\" is deprecated since 8.6");
-	} else if (zend_string_equals_literal_ci(name, "let") || zend_string_ends_with_literal(name, "\\let")) {
+	} else if (zend_string_equals_literal_ci(name, "let") || zend_string_ends_with_literal_ci(name, "\\let")) {
 		zend_error(E_DEPRECATED, "Calling a constant \"let\" is deprecated since 8.6");
-	} else if (zend_string_equals_literal_ci(name, "is") || zend_string_ends_with_literal(name, "\\is")) {
+	} else if (zend_string_equals_literal_ci(name, "is") || zend_string_ends_with_literal_ci(name, "\\is")) {
 		zend_error(E_DEPRECATED, "Calling a constant \"is\" is deprecated since 8.6");
 	}
 

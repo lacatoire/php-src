@@ -13,6 +13,8 @@ namespace {
     define('let', 'x');
 
     define('foo\\let', 'x');
+
+    define('bar\\LET', 'x');
 }
 
 ?>
@@ -24,5 +26,7 @@ Deprecated: Calling a constant "let" is deprecated since 8.6 in %s on line %d
 Deprecated: Calling a constant "let" is deprecated since 8.6 in %s on line %d
 
 Warning: Constant let already defined, this will be an error in PHP 9 in %s on line %d
+
+Deprecated: Calling a constant "let" is deprecated since 8.6 in %s on line %d
 
 Deprecated: Calling a constant "let" is deprecated since 8.6 in %s on line %d

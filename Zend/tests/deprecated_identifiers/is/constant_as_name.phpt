@@ -13,6 +13,8 @@ namespace {
     define('is', 'x');
 
     define('foo\\is', 'x');
+
+    define('bar\\IS', 'x');
 }
 
 ?>
@@ -24,5 +26,7 @@ Deprecated: Calling a constant "is" is deprecated since 8.6 in %s on line %d
 Deprecated: Calling a constant "is" is deprecated since 8.6 in %s on line %d
 
 Warning: Constant is already defined, this will be an error in PHP 9 in %s on line %d
+
+Deprecated: Calling a constant "is" is deprecated since 8.6 in %s on line %d
 
 Deprecated: Calling a constant "is" is deprecated since 8.6 in %s on line %d
