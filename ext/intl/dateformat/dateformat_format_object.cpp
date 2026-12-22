@@ -104,6 +104,7 @@ U_CFUNC PHP_FUNCTION(datefmt_format_object)
 		uint32_t idx = 0;
 		zval *z;
 		ZEND_HASH_FOREACH_VAL(ht, z) {
+			ZVAL_DEREF(z);
 			if (!valid_format(z)) {
 				if (idx == 0) {
 					intl_error_set(NULL, U_ILLEGAL_ARGUMENT_ERROR,
