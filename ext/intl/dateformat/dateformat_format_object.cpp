@@ -215,8 +215,8 @@ U_CFUNC PHP_FUNCTION(datefmt_format_object)
 		df = DateFormat::createDateTimeInstance(dateStyle, timeStyle,
 				locale);
 
-		if (df == NULL) { /* according to ICU sources, this should never happen */
-			intl_error_set(NULL, status,
+		if (df == NULL) { /* ICU does not say why, usually an unknown numbering system */
+			intl_error_set(NULL, U_UNSUPPORTED_ERROR,
 					"datefmt_format_object: could not create DateFormat",
 					0);
 			RETVAL_FALSE;
