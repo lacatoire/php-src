@@ -939,6 +939,7 @@ static PHP_RSHUTDOWN_FUNCTION(tidy)
 
 static PHP_MSHUTDOWN_FUNCTION(tidy)
 {
+	php_output_handler_alias_unregister(ZEND_STRL("ob_tidyhandler"));
 	UNREGISTER_INI_ENTRIES();
 	return SUCCESS;
 }

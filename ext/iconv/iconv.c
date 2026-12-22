@@ -234,6 +234,8 @@ PHP_MINIT_FUNCTION(miconv)
 /* {{{ PHP_MSHUTDOWN_FUNCTION */
 PHP_MSHUTDOWN_FUNCTION(miconv)
 {
+	php_output_handler_alias_unregister(ZEND_STRL("ob_iconv_handler"));
+	php_output_handler_conflict_unregister(ZEND_STRL("ob_iconv_handler"));
 	php_iconv_stream_filter_unregister_factory();
 	UNREGISTER_INI_ENTRIES();
 	return SUCCESS;
