@@ -64,7 +64,9 @@ static int numfmt_ctor(INTERNAL_FUNCTION_PARAMETERS, zend_error_handling *error_
 		locale = (char *)intl_locale_get_default();
 	}
 
-	if (strlen(uloc_getISO3Language(locale)) == 0) {
+	/* the root locale has no language */
+	UErrorCode status = U_ZERO_ERROR;
+	if (uloc_getLanguage(locale, NULL, 0, &status) != 0 && strlen(uloc_getISO3Language(locale)) == 0) {
 		zend_argument_value_error(1, "\"%s\" is invalid", locale);
 		return FAILURE;
 	}
