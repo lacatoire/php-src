@@ -37,8 +37,6 @@ U_CFUNC PHP_FUNCTION( datefmt_get_datetype )
 	/* Fetch the object. */
 	DATE_FORMAT_METHOD_FETCH_OBJECT;
 
-	INTL_METHOD_CHECK_STATUS(dfo, "Error getting formatter datetype." );
-
 	RETURN_LONG(dfo->date_type );
 }
 /* }}} */
@@ -56,8 +54,6 @@ U_CFUNC PHP_FUNCTION( datefmt_get_timetype )
 
 	/* Fetch the object. */
 	DATE_FORMAT_METHOD_FETCH_OBJECT;
-
-	INTL_METHOD_CHECK_STATUS(dfo, "Error getting formatter timetype." );
 
 	RETURN_LONG(dfo->time_type );
 }
