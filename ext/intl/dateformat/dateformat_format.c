@@ -126,6 +126,11 @@ static UDate internal_get_timestamp(IntlDateFormatter_object *dfo,
 		return 0;
 	}
 
+	/* fields left by a previous call which ucal_setDateTime() does not set */
+	ucal_clearField(pcal, UCAL_MILLISECOND);
+	ucal_clearField(pcal, UCAL_ZONE_OFFSET);
+	ucal_clearField(pcal, UCAL_DST_OFFSET);
+
 	/* set the incoming values for the calendar */
 	ucal_setDateTime(pcal, year, month, mday, hour, minute, second, &INTL_DATA_ERROR_CODE(dfo));
 	/* actually, ucal_setDateTime cannot fail */
