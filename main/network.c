@@ -1369,7 +1369,8 @@ static struct hostent * gethostname_re (const char *host,struct hostent *hostbuf
 		*tmphstbuf = (char *)realloc (*tmphstbuf,*hstbuflen);
 	}
 
-	if (res != 0) {
+	if (res != 0 || !hp) {
+		h_errno = herr;
 		return NULL;
 	}
 
@@ -1393,6 +1394,9 @@ static struct hostent * gethostname_re (const char *host,struct hostent *hostbuf
 		/* Enlarge the buffer. */
 		*hstbuflen *= 2;
 		*tmphstbuf = (char *)realloc (*tmphstbuf,*hstbuflen);
+	}
+	if (!hp) {
+		h_errno = herr;
 	}
 	return hp;
 }
