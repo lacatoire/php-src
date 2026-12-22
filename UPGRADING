@@ -217,6 +217,11 @@ PHP 8.7 UPGRADE NOTES
     64 pipe or file handles no longer crashes; it fails with a warning, as that
     path remains bounded by WaitForMultipleObjects().
 
+- Zlib:
+  . deflate_add() with an empty $data now flushes the pending data as asked by
+    $flush_mode. Previously, only ZLIB_FINISH was honored. On a new context,
+    deflate_add($context, "") returns an empty block instead of "".
+
 ========================================
 6. New Functions
 ========================================
