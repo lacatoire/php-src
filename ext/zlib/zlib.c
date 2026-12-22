@@ -224,8 +224,19 @@ static zend_result php_zlib_output_handler_ex(php_zlib_context *ctx, php_output_
 			flags = Z_FULL_FLUSH;
 		}
 
-		switch (deflate(&ctx->Z, flags)) {
+		int status;
+		while ((status = deflate(&ctx->Z, flags)) == Z_OK && ctx->Z.avail_out == 0) {
+			/* more output is pending */
+			size_t used = output_context->out.size;
+			output_context->out.size *= 2;
+			output_context->out.data = erealloc(output_context->out.data, output_context->out.size);
+			ctx->Z.avail_out = output_context->out.size - used;
+			ctx->Z.next_out = (Bytef *) output_context->out.data + used;
+		}
+
+		switch (status) {
 			case Z_OK:
+			case Z_BUF_ERROR: /* nothing left to write */
 				if (flags == Z_FINISH) {
 					deflateEnd(&ctx->Z);
 					return FAILURE;
