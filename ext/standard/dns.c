@@ -471,8 +471,8 @@ static uint8_t *php_parserr(uint8_t *cp, uint8_t *end, querybuf *answer, int typ
 	GETSHORT(dlen, cp);
 	CHECKCP(dlen);
 	if (dlen == 0) {
-		/* No data in the response - nothing to do */
-		return NULL;
+		/* No data in this record - skip it */
+		return cp;
 	}
 	if (type_to_fetch != DNS_T_ANY && type != type_to_fetch) {
 		cp += dlen;
