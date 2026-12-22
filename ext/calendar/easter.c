@@ -102,8 +102,8 @@ static void _cal_easter(INTERNAL_FUNCTION_PARAMETERS, bool gm)
 			dom += 7;
 		}
 
-		solar = (year-1600)/100 - (year-1600)/400;		/* the solar and lunar corrections */
-		lunar = (((year-1400) / 100) * 8) / 25;
+		solar = year/100 - year/400 - 12;			/* the solar and lunar corrections */
+		lunar = ((year/100) * 8 + 13) / 25 - 5;
 
 		pfm = (3 - (11*golden) + solar - lunar) % 30;		/* uncorrected date of the Paschal full moon */
 		if (pfm < 0) {
