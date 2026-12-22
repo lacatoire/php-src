@@ -4159,7 +4159,8 @@ static zend_result zend_compile_func_defined(znode *result, zend_ast_list *args)
 	}
 
 	name = zval_get_string(zend_ast_get_zval(args->child[0]));
-	if (zend_memrchr(ZSTR_VAL(name), '\\', ZSTR_LEN(name)) || zend_memrchr(ZSTR_VAL(name), ':', ZSTR_LEN(name))) {
+	if (zend_memrchr(ZSTR_VAL(name), '\\', ZSTR_LEN(name)) || zend_memrchr(ZSTR_VAL(name), ':', ZSTR_LEN(name))
+	 || zend_string_equals_literal(name, "__COMPILER_HALT_OFFSET__")) {
 		zend_string_release_ex(name, 0);
 		return FAILURE;
 	}
