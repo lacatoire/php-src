@@ -45,6 +45,10 @@ PHPAPI int php_stream_filter_register_factory(const char *filterpattern, const p
 	int ret;
 	zend_string *str = zend_string_init_interned(filterpattern, strlen(filterpattern), 1);
 	ret = zend_hash_add_ptr(&stream_filters_hash, str, (void*)factory) ? SUCCESS : FAILURE;
+	if (ret == SUCCESS && EG(current_module) && EG(current_module)->type == MODULE_TEMPORARY && FG(stream_filters)) {
+		/* dl() after a userland registration: this request uses its own copy */
+		zend_hash_add_ptr(FG(stream_filters), str, (void*)factory);
+	}
 	zend_string_release_ex(str, 1);
 	return ret;
 }
