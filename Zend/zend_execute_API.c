@@ -778,6 +778,12 @@ ZEND_API zend_result ZEND_FASTCALL zval_update_constant_with_ctx(zval *p, zend_c
 			if (UNEXPECTED(result != SUCCESS)) {
 				return FAILURE;
 			}
+			if (Z_TYPE_P(p) != IS_CONSTANT_AST) {
+				/* The evaluation needed the value and already stored it: keep that one,
+				 * an enum case must have a single object. */
+				zval_ptr_dtor_nogc(&tmp);
+				return SUCCESS;
+			}
 			zval_ptr_dtor_nogc(p);
 			ZVAL_COPY_VALUE(p, &tmp);
 		}
