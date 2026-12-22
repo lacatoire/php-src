@@ -149,6 +149,17 @@ PHPAPI void php_print_version(sapi_module_struct *sapi_module)
 }
 
 /* {{{ PHP_INI_MH */
+static PHP_INI_MH(OnUpdateSyslogIdent)
+{
+	/* openlog() keeps a pointer to the ident, close the log before the value is released */
+	if (PG(have_called_openlog)) {
+		php_closelog();
+	}
+	return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+}
+/* }}} */
+
+/* {{{ PHP_INI_MH */
 static PHP_INI_MH(OnSetFacility)
 {
 	const zend_string *facility = new_value;
@@ -849,7 +860,7 @@ PHP_INI_BEGIN()
 	STD_PHP_INI_BOOLEAN("windows.show_crt_warning",		"0",		PHP_INI_ALL,		OnUpdateBool,			windows_show_crt_warning,			php_core_globals,	core_globals)
 #endif
 	STD_PHP_INI_ENTRY("syslog.facility",		"LOG_USER",		PHP_INI_SYSTEM,		OnSetFacility,		syslog_facility,	php_core_globals,		core_globals)
-	STD_PHP_INI_ENTRY("syslog.ident",		"php",			PHP_INI_SYSTEM,		OnUpdateString,		syslog_ident,		php_core_globals,		core_globals)
+	STD_PHP_INI_ENTRY("syslog.ident",		"php",			PHP_INI_SYSTEM,		OnUpdateSyslogIdent,	syslog_ident,		php_core_globals,		core_globals)
 	STD_PHP_INI_ENTRY("syslog.filter",		"no-ctrl",		PHP_INI_ALL,		OnSetLogFilter,		syslog_filter,		php_core_globals, 		core_globals)
 PHP_INI_END()
 /* }}} */
