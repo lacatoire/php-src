@@ -126,6 +126,9 @@ static void internal_parse_to_localtime(IntlDateFormatter_object *dfo, char* tex
 
 	INTL_METHOD_CHECK_STATUS( dfo, "Date parsing failed" );
 
+	/* a non-lenient calendar only checks the date now */
+	ucal_getMillis(parsed_calendar, &INTL_DATA_ERROR_CODE(dfo));
+	INTL_METHOD_CHECK_STATUS( dfo, "Date parsing - localtime failed : could not get a field from calendar" );
 
 	array_init( return_value );
 	/* Add  entries from various fields of the obtained parsed_calendar */
