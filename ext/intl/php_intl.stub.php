@@ -341,9 +341,9 @@ function datefmt_create(
     ?string $pattern = null
 ): ?IntlDateFormatter {}
 
-function datefmt_get_datetype(IntlDateFormatter $formatter): int|false {}
+function datefmt_get_datetype(IntlDateFormatter $formatter): int {}
 
-function datefmt_get_timetype(IntlDateFormatter $formatter): int|false {}
+function datefmt_get_timetype(IntlDateFormatter $formatter): int {}
 
 function datefmt_get_calendar(IntlDateFormatter $formatter): int|false {}
 

@@ -62,13 +62,13 @@ class IntlDateFormatter
      * @tentative-return-type
      * @alias datefmt_get_datetype
      */
-    public function getDateType(): int|false {}
+    public function getDateType(): int {}
 
     /**
      * @tentative-return-type
      * @alias datefmt_get_timetype
      */
-    public function getTimeType(): int|false {}
+    public function getTimeType(): int {}
 
     /**
      * @tentative-return-type

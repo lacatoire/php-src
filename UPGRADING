@@ -198,6 +198,10 @@ PHP 8.7 UPGRADE NOTES
 ========================================
 
 - Intl:
+  . The return type of IntlDateFormatter::getDateType(),
+    IntlDateFormatter::getTimeType(), datefmt_get_datetype() and
+    datefmt_get_timetype() is now int instead of int|false, as they never
+    returned false.
   . IntlCalendar::fromDateTime() and intlcal_from_date_time() now preserve
     milliseconds from DateTime objects and date strings. Previously, they
     discarded fractional seconds.
