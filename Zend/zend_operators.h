@@ -421,11 +421,12 @@ again:
 			}
 			break;
 		case IS_DOUBLE:
-			if (UNEXPECTED(zend_isnan(Z_DVAL_P(op)))) {
-				zend_nan_coerced_to_type_warning(_IS_BOOL);
-			}
 			if (Z_DVAL_P(op)) {
 				result = 1;
+			}
+			/* last, the error handler may change the variable */
+			if (UNEXPECTED(zend_isnan(Z_DVAL_P(op)))) {
+				zend_nan_coerced_to_type_warning(_IS_BOOL);
 			}
 			break;
 		case IS_STRING:
