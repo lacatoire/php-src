@@ -183,5 +183,18 @@ PHP_MINIT_FUNCTION(sodium_password_hash) /* {{{ */ {
 }
 /* }}} */
 
+PHP_MSHUTDOWN_FUNCTION(sodium_password_hash)
+{
+	zend_string *argon2i = ZSTR_INIT_LITERAL("argon2i", 1);
+
+	/* Keep the algorithms registered by the core */
+	if (php_password_algo_find(argon2i) == &sodium_algo_argon2i) {
+		php_password_algo_unregister("argon2i");
+		php_password_algo_unregister("argon2id");
+	}
+	zend_string_release(argon2i);
+
+	return SUCCESS;
+}
 
 #endif /* HAVE_SODIUM_PASSWORD_HASH */
