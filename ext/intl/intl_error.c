@@ -93,8 +93,12 @@ void intl_error_set_custom_msg( intl_error* err, const char* msg, int copyMsg )
 		return;
 
 	if( !err ) {
-		if( INTL_G( error_level ) )
+		if( INTL_G( error_level ) ) {
+			/* the error handler may call intl and change the global error */
+			UErrorCode code = intl_error_get_code( NULL );
 			php_error_docref( NULL, INTL_G( error_level ), "%s", msg );
+			intl_error_set_code( NULL, code );
+		}
 		if( INTL_G( use_exceptions ) )
 			zend_throw_exception_ex( IntlException_ce_ptr, 0, "%s", msg );
 	}
