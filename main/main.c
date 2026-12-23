@@ -1407,13 +1407,17 @@ static ZEND_COLD void php_error_cb(int orig_type, zend_string *error_filename, c
 		}
 	}
 
-	if (EG(active) && !Z_ISUNDEF(EG(last_fatal_error_backtrace))) {
+	if (EG(active) && (type & E_FATAL_ERRORS) && !Z_ISUNDEF(EG(last_fatal_error_backtrace))) {
 		backtrace = zend_trace_to_string(Z_ARRVAL(EG(last_fatal_error_backtrace)), /* include_main */ true);
 	}
 
 	/* store the error if it has changed */
 	if (display) {
 		clear_last_error();
+		if (EG(active) && !(type & E_FATAL_ERRORS)) {
+			zval_ptr_dtor(&EG(last_fatal_error_backtrace));
+			ZVAL_UNDEF(&EG(last_fatal_error_backtrace));
+		}
 		if (!error_filename) {
 			error_filename = ZSTR_KNOWN(ZEND_STR_UNKNOWN_CAPITALIZED);
 		}
