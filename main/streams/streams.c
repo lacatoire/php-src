@@ -871,6 +871,13 @@ PHPAPI bool _php_stream_eof(php_stream *stream)
 	if (!stream->eof && PHP_STREAM_OPTION_RETURN_ERR ==
 		   	php_stream_set_option(stream, PHP_STREAM_OPTION_CHECK_LIVENESS,
 		   	0, NULL)) {
+		/* the read filters may still hold data */
+		if (stream->readfilters.head) {
+			php_stream_fill_read_buffer(stream, stream->chunk_size);
+			if (stream->writepos > stream->readpos) {
+				return 0;
+			}
+		}
 		stream->eof = 1;
 	}
 
