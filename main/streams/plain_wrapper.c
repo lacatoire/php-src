@@ -1408,6 +1408,7 @@ static int php_plain_files_rename(php_stream_wrapper *wrapper, const char *url_f
 #  if !defined(ZTS) && !defined(TSRM_WIN32)
 			umask(oldmask);
 #  endif
+			php_clear_stat_cache(1, NULL, 0);
 			return success;
 		}
 # endif
