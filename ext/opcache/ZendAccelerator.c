@@ -2028,11 +2028,9 @@ static zend_persistent_script *opcache_compile_file(zend_file_handle *file_handl
 
 	efree(op_array); /* we have valid persistent_script, so it's safe to free op_array */
 
-	/* Fill in the ping_auto_globals_mask for the new script. If jit for auto globals is enabled we
-	   will have to ping the used auto global variables before execution */
-	if (PG(auto_globals_jit)) {
-		new_persistent_script->ping_auto_globals_mask = zend_accel_get_auto_globals();
-	}
+	/* Fill in the ping_auto_globals_mask for the new script. If jit for auto globals was enabled at
+	   startup we will have to ping the used auto global variables before execution */
+	new_persistent_script->ping_auto_globals_mask = zend_accel_get_auto_globals();
 
 	if (ZCG(accel_directives).validate_timestamps) {
 		/* Obtain the file timestamps, *before* actually compiling them,
