@@ -163,7 +163,8 @@ static char * BuildCharSet(CharSet *cset, char *format)
 		ch = end++;
 	}
 
-	cset->chars = (char *) safe_emalloc(sizeof(char), (end - format - 1), 0);
+	/* The first character can be stored twice, as in "--". */
+	cset->chars = (char *) safe_emalloc(sizeof(char), (end - format), 0);
 	if (nranges > 0) {
 		cset->ranges = (struct Range *) safe_emalloc(sizeof(struct Range), nranges, 0);
 	} else {
