@@ -206,7 +206,8 @@ static zend_result php_io_linux_splice_from_pipe(php_io_fd *src, php_io_fd *dest
 			if (total_copied == 0) {
 				return php_io_generic_copy_fallback(src->fd, dest_fd, maxlen, copied);
 			}
-			result = FAILURE;
+			/* nothing more to read or to write for now */
+			result = (errno == EAGAIN) ? SUCCESS : FAILURE;
 			break;
 		}
 	}
@@ -252,7 +253,8 @@ static zend_result php_io_linux_splice_via_pipe(php_io_fd *src, php_io_fd *dest,
 				close(pipefd[1]);
 				return php_io_generic_copy_fallback(src->fd, dest_fd, maxlen, copied);
 			}
-			result = FAILURE;
+			/* nothing more to read for now */
+			result = (errno == EAGAIN) ? SUCCESS : FAILURE;
 			break;
 		}
 		if (in_pipe == 0) {

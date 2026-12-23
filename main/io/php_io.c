@@ -55,7 +55,8 @@ zend_result php_io_generic_copy_fallback(int src_fd, int dest_fd, size_t maxlen,
 		} while (bytes_read < 0 && errno == EINTR);
 
 		if (bytes_read < 0) {
-			result = FAILURE;
+			/* nothing to read for now is not an error */
+			result = (errno == EAGAIN) ? SUCCESS : FAILURE;
 			break;
 		} else if (bytes_read == 0) {
 			break;
