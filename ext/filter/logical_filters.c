@@ -451,7 +451,7 @@ void php_filter_float(PHP_INPUT_FILTER_PARAM_DECL) /* {{{ */
 			ZVAL_DOUBLE(value, (double)lval);
 			break;
 		case IS_DOUBLE:
-			if ((!dval && p - num > 1 && strpbrk(num, "123456789")) || !zend_finite(dval)) {
+			if ((!dval && p - num > 1 && isdigit((unsigned char)num[strcspn(num, "123456789eE")])) || !zend_finite(dval)) {
 				goto error;
 			}
 			if ((min_range_set && (dval < min_range)) || (max_range_set && (dval > max_range))) {
