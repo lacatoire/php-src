@@ -401,7 +401,8 @@ static int accel_file_in_cache(INTERNAL_FUNCTION_PARAMETERS)
 	if (ZEND_NUM_ARGS() == 1) {
 		zval *zv = ZEND_CALL_ARG(execute_data , 1);
 
-		if (Z_TYPE_P(zv) == IS_STRING && Z_STRLEN_P(zv) != 0) {
+		/* a relative path is not resolved like the one of an include */
+		if (Z_TYPE_P(zv) == IS_STRING && IS_ABSOLUTE_PATH(Z_STRVAL_P(zv), Z_STRLEN_P(zv))) {
 			return filename_is_in_cache(Z_STR_P(zv));
 		}
 	}
