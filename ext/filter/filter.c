@@ -482,7 +482,7 @@ PHP_FUNCTION(filter_has_var)
 		RETURN_THROWS();
 	}
 
-	if (array_ptr && zend_hash_exists(Z_ARRVAL_P(array_ptr), var)) {
+	if (array_ptr && zend_symtable_exists(Z_ARRVAL_P(array_ptr), var)) {
 		RETURN_TRUE;
 	}
 
@@ -640,7 +640,7 @@ PHP_FUNCTION(filter_input)
 		RETURN_THROWS();
 	}
 
-	if (!input || (tmp = zend_hash_find(Z_ARRVAL_P(input), var)) == NULL) {
+	if (!input || (tmp = zend_symtable_find(Z_ARRVAL_P(input), var)) == NULL) {
 		zend_long filter_flags = 0;
 		zval *option, *opt, *def;
 		if (!filter_args_ht) {
