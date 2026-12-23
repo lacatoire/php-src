@@ -2541,9 +2541,9 @@ static zend_result add_assoc_image_info(zval *value, int sub_array, image_info_t
 							case TAG_FMT_USHORT:
 							case TAG_FMT_ULONG:
 								if (l==1) {
-									add_assoc_long(&tmpi, name, (int)info_value->u);
+									add_assoc_long(&tmpi, name, info_value->u);
 								} else {
-									add_index_long(&array, ap, (int)info_value->u);
+									add_index_long(&array, ap, info_value->u);
 								}
 								break;
 
