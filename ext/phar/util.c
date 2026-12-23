@@ -322,6 +322,7 @@ zend_string *phar_find_in_include_path(zend_string *filename, phar_archive_data 
 		&& is_file_a_phar_wrapper
 		&& ZSTR_LEN(fname) - length_phar_protocol >= PHAR_G(last_phar_name_len)
 		&& !memcmp(ZSTR_VAL(fname) + length_phar_protocol, PHAR_G(last_phar_name), PHAR_G(last_phar_name_len))
+		&& ZSTR_VAL(fname)[length_phar_protocol + PHAR_G(last_phar_name_len)] == '/'
 	) {
 		arch = estrndup(PHAR_G(last_phar_name), PHAR_G(last_phar_name_len));
 		arch_len = PHAR_G(last_phar_name_len);
