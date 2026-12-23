@@ -1202,7 +1202,7 @@ static ssize_t php_stream_write_filtered(php_stream *stream, const char *buf, si
 			 * underlying stream */
 			while (brig_inp->head) {
 				bucket = brig_inp->head;
-				if (php_stream_write_buffer(stream, bucket->buf, bucket->buflen) < 0) {
+				if (php_stream_write_buffer(stream, bucket->buf, bucket->buflen) < (ssize_t) bucket->buflen) {
 					consumed = (ssize_t) -1;
 				}
 
@@ -1241,13 +1241,15 @@ static int php_stream_flush_ex(php_stream *stream, bool closing)
 	int ret = 0;
 
 	if (stream->writefilters.head && stream->ops->write) {
-		php_stream_write_filtered(stream, NULL, 0, closing ? PSFS_FLAG_FLUSH_CLOSE : PSFS_FLAG_FLUSH_INC );
+		if (php_stream_write_filtered(stream, NULL, 0, closing ? PSFS_FLAG_FLUSH_CLOSE : PSFS_FLAG_FLUSH_INC) < 0) {
+			ret = EOF;
+		}
 	}
 
 	stream->flags &= ~PHP_STREAM_FLAG_WAS_WRITTEN;
 
-	if (stream->ops->flush) {
-		ret = stream->ops->flush(stream);
+	if (stream->ops->flush && stream->ops->flush(stream)) {
+		ret = EOF;
 	}
 
 	return ret;
