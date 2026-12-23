@@ -53,9 +53,13 @@ PHP_FUNCTION(ftok)
 		RETURN_LONG(-1);
 	}
 
-	k = ftok(pathname, proj[0]);
+	char *expanded_path = expand_filepath(pathname, NULL);
+	k = ftok(expanded_path ? expanded_path : pathname, proj[0]);
 	if (k == -1) {
 		php_error_docref(NULL, E_WARNING, "ftok() failed - %s", strerror(errno));
+	}
+	if (expanded_path) {
+		efree(expanded_path);
 	}
 
 	RETURN_LONG(k);
