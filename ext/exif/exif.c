@@ -3439,7 +3439,7 @@ static bool exif_process_IFD_TAG_impl(image_info_type *ImageInfo, char *dir_entr
 			case TAG_COPYRIGHT:
 				/* check for "<photographer> NUL <editor> NUL" */
 				if (byte_count>1 && (length=zend_strnlen(value_ptr, byte_count)) > 0) {
-					if (length<byte_count-1) {
+					if (length<byte_count-1 && value_ptr[length+1]) {
 						/* When there are any characters after the first NUL */
 						EFREE_IF(ImageInfo->CopyrightPhotographer);
 						EFREE_IF(ImageInfo->CopyrightEditor);
