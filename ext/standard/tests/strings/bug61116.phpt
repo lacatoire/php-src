@@ -22,7 +22,7 @@ Function [ <internal:standard> function get_html_translation_table ] {
   - Parameters [3] {
     Parameter #0 [ <optional> int $table = HTML_SPECIALCHARS ]
     Parameter #1 [ <optional> int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ]
-    Parameter #2 [ <optional> string $encoding = "UTF-8" ]
+    Parameter #2 [ <optional> ?string $encoding = null ]
   }
   - Return [ array ]
 }
