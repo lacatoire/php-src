@@ -3111,7 +3111,7 @@ static int exif_process_user_comment(const image_info_type *ImageInfo, char **ps
 			} else {
 				decode = ImageInfo->decode_unicode_le;
 			}
-			to = zend_multibyte_fetch_encoding(ImageInfo->encode_unicode);
+			to = *ImageInfo->encode_unicode ? zend_multibyte_fetch_encoding(ImageInfo->encode_unicode) : zend_multibyte_get_internal_encoding();
 			from = zend_multibyte_fetch_encoding(decode);
 			/* XXX this will fail again if encoding_converter returns on error something different than SIZE_MAX   */
 			if (!to || !from || zend_multibyte_encoding_converter(
@@ -3134,7 +3134,7 @@ static int exif_process_user_comment(const image_info_type *ImageInfo, char **ps
 			szValuePtr = szValuePtr+8;
 			ByteCount -= 8;
 			/* XXX this will fail again if encoding_converter returns on error something different than SIZE_MAX   */
-			to = zend_multibyte_fetch_encoding(ImageInfo->encode_jis);
+			to = *ImageInfo->encode_jis ? zend_multibyte_fetch_encoding(ImageInfo->encode_jis) : zend_multibyte_get_internal_encoding();
 			from = zend_multibyte_fetch_encoding(ImageInfo->motorola_intel ? ImageInfo->decode_jis_be : ImageInfo->decode_jis_le);
 			if (!to || !from || zend_multibyte_encoding_converter(
 					(unsigned char**)pszInfoPtr,
