@@ -702,6 +702,7 @@ static int readline_shell_run(void) /* {{{ */
 		zend_try {
 			zend_eval_stringl(code, pos, NULL, "php shell code");
 		} zend_end_try();
+		EG(delayed_oom).state = ZEND_OOM_STATE_NONE;
 
 		pos = 0;
 
