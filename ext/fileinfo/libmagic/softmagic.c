@@ -2305,11 +2305,8 @@ magiccheck(struct magic_set *ms, struct magic *m)
 			/* Free haystack */
 			zend_string_release(haystack);
 
-			if (Z_LVAL(retval) < 0) {
-				zval_ptr_dtor(&subpats);
-				zend_string_release(pattern);
-				return -1;
-			} else if ((Z_LVAL(retval) > 0) && (Z_TYPE(subpats) == IS_ARRAY)) {
+			/* retval is false if the regex could not be executed, handle it as no match */
+			if (Z_TYPE(retval) == IS_LONG && Z_LVAL(retval) > 0 && Z_TYPE(subpats) == IS_ARRAY) {
 				/* Need to fetch global match which equals pmatch[0] */
 				zval *pzval;
 				HashTable *ht = Z_ARRVAL(subpats);
