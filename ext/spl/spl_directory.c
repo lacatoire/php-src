@@ -2471,6 +2471,10 @@ PHP_METHOD(SplFileObject, fgetc)
 
 	CHECK_SPL_FILE_OBJECT_IS_INITIALIZED(intern);
 
+	if (intern->u.file.current_line || !Z_ISUNDEF(intern->u.file.current_zval)) {
+		/* the line read by current() is skipped */
+		intern->u.file.current_line_num++;
+	}
 	spl_filesystem_file_free_line(intern);
 
 	int result = php_stream_getc(intern->u.file.stream);
