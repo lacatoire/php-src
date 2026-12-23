@@ -2112,6 +2112,12 @@ static zend_object *phar_rename_archive(phar_archive_data **sphar, char *ext) /*
 	phar->fname_len = new_len;
 	phar->fname = newpath;
 	phar->ext = newpath + phar->fname_len - strlen(ext) - 1;
+
+	/* the inode depends on the name of the archive */
+	phar_entry_info *entry;
+	ZEND_HASH_MAP_FOREACH_PTR(&phar->manifest, entry) {
+		phar_set_inode(entry);
+	} ZEND_HASH_FOREACH_END();
 	efree(basepath);
 	efree(newname);
 
@@ -3559,6 +3565,7 @@ PHP_METHOD(Phar, copy)
 	newentry.filename = estrndup(tmp_new_file, tmp_len);
 	newentry.filename_len = tmp_len;
 	newentry.fp_refcount = 0;
+	phar_set_inode(&newentry);
 
 	if (newentry.link) {
 		newentry.link = estrdup(newentry.link);
