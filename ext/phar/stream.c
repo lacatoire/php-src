@@ -448,6 +448,13 @@ static ssize_t phar_stream_write(php_stream *stream, const char *buf, size_t cou
 {
 	phar_entry_data *data = (phar_entry_data *) stream->abstract;
 
+	if (data->internal_file->fp_type != PHAR_MOD) {
+		/* the archive was flushed since the last write */
+		data->internal_file->fp = data->fp;
+		data->internal_file->fp_type = PHAR_MOD;
+		data->internal_file->offset = 0;
+	}
+
 	php_stream_seek(data->fp, data->position + data->zero, SEEK_SET);
 	if (count != php_stream_write(data->fp, buf, count)) {
 		php_stream_wrapper_log_error(stream->wrapper, stream->flags, "phar error: Could not write %d characters to \"%s\" in phar \"%s\"", (int) count, data->internal_file->filename, data->phar->fname);
