@@ -1248,7 +1248,9 @@ static zend_result phar_parse_pharfile(php_stream *fp, char *fname, size_t fname
 
 		if (entry.is_dir) {
 			entry.filename_len--;
-			entry.flags |= PHAR_ENT_PERM_DEF_DIR;
+			if (!(entry.flags & PHAR_ENT_PERM_MASK)) {
+				entry.flags |= PHAR_ENT_PERM_DEF_DIR;
+			}
 		}
 
 		PHAR_GET_32(buffer, len);
