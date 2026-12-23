@@ -143,7 +143,7 @@ PHPAPI int php_exec(int type, const char *cmd, zval *array, zval *return_value)
 	if (type != 3) {
 		b = buf;
 
-		while (php_stream_get_line(stream, b, EXEC_INPUT_BUF, &bufl)) {
+		while (!ZEND_HAS_OOM() && php_stream_get_line(stream, b, EXEC_INPUT_BUF, &bufl)) {
 			/* no new line found, let's read some more */
 			if (b[bufl - 1] != '\n' && !php_stream_eof(stream)) {
 				if (buflen < (bufl + (b - buf) + EXEC_INPUT_BUF)) {
