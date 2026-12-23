@@ -2417,6 +2417,7 @@ PHP_FUNCTION(move_uploaded_file)
 
 	if (VCWD_RENAME(path, new_path) == 0) {
 		successful = 1;
+		php_clear_stat_cache(1, NULL, 0);
 #ifndef PHP_WIN32
 		oldmask = umask(077);
 		umask(oldmask);
