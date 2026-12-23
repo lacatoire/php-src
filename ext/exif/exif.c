@@ -4451,7 +4451,7 @@ static bool exif_discard_imageinfo(image_info_type *ImageInfo)
 static bool exif_read_from_impl(image_info_type *ImageInfo, php_stream *stream, int read_thumbnail, int read_all)
 {
 	bool ret;
-	zend_stat_t st = {0};
+	php_stream_statbuf ssb;
 
 	/* Start with an empty image information structure. */
 	memset(ImageInfo, 0, sizeof(*ImageInfo));
@@ -4461,9 +4461,9 @@ static bool exif_read_from_impl(image_info_type *ImageInfo, php_stream *stream, 
 	ImageInfo->FileName			= NULL;
 
 	if (php_stream_is(ImageInfo->infile, PHP_STREAM_IS_STDIO)) {
-		if (stream->orig_path && VCWD_STAT(stream->orig_path, &st) >= 0) {
+		if (stream->orig_path && php_stream_stat(stream, &ssb) >= 0) {
 			zend_string *base;
-			if ((st.st_mode & S_IFMT) != S_IFREG) {
+			if ((ssb.sb.st_mode & S_IFMT) != S_IFREG) {
 				exif_error_docref(NULL EXIFERR_CC, ImageInfo, E_WARNING, "Not a file");
 				ImageInfo->infile = NULL;
 				return false;
@@ -4476,8 +4476,8 @@ static bool exif_read_from_impl(image_info_type *ImageInfo, php_stream *stream, 
 			zend_string_release_ex(base, 0);
 
 			/* Store file date/time. */
-			ImageInfo->FileDateTime = st.st_mtime;
-			ImageInfo->FileSize = st.st_size;
+			ImageInfo->FileDateTime = ssb.sb.st_mtime;
+			ImageInfo->FileSize = ssb.sb.st_size;
 		}
 	} else {
 		if (!ImageInfo->FileSize) {
