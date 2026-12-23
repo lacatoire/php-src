@@ -741,6 +741,7 @@ foundit:
 		}
 
 		phar_set_inode(&entry);
+		mydata->max_timestamp = MAX(mydata->max_timestamp, entry.timestamp);
 		zend_hash_str_add_mem(&mydata->manifest, entry.filename, entry.filename_len, (void *)&entry, sizeof(phar_entry_info));
 	}
 

@@ -575,6 +575,7 @@ bail:
 			entry.link = estrndup(hdr->linkname, linkname_len);
 		}
 		phar_set_inode(&entry);
+		myphar->max_timestamp = MAX(myphar->max_timestamp, entry.timestamp);
 
 		newentry = zend_hash_str_update_mem(&myphar->manifest, entry.filename, entry.filename_len, (void*)&entry, sizeof(phar_entry_info));
 		ZEND_ASSERT(newentry != NULL);
