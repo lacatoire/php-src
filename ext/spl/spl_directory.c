@@ -1192,6 +1192,9 @@ PHP_METHOD(SplFileInfo, getLinkTarget)
 		zend_value_error("Filename must not be empty");
 		RETURN_THROWS();
 	}
+	if (php_check_open_basedir(ZSTR_VAL(intern->file_name))) {
+		RETURN_FALSE;
+	}
 	if (!IS_ABSOLUTE_PATH(ZSTR_VAL(intern->file_name), ZSTR_LEN(intern->file_name))) {
 		char expanded_path[MAXPATHLEN];
 		if (!expand_filepath_with_mode(ZSTR_VAL(intern->file_name), expanded_path, NULL, 0, CWD_EXPAND )) {
@@ -1241,6 +1244,9 @@ PHP_METHOD(SplFileInfo, getRealPath)
 
 
 	if (filename && VCWD_REALPATH(filename, buff)) {
+		if (php_check_open_basedir(buff)) {
+			RETURN_FALSE;
+		}
 #ifdef ZTS
 		if (VCWD_ACCESS(buff, F_OK)) {
 			RETURN_FALSE;
