@@ -161,6 +161,16 @@ static PHP_GINIT_FUNCTION(exif)
 }
 /* }}} */
 
+/* {{{ PHP_GSHUTDOWN_FUNCTION */
+static PHP_GSHUTDOWN_FUNCTION(exif)
+{
+	if (exif_globals->tag_table_cache) {
+		zend_hash_destroy(exif_globals->tag_table_cache);
+		free(exif_globals->tag_table_cache);
+	}
+}
+/* }}} */
+
 /* {{{ PHP_MINIT_FUNCTION(exif) */
 PHP_MINIT_FUNCTION(exif)
 {
@@ -176,10 +186,6 @@ PHP_MINIT_FUNCTION(exif)
 PHP_MSHUTDOWN_FUNCTION(exif)
 {
 	UNREGISTER_INI_ENTRIES();
-	if (EXIF_G(tag_table_cache)) {
-		zend_hash_destroy(EXIF_G(tag_table_cache));
-		free(EXIF_G(tag_table_cache));
-	}
 	return SUCCESS;
 }
 /* }}} */
@@ -205,7 +211,7 @@ zend_module_entry exif_module_entry = {
 	PHP_EXIF_VERSION,
 	PHP_MODULE_GLOBALS(exif),
 	PHP_GINIT(exif),
-	NULL,
+	PHP_GSHUTDOWN(exif),
 	NULL,
 	STANDARD_MODULE_PROPERTIES_EX
 };
