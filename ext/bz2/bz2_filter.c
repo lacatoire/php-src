@@ -236,8 +236,6 @@ static php_stream_filter_status_t php_bz2_compress_filter(
 		bucket = php_stream_bucket_make_writeable(buckets_in->head);
 
 		while (bin < bucket->buflen) {
-			int flush_mode;
-
 			desired = bucket->buflen - bin;
 			if (desired > data->inbuf_len) {
 				desired = data->inbuf_len;
@@ -245,10 +243,10 @@ static php_stream_filter_status_t php_bz2_compress_filter(
 			memcpy(data->strm.next_in, bucket->buf + bin, desired);
 			data->strm.avail_in = desired;
 
-			flush_mode = flags & PSFS_FLAG_FLUSH_CLOSE ? BZ_FINISH : (flags & PSFS_FLAG_FLUSH_INC ? BZ_FLUSH : BZ_RUN);
-			data->is_flushed = flush_mode != BZ_RUN;
-			status = BZ2_bzCompress(&(data->strm), flush_mode);
-			if (status != BZ_RUN_OK && status != BZ_FLUSH_OK && status != BZ_FINISH_OK) {
+			/* the stream is flushed or finished below, once all the input is consumed */
+			data->is_flushed = false;
+			status = BZ2_bzCompress(&(data->strm), BZ_RUN);
+			if (status != BZ_RUN_OK) {
 				/* Something bad happened */
 				php_stream_bucket_delref(bucket);
 				return PSFS_ERR_FATAL;
