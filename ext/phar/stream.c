@@ -856,7 +856,6 @@ static int phar_wrapper_rename(php_stream_wrapper *wrapper, const char *url_from
 		memcpy((void *) &new, (void *) entry, sizeof(phar_entry_info));
 		/* mark the old one for deletion */
 		entry->is_deleted = 1;
-		entry->fp = NULL;
 		ZVAL_UNDEF(&entry->metadata_tracker.val);
 		entry->metadata_tracker.str = NULL;
 		entry->link = entry->tmp = NULL;
@@ -875,6 +874,9 @@ static int phar_wrapper_rename(php_stream_wrapper *wrapper, const char *url_from
 			zend_hash_str_del(&(phar->manifest), entry->filename, strlen(entry->filename));
 			return 0;
 		}
+		/* an open handle closes the stream of the source itself */
+		source->fp = NULL;
+		source->is_modified = 0;
 		is_modified = 1;
 		entry->is_modified = 1;
 		entry->filename_len = strlen(entry->filename);
