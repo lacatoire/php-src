@@ -854,8 +854,9 @@ static int php_stream_ftp_url_stat(php_stream_wrapper *wrapper, const char *url,
 		tm.tm_mon--;
 		tm.tm_isdst = -1;
 
-		/* figure out the GMT offset */
-		stamp = time(NULL);
+		/* figure out the GMT offset at this date */
+		tmbuf = tm;
+		stamp = mktime(&tmbuf);
 		gmt = php_gmtime_r(&stamp, &tmbuf);
 		if (!gmt) {
 			goto mdtm_error;
