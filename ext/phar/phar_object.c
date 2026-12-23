@@ -155,6 +155,12 @@ static int phar_file_action(phar_archive_data *phar, phar_entry_info *info, char
 	php_stream *fp;
 	uint32_t position;
 
+	/* the size of a link is stored in its target */
+	phar_entry_info *source = phar_get_link_source(info);
+	if (source) {
+		info = source;
+	}
+
 	switch (code) {
 		case PHAR_MIME_PHPS:
 			efree(basename);

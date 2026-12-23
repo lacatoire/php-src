@@ -496,7 +496,8 @@ void phar_dostat(phar_archive_data *phar, phar_entry_info *data, php_stream_stat
 	memset(ssb, 0, sizeof(php_stream_statbuf));
 
 	if (!is_temp_dir && !data->is_dir) {
-		ssb->sb.st_size = data->uncompressed_filesize;
+		phar_entry_info *source = phar_get_link_source(data);
+		ssb->sb.st_size = source ? source->uncompressed_filesize : 0;
 		ssb->sb.st_mode = data->flags & PHAR_ENT_PERM_MASK;
 		ssb->sb.st_mode |= S_IFREG; /* regular file */
 		/* timestamp is just the timestamp when this was added to the phar */
