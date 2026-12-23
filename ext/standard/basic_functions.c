@@ -1389,6 +1389,7 @@ PHPAPI zend_result _php_error_log(int opt_err, const zend_string *message, const
 	php_stream *stream = NULL;
 	size_t nbytes;
 	const char *hdrs = NULL;
+	zend_string *log_message;
 
 	switch (opt_err)
 	{
@@ -1421,14 +1422,18 @@ PHPAPI zend_result _php_error_log(int opt_err, const zend_string *message, const
 
 		case 4: /* send to SAPI */
 			if (sapi_module.log_message) {
-				sapi_module.log_message(ZSTR_VAL(message), -1);
+				log_message = php_escape_nul_for_log((zend_string *) message);
+				sapi_module.log_message(ZSTR_VAL(log_message), -1);
+				zend_string_release(log_message);
 			} else {
 				return FAILURE;
 			}
 			break;
 
 		default:
-			php_log_err_with_severity(ZSTR_VAL(message), LOG_NOTICE);
+			log_message = php_escape_nul_for_log((zend_string *) message);
+			php_log_err_with_severity(ZSTR_VAL(log_message), LOG_NOTICE);
+			zend_string_release(log_message);
 			break;
 	}
 	return SUCCESS;

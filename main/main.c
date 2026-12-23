@@ -951,7 +951,7 @@ PHPAPI bool php_get_module_initialized(void)
 /* }}} */
 
 /* Log sinks take C strings, so escape NUL bytes instead of truncating at them. */
-static zend_string *php_escape_nul_for_log(zend_string *message)
+zend_string *php_escape_nul_for_log(zend_string *message)
 {
 	if (!memchr(ZSTR_VAL(message), '\0', ZSTR_LEN(message))) {
 		return zend_string_copy(message);
