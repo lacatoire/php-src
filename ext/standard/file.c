@@ -1905,6 +1905,14 @@ PHPAPI HashTable *php_bc_fgetcsv_empty_line(void)
 	return values;
 }
 
+static bool php_fgetcsv_next_char_is(php_stream *stream, char c)
+{
+	if (stream->readpos == stream->writepos) {
+		php_stream_fill_read_buffer(stream, 1);
+	}
+	return stream->readpos < stream->writepos && stream->readbuf[stream->readpos] == c;
+}
+
 PHPAPI HashTable *php_fgetcsv(php_stream *stream, char delimiter, char enclosure, int escape_char, size_t buf_len, char *buf) /* {{{ */
 {
 	char *temp, *bptr, *line_end, *limit;
@@ -1973,9 +1981,16 @@ PHPAPI HashTable *php_fgetcsv(php_stream *stream, char delimiter, char enclosure
 					case 0:
 						switch (state) {
 							case 2:
-								tptr = zend_mempcpy(tptr, hunk_begin, (bptr - hunk_begin - 1));
-								hunk_begin = bptr;
-								goto quit_loop_2;
+								/* The line may be cut between the two characters of a doubled enclosure */
+								if (stream && line_end_len == 0 && php_fgetcsv_next_char_is(stream, enclosure)) {
+									php_stream_getc(stream);
+									state = 0;
+								} else {
+									tptr = zend_mempcpy(tptr, hunk_begin, (bptr - hunk_begin - 1));
+									hunk_begin = bptr;
+									goto quit_loop_2;
+								}
+								ZEND_FALLTHROUGH;
 
 							case 1:
 								tptr = zend_mempcpy(tptr, hunk_begin, (bptr - hunk_begin));
@@ -1986,6 +2001,11 @@ PHPAPI HashTable *php_fgetcsv(php_stream *stream, char delimiter, char enclosure
 								if (hunk_begin != line_end) {
 									tptr = zend_mempcpy(tptr, hunk_begin, (bptr - hunk_begin));
 									hunk_begin = bptr;
+								}
+
+								/* the escape character applies to the next line if this one is cut after it */
+								if (line_end_len != 0) {
+									state = 0;
 								}
 
 								/* add the embedded line end to the field */
@@ -2035,8 +2055,6 @@ PHPAPI HashTable *php_fgetcsv(php_stream *stream, char delimiter, char enclosure
 
 								line_end = limit = (char *)php_fgetcsv_lookup_trailing_spaces(buf, buf_len);
 								line_end_len = buf_len - (size_t)(limit - buf);
-
-								state = 0;
 							} break;
 						}
 						break;
