@@ -156,6 +156,14 @@ static void php_sock_stream_wait_for_data(php_stream *stream, php_netstream_data
 	}
 }
 
+/* A datagram can be empty: recv() returning 0 does not mean that the peer is gone. */
+static bool php_sock_is_datagram(php_socket_t socket)
+{
+	int type;
+	socklen_t len = sizeof(type);
+	return getsockopt(socket, SOL_SOCKET, SO_TYPE, (char *) &type, &len) == 0 && type == SOCK_DGRAM;
+}
+
 static ssize_t php_sockop_read(php_stream *stream, char *buf, size_t count)
 {
 	php_netstream_data_t *sock = (php_netstream_data_t*)stream->abstract;
@@ -197,7 +205,7 @@ static ssize_t php_sockop_read(php_stream *stream, char *buf, size_t count)
 		} else {
 			stream->eof = 1;
 		}
-	} else if (nr_bytes == 0) {
+	} else if (nr_bytes == 0 && !php_sock_is_datagram(sock->socket)) {
 		stream->eof = 1;
 	}
 
@@ -375,7 +383,7 @@ static int php_sockop_set_option(php_stream *stream, int option, int value, void
 #endif
 
 					ret = recv(sock->socket, &buf, sizeof(buf), MSG_PEEK|MSG_DONTWAIT);
-					if (0 == ret) {
+					if (0 == ret && !php_sock_is_datagram(sock->socket)) {
 						/* the counterpart did properly shutdown */
 						alive = 0;
 					} else if (0 > ret) {
