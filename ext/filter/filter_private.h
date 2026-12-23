@@ -87,11 +87,6 @@
 
 #define FILTER_CALLBACK               0x0400
 
-#define PHP_FILTER_ID_EXISTS(id) \
-((id >= FILTER_SANITIZE_ALL && id <= FILTER_SANITIZE_LAST) \
-|| (id >= FILTER_VALIDATE_ALL && id <= FILTER_VALIDATE_LAST) \
-|| id == FILTER_CALLBACK)
-
 
 /* When using FILTER_THROW_ON_FAILURE, we can't actually throw the error here
  * because we don't have access to the name of the filter. Returning FAILURE

@@ -206,6 +206,16 @@ PHP_MINFO_FUNCTION(filter)
 }
 /* }}} */
 
+static bool php_filter_id_exists(zend_long id)
+{
+	for (size_t i = 0; i < sizeof(filter_list) / sizeof(filter_list_entry); i++) {
+		if (filter_list[i].id == id) {
+			return true;
+		}
+	}
+	return false;
+}
+
 static filter_list_entry php_find_filter(zend_long id) /* {{{ */
 {
 	int i, size = sizeof(filter_list) / sizeof(filter_list_entry);
@@ -658,7 +668,7 @@ static void php_filter_array_handler(zval *input, HashTable *op_ht, zend_long op
 
 				if (Z_TYPE_P(arg_elm) != IS_ARRAY) {
 					zend_long filter_id = zval_get_long(arg_elm);
-					if (!PHP_FILTER_ID_EXISTS(filter_id)) {
+					if (!php_filter_id_exists(filter_id)) {
 						php_error_docref(NULL, E_WARNING, "Unknown filter with ID " ZEND_LONG_FMT, filter_id);
 					}
 				}
@@ -697,7 +707,7 @@ PHP_FUNCTION(filter_input)
 		Z_PARAM_ARRAY_HT_OR_LONG(filter_args_ht, filter_args_long)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!PHP_FILTER_ID_EXISTS(filter)) {
+	if (!php_filter_id_exists(filter)) {
 		php_error_docref(NULL, E_WARNING, "Unknown filter with ID " ZEND_LONG_FMT, filter);
 		RETURN_FALSE;
 	}
@@ -783,7 +793,7 @@ PHP_FUNCTION(filter_var)
 		Z_PARAM_ARRAY_HT_OR_LONG(filter_args_ht, filter_args_long)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!PHP_FILTER_ID_EXISTS(filter)) {
+	if (!php_filter_id_exists(filter)) {
 		php_error_docref(NULL, E_WARNING, "Unknown filter with ID " ZEND_LONG_FMT, filter);
 		RETURN_FALSE;
 	}
@@ -810,7 +820,7 @@ PHP_FUNCTION(filter_input_array)
 		Z_PARAM_BOOL(add_empty)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!op_ht && !PHP_FILTER_ID_EXISTS(op_long)) {
+	if (!op_ht && !php_filter_id_exists(op_long)) {
 		php_error_docref(NULL, E_WARNING, "Unknown filter with ID " ZEND_LONG_FMT, op_long);
 		RETURN_FALSE;
 	}
@@ -844,7 +854,7 @@ PHP_FUNCTION(filter_var_array)
 		Z_PARAM_BOOL(add_empty)
 	ZEND_PARSE_PARAMETERS_END();
 
-	if (!op_ht && !PHP_FILTER_ID_EXISTS(op_long)) {
+	if (!op_ht && !php_filter_id_exists(op_long)) {
 		php_error_docref(NULL, E_WARNING, "Unknown filter with ID " ZEND_LONG_FMT, op_long);
 		RETURN_FALSE;
 	}
