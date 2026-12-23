@@ -627,7 +627,7 @@ zend_result php_filter_validate_url(PHP_INPUT_FILTER_PARAM_DECL) /* {{{ */
 	if (uri->scheme != NULL &&
 		(zend_string_equals_literal_ci(uri->scheme, "http") || zend_string_equals_literal_ci(uri->scheme, "https"))) {
 
-		if (uri->host == NULL) {
+		if (uri->host == NULL || ZSTR_LEN(uri->host) == 0) {
 			php_uri_struct_free(uri);
 			RETURN_VALIDATION_FAILED
 		}
@@ -649,7 +649,7 @@ zend_result php_filter_validate_url(PHP_INPUT_FILTER_PARAM_DECL) /* {{{ */
 	if (uri->scheme == NULL ||
 		/* some schemes allow the host to be empty */
 		(uri->host == NULL && (!zend_string_equals_literal(uri->scheme, "mailto") && !zend_string_equals_literal(uri->scheme, "news") && !zend_string_equals_literal(uri->scheme, "file"))) ||
-		((flags & FILTER_FLAG_PATH_REQUIRED) && uri->path == NULL) || ((flags & FILTER_FLAG_QUERY_REQUIRED) && uri->query == NULL)
+		((flags & FILTER_FLAG_PATH_REQUIRED) && (uri->path == NULL || ZSTR_LEN(uri->path) == 0)) || ((flags & FILTER_FLAG_QUERY_REQUIRED) && uri->query == NULL)
 	) {
 		php_uri_struct_free(uri);
 		RETURN_VALIDATION_FAILED
