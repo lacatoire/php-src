@@ -522,6 +522,11 @@ really_get_entry:
 		}
 	}
 
+	if (entry->is_mounted && for_write) {
+		spprintf(error, 4096, "phar error: file \"%s\" in phar \"%s\" cannot be opened for writing, it is mounted", path, ZSTR_VAL(fname));
+		return FAILURE;
+	}
+
 	if (entry->is_modified && !for_write) {
 		spprintf(error, 4096, "phar error: file \"%s\" in phar \"%s\" cannot be opened for reading, writable file pointers are open", path, ZSTR_VAL(fname));
 		return FAILURE;
