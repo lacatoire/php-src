@@ -30,6 +30,9 @@ zend_result php_filter_callback(PHP_INPUT_FILTER_PARAM_DECL)
 	zval_ptr_dtor(value);
 
 	if (!Z_ISUNDEF(retval)) {
+		if (Z_ISREF(retval)) {
+			zend_unwrap_reference(&retval);
+		}
 		ZVAL_COPY_VALUE(value, &retval);
 	} else {
 		ZVAL_NULL(value);
