@@ -1103,6 +1103,13 @@ finish:
 			/* Save current line as the last line so it gets parsed in the next round. */
 			smart_str_appendl(&last_header, http_header_line, http_header_line_length);
 		} else {
+			if (!php_stream_eof(stream)) {
+				/* timeout, the other headers may still come */
+				php_stream_close(stream);
+				stream = NULL;
+				php_stream_wrapper_log_warn(wrapper, context, options, ProtocolError, "HTTP request failed!");
+				goto out;
+			}
 			break;
 		}
 	}
