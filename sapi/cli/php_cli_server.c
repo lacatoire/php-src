@@ -629,12 +629,13 @@ static void sapi_cli_server_register_known_var_char(zval *track_vars_array,
 	const char *var_name, size_t var_name_len, const char *value, size_t value_len)
 {
 	zval new_entry;
+	char *new_value = (char *) value;
 
-	if (!value) {
+	if (!value || !sapi_module.input_filter(PARSE_SERVER, var_name, &new_value, value_len, &value_len)) {
 		return;
 	}
 
-	ZVAL_STRINGL_FAST(&new_entry, value, value_len);
+	ZVAL_STRINGL_FAST(&new_entry, new_value, value_len);
 
 	php_register_known_variable(var_name, var_name_len, &new_entry, track_vars_array);
 }
@@ -642,15 +643,10 @@ static void sapi_cli_server_register_known_var_char(zval *track_vars_array,
 static void sapi_cli_server_register_known_var_str(zval *track_vars_array,
 	const char *var_name, size_t var_name_len, /* const */ zend_string *value)
 {
-	zval new_entry;
-
-	if (!value) {
-		return;
+	if (value) {
+		sapi_cli_server_register_known_var_char(track_vars_array,
+			var_name, var_name_len, ZSTR_VAL(value), ZSTR_LEN(value));
 	}
-
-	ZVAL_STR_COPY(&new_entry, value);
-
-	php_register_known_variable(var_name, var_name_len, &new_entry, track_vars_array);
 }
 
 /* The entry zval will always contain a zend_string* */
