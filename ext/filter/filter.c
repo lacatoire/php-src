@@ -306,7 +306,7 @@ static void php_zval_filter(zval *value, zend_long filter, zend_long flags, zval
 	}
 
 handle_default:
-	if (options && Z_TYPE_P(options) == IS_ARRAY &&
+	if (options && Z_TYPE_P(options) == IS_ARRAY && !(flags & FILTER_THROW_ON_FAILURE) &&
 		((flags & FILTER_NULL_ON_FAILURE && Z_TYPE_P(value) == IS_NULL) ||
 		(!(flags & FILTER_NULL_ON_FAILURE) && Z_TYPE_P(value) == IS_FALSE))) {
 		zval *tmp;
