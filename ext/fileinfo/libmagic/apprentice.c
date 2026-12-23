@@ -1488,7 +1488,7 @@ apprentice_load(struct magic_set *ms, const char *fn, int action)
 	/* load directory or file */
 	/* FIXME: Read file names and sort them to prevent
 	   non-determinism. See Debian bug #488562. */
-	if (php_sys_stat(fn, &st) == 0 && S_ISDIR(st.st_mode)) {
+	if (VCWD_STAT(fn, &st) == 0 && S_ISDIR(st.st_mode)) {
 		int mflen;
 		char mfn[MAXPATHLEN];
 
@@ -1505,7 +1505,7 @@ apprentice_load(struct magic_set *ms, const char *fn, int action)
 				php_stream_closedir(dir);
 				goto out;
 			}
-			if (zend_stat(mfn, &st) == -1 || !S_ISREG(st.st_mode)) {
+			if (VCWD_STAT(mfn, &st) == -1 || !S_ISREG(st.st_mode)) {
 				continue;
 			}
 			if (files >= maxfiles) {

@@ -395,7 +395,7 @@ diff -u libmagic.orig/apprentice.c libmagic/apprentice.c
 -		dir = opendir(fn);
 +	/* FIXME: Read file names and sort them to prevent
 +	   non-determinism. See Debian bug #488562. */
-+	if (php_sys_stat(fn, &st) == 0 && S_ISDIR(st.st_mode)) {
++	if (VCWD_STAT(fn, &st) == 0 && S_ISDIR(st.st_mode)) {
 +		int mflen;
 +		char mfn[MAXPATHLEN];
 +
@@ -420,7 +420,7 @@ diff -u libmagic.orig/apprentice.c libmagic/apprentice.c
  			}
 -			if (stat(mfn, &st) == -1 || !S_ISREG(st.st_mode)) {
 -				free(mfn);
-+			if (zend_stat(mfn, &st) == -1 || !S_ISREG(st.st_mode)) {
++			if (VCWD_STAT(mfn, &st) == -1 || !S_ISREG(st.st_mode)) {
  				continue;
  			}
  			if (files >= maxfiles) {
