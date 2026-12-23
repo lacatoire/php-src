@@ -1352,6 +1352,9 @@ PHP_FUNCTION(stream_get_line)
 		Z_PARAM_STRING(str, str_len)
 	ZEND_PARSE_PARAMETERS_END();
 
+	/* converting the arguments can close the stream */
+	php_stream_from_zval(stream, ZEND_CALL_ARG(execute_data, 1));
+
 	if (max_length < 0) {
 		zend_argument_value_error(2, "must be greater than or equal to 0");
 		RETURN_THROWS();

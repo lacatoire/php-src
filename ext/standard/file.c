@@ -997,6 +997,9 @@ PHPAPI PHP_FUNCTION(fwrite)
 		Z_PARAM_LONG_OR_NULL(maxlen, maxlen_is_null)
 	ZEND_PARSE_PARAMETERS_END();
 
+	/* converting the arguments can close the stream */
+	php_stream_from_zval(stream, ZEND_CALL_ARG(execute_data, 1));
+
 	if (maxlen_is_null) {
 		num_bytes = inputlen;
 	} else if (maxlen <= 0) {
@@ -1659,6 +1662,9 @@ PHP_FUNCTION(fputcsv)
 		Z_PARAM_STR(escape_str)
 		Z_PARAM_STR_OR_NULL(eol_str)
 	ZEND_PARSE_PARAMETERS_END();
+
+	/* converting the arguments can close the stream */
+	php_stream_from_zval(stream, ZEND_CALL_ARG(execute_data, 1));
 
 	if (delimiter_str != NULL) {
 		/* Make sure that there is at least one character in string */
