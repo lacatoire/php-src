@@ -1567,6 +1567,10 @@ PHPAPI ssize_t _php_stream_passthru(php_stream * stream STREAMS_DC)
 	char buf[8192];
 	ssize_t b;
 
+	/* an output callback must not close the stream */
+	uint32_t orig_no_fclose = stream->flags & PHP_STREAM_FLAG_NO_FCLOSE;
+	stream->flags |= PHP_STREAM_FLAG_NO_FCLOSE;
+
 	if (php_stream_mmap_possible(stream)) {
 		char *p;
 		size_t mapped;
@@ -1585,6 +1589,8 @@ PHPAPI ssize_t _php_stream_passthru(php_stream * stream STREAMS_DC)
 			} while (b > 0 && mapped > bcount);
 
 			php_stream_mmap_unmap_ex(stream, mapped);
+			stream->flags &= ~PHP_STREAM_FLAG_NO_FCLOSE;
+			stream->flags |= orig_no_fclose;
 
 			return bcount;
 		}
@@ -1597,6 +1603,9 @@ PHPAPI ssize_t _php_stream_passthru(php_stream * stream STREAMS_DC)
 		PHPWRITE(buf, b);
 		bcount += b;
 	}
+
+	stream->flags &= ~PHP_STREAM_FLAG_NO_FCLOSE;
+	stream->flags |= orig_no_fclose;
 
 	if (b < 0 && bcount == 0) {
 		return b;
