@@ -19,6 +19,7 @@
 #include "php_network.h"
 #include "php_open_temporary_file.h"
 #include "ext/standard/file.h"
+#include "ext/standard/basic_functions.h"
 #include "ext/standard/flock_compat.h"
 #include "ext/standard/php_filestat.h"
 #include <stddef.h>
@@ -1363,6 +1364,10 @@ static int php_plain_files_rename(php_stream_wrapper *wrapper, const char *url_f
 # if !defined(ZTS) && !defined(TSRM_WIN32)
 			/* not sure what to do in ZTS case, umask is not thread-safe */
 			int oldmask = umask(077);
+			if (BG(umask) == -1) {
+				/* restored at the end of the request in case of a fatal error */
+				BG(umask) = oldmask;
+			}
 # endif
 			int success = 0;
 			if (php_copy_file(url_from, url_to) == SUCCESS) {
