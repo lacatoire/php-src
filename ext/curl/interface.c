@@ -1504,7 +1504,9 @@ static inline zend_result build_mime_structure_from_hash(php_curl *ch, zval *zpo
 				ZVAL_COPY(&ch->postfields, zpostfields);
 
 				if ((stream = php_stream_open_wrapper(ZSTR_VAL(postval), "rb", STREAM_MUST_SEEK, NULL))) {
-					if (!stream->readfilters.head && !php_stream_stat(stream, &ssb)) {
+					/* the size of a pipe is 0, it must not be taken as the exact size */
+					if (!stream->readfilters.head && !php_stream_stat(stream, &ssb)
+					 && (ssb.sb.st_size > 0 || S_ISREG(ssb.sb.st_mode))) {
 						filesize = ssb.sb.st_size;
 					}
 				} else {
