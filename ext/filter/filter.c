@@ -450,7 +450,14 @@ static zval *php_filter_get_storage(zend_long arg)/* {{{ */
 			if (PG(auto_globals_jit)) {
 				zend_is_auto_global(ZSTR_KNOWN(ZEND_STR_AUTOGLOBAL_ENV));
 			}
-			array_ptr = !Z_ISUNDEF(IF_G(env_array)) ? &IF_G(env_array) : &PG(http_globals)[TRACK_VARS_ENV];
+			array_ptr = &PG(http_globals)[TRACK_VARS_ENV];
+			if (!Z_ISUNDEF(IF_G(env_array))) {
+				/* FPM only passes the FastCGI parameters through the filter */
+				if (Z_TYPE_P(array_ptr) == IS_ARRAY) {
+					zend_hash_merge(Z_ARRVAL(IF_G(env_array)), Z_ARRVAL_P(array_ptr), zval_add_ref, /* overwrite */ false);
+				}
+				array_ptr = &IF_G(env_array);
+			}
 			break;
 		default:
 			zend_argument_value_error(1, "must be an INPUT_* constant");
