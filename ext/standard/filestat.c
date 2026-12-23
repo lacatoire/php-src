@@ -339,7 +339,9 @@ static void php_do_chgrp(INTERNAL_FUNCTION_PARAMETERS, int do_lchgrp) /* {{{ */
 				value = &group_long;
 			}
 
-			RETURN_BOOL(wrapper->wops->stream_metadata(wrapper, filename, option, value, NULL));
+			RETVAL_BOOL(wrapper->wops->stream_metadata(wrapper, filename, option, value, NULL));
+			php_clear_stat_cache(0, NULL, 0);
+			return;
 		} else {
 #ifndef PHP_WIN32
 /* On Windows, we expect regular chgrp to fail silently by default */
@@ -476,7 +478,9 @@ static void php_do_chown(INTERNAL_FUNCTION_PARAMETERS, int do_lchown) /* {{{ */
 				value = &user_long;
 			}
 
-			RETURN_BOOL(wrapper->wops->stream_metadata(wrapper, filename, option, value, NULL));
+			RETVAL_BOOL(wrapper->wops->stream_metadata(wrapper, filename, option, value, NULL));
+			php_clear_stat_cache(0, NULL, 0);
+			return;
 		} else {
 #ifndef PHP_WIN32
 /* On Windows, we expect regular chown to fail silently by default */
@@ -560,11 +564,9 @@ PHP_FUNCTION(chmod)
 	wrapper = php_stream_locate_url_wrapper(filename, NULL, 0);
 	if(wrapper != &php_plain_files_wrapper || strncasecmp("file://", filename, 7) == 0) {
 		if(wrapper && wrapper->wops->stream_metadata) {
-			if(wrapper->wops->stream_metadata(wrapper, filename, PHP_STREAM_META_ACCESS, &mode, NULL)) {
-				RETURN_TRUE;
-			} else {
-				RETURN_FALSE;
-			}
+			RETVAL_BOOL(wrapper->wops->stream_metadata(wrapper, filename, PHP_STREAM_META_ACCESS, &mode, NULL));
+			php_clear_stat_cache(0, NULL, 0);
+			return;
 		} else {
 			php_error_docref(NULL, E_WARNING, "Cannot call chmod() for a non-standard stream");
 			RETURN_FALSE;
@@ -630,7 +632,9 @@ PHP_FUNCTION(touch)
 	wrapper = php_stream_locate_url_wrapper(filename, NULL, 0);
 	if(wrapper != &php_plain_files_wrapper || strncasecmp("file://", filename, 7) == 0) {
 		if(wrapper && wrapper->wops->stream_metadata) {
-			RETURN_BOOL(wrapper->wops->stream_metadata(wrapper, filename, PHP_STREAM_META_TOUCH, newtime, NULL));
+			RETVAL_BOOL(wrapper->wops->stream_metadata(wrapper, filename, PHP_STREAM_META_TOUCH, newtime, NULL));
+			php_clear_stat_cache(0, NULL, 0);
+			return;
 		} else {
 			php_stream *stream;
 			if(!filetime_is_null || !fileatime_is_null) {

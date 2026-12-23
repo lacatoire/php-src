@@ -1180,6 +1180,7 @@ PHP_FUNCTION(rmdir)
 
 	php_stream_error_operation_begin();
 	RETVAL_BOOL(php_stream_rmdir(dir, REPORT_ERRORS, context));
+	php_clear_stat_cache(0, NULL, 0);
 	php_stream_error_operation_end(context);
 }
 /* }}} */
@@ -1303,6 +1304,7 @@ PHP_FUNCTION(rename)
 	}
 
 	RETVAL_BOOL(wrapper->wops->rename(wrapper, old_name, new_name, REPORT_ERRORS, context));
+	php_clear_stat_cache(0, NULL, 0);
 	php_stream_error_operation_end(context);
 }
 /* }}} */
@@ -1339,6 +1341,7 @@ PHP_FUNCTION(unlink)
 		RETURN_FALSE;
 	}
 	RETVAL_BOOL(wrapper->wops->unlink(wrapper, filename, REPORT_ERRORS, context));
+	php_clear_stat_cache(0, NULL, 0);
 	php_stream_error_operation_end(context);
 }
 /* }}} */
