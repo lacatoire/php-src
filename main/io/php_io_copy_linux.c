@@ -40,6 +40,10 @@ static inline ssize_t php_copy_file_range(
 #include <netinet/tcp.h>
 #endif
 
+/* Kernel MAX_RW_COUNT; a larger len fails the pos + len overflow check with
+ * EINVAL once a file sits at a non-zero offset. */
+#define PHP_IO_RW_MAX ((size_t) 0x7ffff000)
+
 static inline int php_io_linux_wait_for_data(php_io_fd *fd)
 {
 	if (fd->fd_type != PHP_IO_FD_SOCKET || !fd->is_blocked) {
@@ -107,7 +111,7 @@ static zend_result php_io_linux_sendfile(int src_fd, int dest_fd, size_t maxlen,
 	size_t remaining = (maxlen == PHP_IO_COPY_ALL) ? SIZE_MAX : maxlen;
 
 	while (remaining > 0) {
-		size_t to_send = (remaining < SSIZE_MAX) ? remaining : SSIZE_MAX;
+		size_t to_send = (remaining < PHP_IO_RW_MAX) ? remaining : PHP_IO_RW_MAX;
 		ssize_t result = sendfile(dest_fd, src_fd, NULL, to_send);
 
 		if (result > 0) {
@@ -152,10 +156,6 @@ static zend_result php_io_linux_sendfile(int src_fd, int dest_fd, size_t maxlen,
  * fcntl() simply leaves the kernel default (64 KiB) in place. */
 #define PHP_IO_PIPE_SIZE (1 << 20)
 
-/* Kernel MAX_RW_COUNT; a larger len fails the pos + len overflow check with
- * EINVAL once a file destination sits at a non-zero offset. */
-#define PHP_IO_SPLICE_MAX ((size_t) 0x7ffff000)
-
 /* SPLICE_F_MORE corks the socket the same way MSG_MORE does, letting the kernel
  * coalesce splices into full segments. The final partial segment is not flushed
  * by the kernel until the cork timer (<= 200 ms) expires or the socket is next
@@ -192,7 +192,7 @@ static zend_result php_io_linux_splice_from_pipe(php_io_fd *src, php_io_fd *dest
 			break;
 		}
 
-		size_t to_copy = (remaining < PHP_IO_SPLICE_MAX) ? remaining : PHP_IO_SPLICE_MAX;
+		size_t to_copy = (remaining < PHP_IO_RW_MAX) ? remaining : PHP_IO_RW_MAX;
 		ssize_t spliced = splice(src->fd, NULL, dest_fd, NULL, to_copy, out_flags);
 
 		if (spliced > 0) {
