@@ -666,8 +666,7 @@ static ssize_t php_userstreamop_read(php_stream *stream, char *buf, size_t count
 		php_error_docref(NULL, E_WARNING,
 				"%s::" USERSTREAM_EOF " is not implemented! Assuming EOF",
 				ZSTR_VAL(us->wrapper->ce->name));
-		stream->eof = 1;
-		goto err;
+		ZVAL_TRUE(&retval);
 	}
 	if (UNEXPECTED(Z_ISUNDEF(retval))) {
 		stream->eof = 1;
