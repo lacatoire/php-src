@@ -4121,6 +4121,8 @@ static bool exif_process_IFD_in_TIFF_impl(image_info_type *ImageInfo, size_t dir
 #endif
 			/* now we have the directory we can look how long it should be */
 			ifd_size = dir_size;
+			/* the thumbnail must not replace the size of the main image */
+			bool set_size = section_index != SECTION_THUMBNAIL || !ImageInfo->Width;
 			for(i=0;i<num_entries;i++) {
 				dir_entry 	 = ImageInfo->file.list[sn].data+2+i*12;
 				entry_tag    = php_ifd_get16u(dir_entry+0, ImageInfo->motorola_intel);
@@ -4150,7 +4152,7 @@ static bool exif_process_IFD_in_TIFF_impl(image_info_type *ImageInfo, size_t dir
 							entry_value  = php_ifd_get32s(dir_entry+8, ImageInfo->motorola_intel);
 							break;
 					}
-					switch(entry_tag) {
+					if (set_size) switch(entry_tag) {
 						case TAG_IMAGEWIDTH:
 						case TAG_COMP_IMAGE_WIDTH:
 							ImageInfo->Width  = entry_value;
