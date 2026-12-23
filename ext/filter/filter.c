@@ -406,6 +406,7 @@ static void php_zval_filter_recursive(zval *value, zend_long filter, zend_long f
 		Z_PROTECT_RECURSION_P(value);
 
 		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(value), element) {
+			zval *orig = element;
 			ZVAL_DEREF(element);
 			if (Z_TYPE_P(element) == IS_ARRAY) {
 				SEPARATE_ARRAY(element);
@@ -414,6 +415,11 @@ static void php_zval_filter_recursive(zval *value, zend_long filter, zend_long f
 					Z_UNPROTECT_RECURSION_P(value);
 					return;
 				}
+			} else if (Z_ISREF_P(orig) && ZEND_REF_HAS_TYPE_SOURCES(Z_REF_P(orig))) {
+				zval result;
+				ZVAL_COPY(&result, element);
+				php_zval_filter(&result, filter, flags, options, charset, copy);
+				zend_try_assign_typed_ref_zval(Z_REF_P(orig), &result);
 			} else {
 				php_zval_filter(element, filter, flags, options, charset, copy);
 			}
