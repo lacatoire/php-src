@@ -927,6 +927,11 @@ PHPAPI PHP_FUNCTION(fgets)
 		Z_PARAM_LONG_OR_NULL(len, len_is_null)
 	ZEND_PARSE_PARAMETERS_END();
 
+	if (!len_is_null && len <= 0) {
+		zend_argument_value_error(2, "must be greater than 0");
+		RETURN_THROWS();
+	}
+
 	php_stream_error_operation_begin();
 	if (len_is_null) {
 		/* ask streams to give us a buffer of an appropriate size */
@@ -944,11 +949,6 @@ PHPAPI PHP_FUNCTION(fgets)
 		}
 		RETVAL_STR(str);
 	} else {
-		if (len <= 0) {
-			zend_argument_value_error(2, "must be greater than 0");
-			RETURN_THROWS();
-		}
-
 		str = zend_string_alloc(len, 0);
 		buf = php_stream_get_line(stream, ZSTR_VAL(str), len, &line_len);
 		php_stream_error_operation_end_for_stream(stream);
