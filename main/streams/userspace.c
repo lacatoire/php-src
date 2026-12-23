@@ -624,13 +624,13 @@ static ssize_t php_userstreamop_read(php_stream *stream, char *buf, size_t count
 	zend_result call_result = zend_call_method_if_exists(Z_OBJ(us->object), func_name, &retval, 1, args);
 	zend_string_release_ex(func_name, false);
 
-	if (UNEXPECTED(Z_ISUNDEF(retval))) {
-		goto err;
-	}
-
 	if (UNEXPECTED(call_result == FAILURE)) {
 		php_error_docref(NULL, E_WARNING, "%s::" USERSTREAM_READ " is not implemented!",
 				ZSTR_VAL(us->wrapper->ce->name));
+		goto err;
+	}
+
+	if (UNEXPECTED(Z_ISUNDEF(retval))) {
 		goto err;
 	}
 
