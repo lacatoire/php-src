@@ -798,7 +798,9 @@ PHP_FUNCTION(get_browser)
 
 	HashTable *target_ht = return_array ? Z_ARRVAL_P(return_value) : Z_OBJPROP_P(return_value);
 
-	while (found_entry->parent) {
+	/* a longer chain than the number of sections contains a cycle */
+	uint32_t max_parents = zend_hash_num_elements(bdata->htab);
+	while (found_entry->parent && max_parents-- > 0) {
 		found_entry = zend_hash_find_ptr(bdata->htab, found_entry->parent);
 		if (found_entry == NULL) {
 			break;
