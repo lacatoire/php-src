@@ -957,7 +957,7 @@ static int phar_zip_changed_apply_int(phar_entry_info *entry, void *arg) /* {{{ 
 		}
 
 		/* we can be modified and already be compressed, such as when chmod() is executed */
-		if (entry->flags & PHAR_ENT_COMPRESSION_MASK && (entry->old_flags == entry->flags || !entry->old_flags)) {
+		if (entry->fp_type != PHAR_MOD && entry->flags & PHAR_ENT_COMPRESSION_MASK && (entry->old_flags == entry->flags || !entry->old_flags)) {
 			not_really_modified = 1;
 			goto is_compressed;
 		}
