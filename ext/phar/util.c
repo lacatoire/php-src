@@ -895,6 +895,11 @@ zend_result phar_open_entry_fp(phar_entry_info *entry, char **error, int follow_
 		if (!entry->fp) {
 			entry->fp = php_stream_open_wrapper(entry->tmp, "rb", STREAM_MUST_SEEK|0, NULL);
 		}
+		php_stream_statbuf ssb;
+		if (entry->fp && php_stream_stat(entry->fp, &ssb) == SUCCESS) {
+			/* the file may have changed since it was mounted */
+			entry->uncompressed_filesize = entry->compressed_filesize = ssb.sb.st_size;
+		}
 		return SUCCESS;
 	}
 
