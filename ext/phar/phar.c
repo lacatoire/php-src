@@ -2181,11 +2181,14 @@ char *phar_fix_filepath(char *path, size_t *new_len, int use_cwd) /* {{{ */
 	char *ptr;
 	char *tok;
 	size_t ptr_length, path_length = *new_len;
+	bool relative = false;
 
 	if (PHAR_G(cwd_len) && use_cwd && path_length > 2 && path[0] == '.' && path[1] == '/') {
-		newpath_len = PHAR_G(cwd_len);
+		newpath_len = PHAR_G(cwd_len) + 1;
 		newpath = emalloc(strlen(path) + newpath_len + 1);
-		memcpy(newpath, PHAR_G(cwd), newpath_len);
+		newpath[0] = '/';
+		memcpy(newpath + 1, PHAR_G(cwd), newpath_len - 1);
+		relative = true;
 	} else {
 		newpath = emalloc(strlen(path) + 2);
 		newpath[0] = '/';
@@ -2234,9 +2237,7 @@ last_time:
 				newpath_len--;
 			}
 
-			if (newpath[0] != '/') {
-				newpath[newpath_len] = '\0';
-			} else if (newpath_len > 1) {
+			if (newpath_len > 1) {
 				--newpath_len;
 			}
 		} else if (!IS_DIRECTORY_CURRENT(tok, ptr_length)) {
@@ -2268,6 +2269,10 @@ last_time:
 	}
 
 	efree(path);
+	if (relative && newpath_len > 1) {
+		/* the current directory has no leading slash */
+		memmove(newpath, newpath + 1, --newpath_len);
+	}
 	*new_len = newpath_len;
 	newpath[newpath_len] = '\0';
 	return erealloc(newpath, newpath_len + 1);
