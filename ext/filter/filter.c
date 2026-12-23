@@ -403,9 +403,12 @@ static void php_zval_filter_recursive(zval *value, zend_long filter, zend_long f
 		if (Z_IS_RECURSIVE_P(value)) {
 			return;
 		}
-		Z_PROTECT_RECURSION_P(value);
+		/* The callback can release the array */
+		zend_array *array = Z_ARR_P(value);
+		GC_ADDREF(array);
+		GC_PROTECT_RECURSION(array);
 
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(value), element) {
+		ZEND_HASH_FOREACH_VAL(array, element) {
 			ZVAL_DEREF(element);
 			if (Z_TYPE_P(element) == IS_ARRAY) {
 				SEPARATE_ARRAY(element);
@@ -418,7 +421,8 @@ static void php_zval_filter_recursive(zval *value, zend_long filter, zend_long f
 				php_zval_filter(element, filter, flags, options, charset, copy);
 			}
 		} ZEND_HASH_FOREACH_END();
-		Z_UNPROTECT_RECURSION_P(value);
+		GC_UNPROTECT_RECURSION(array);
+		zend_array_release(array);
 	} else {
 		php_zval_filter(value, filter, flags, options, charset, copy);
 	}
