@@ -464,6 +464,9 @@ PHP_FUNCTION(file_put_contents)
 	}
 
 	context = php_stream_context_from_zval(zcontext, flags & PHP_FILE_NO_DEFAULT_CONTEXT);
+	if (EG(exception)) {
+		RETURN_THROWS();
+	}
 
 	if (flags & PHP_FILE_APPEND) {
 		mode[0] = 'a';
@@ -745,6 +748,9 @@ PHP_FUNCTION(fopen)
 	ZEND_PARSE_PARAMETERS_END();
 
 	context = php_stream_context_from_zval(zcontext, 0);
+	if (EG(exception)) {
+		RETURN_THROWS();
+	}
 
 	stream = php_stream_open_wrapper_ex(filename, mode, (use_include_path ? USE_PATH : 0) | REPORT_ERRORS, NULL, context);
 
