@@ -4286,6 +4286,11 @@ static bool exif_process_IFD_in_TIFF_impl(image_info_type *ImageInfo, size_t dir
 				if (next_offset && section_index != SECTION_THUMBNAIL) {
 					/* this should be a thumbnail IFD */
 					/* the thumbnail itself is stored at Tag=StripOffsets */
+					if (!ImageInfo->Thumbnail.offset || !ImageInfo->Thumbnail.size) {
+						/* The SUB_IFD was not a thumbnail, forget its dimensions */
+						ImageInfo->Thumbnail.width = 0;
+						ImageInfo->Thumbnail.height = 0;
+					}
 #ifdef EXIF_DEBUG
 					exif_error_docref(NULL EXIFERR_CC, ImageInfo, E_NOTICE, "Read next IFD (THUMBNAIL) at x%04X", next_offset);
 #endif
