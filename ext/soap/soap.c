@@ -90,6 +90,7 @@ static void soap_error_handler(int error_num, zend_string *error_filename, uint3
 	zend_object* _old_error_object = Z_OBJ(SOAP_GLOBAL(error_object));\
 	int _old_soap_version = SOAP_GLOBAL(soap_version);\
 	bool _old_in_compilation = CG(in_compilation); \
+	int _old_error_reporting = EG(error_reporting); \
 	zend_execute_data *_old_current_execute_data = EG(current_execute_data); \
 	zval *_old_stack_top = EG(vm_stack_top); \
 	bool _bailout = false;\
@@ -101,6 +102,7 @@ static void soap_error_handler(int error_num, zend_string *error_filename, uint3
 #define SOAP_CLIENT_END_CODE() \
 	} zend_catch {\
 		CG(in_compilation) = _old_in_compilation; \
+		EG(error_reporting) = _old_error_reporting; \
 		EG(current_execute_data) = _old_current_execute_data; \
 		if (EG(exception) == NULL || \
 		    !instanceof_function(EG(exception)->ce, soap_fault_class_entry)) {\
