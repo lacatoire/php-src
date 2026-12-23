@@ -221,7 +221,7 @@ typedef struct _phar_entry_info {
 	/* position in the manifest */
 	uint32_t                     manifest_pos;
 	/* for stat */
-	unsigned short           inode;
+	zend_ulong               inode;
 
 	bool             is_crc_checked:1;
 	bool             is_modified:1;
@@ -415,7 +415,7 @@ static inline void phar_set_inode(phar_entry_info *entry) /* {{{ */
 		size_t len2 = MIN(tmp_len - len1, ZSTR_LEN(entry->filename));
 		memcpy(tmp + len1, ZSTR_VAL(entry->filename), len2);
 
-		entry->inode = (unsigned short) zend_hash_func(tmp, tmp_len);
+		entry->inode = ZEND_LONG_MAX & zend_hash_func(tmp, tmp_len);
 	} else {
 		entry->inode = (unsigned short) zend_string_hash_val(entry->filename);
 	}
