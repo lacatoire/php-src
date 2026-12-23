@@ -2769,6 +2769,7 @@ int phar_flush_ex(phar_archive_data *phar, zend_string *user_stub, bool is_defau
 			if (entry->fp_type == PHAR_UFP) {
 				/* reset so we can copy the compressed data over */
 				entry->fp_type = PHAR_FP;
+				entry->offset = entry->offset_abs;
 			}
 			continue;
 		}
