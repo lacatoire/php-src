@@ -334,8 +334,9 @@ PHP_FUNCTION(mail)
 		subject_r = subject;
 	}
 
-	zend_string *force_extra_parameters = zend_ini_str_literal("mail.force_extra_parameters");
-	if (force_extra_parameters && ZSTR_LEN(force_extra_parameters) > 0) {
+	/* An empty value also replaces the parameters of the script, unlike an unset one */
+	zend_string *force_extra_parameters = zend_ini_str_ex(ZEND_STRL("mail.force_extra_parameters"), false, NULL);
+	if (force_extra_parameters) {
 		extra_cmd = php_escape_shell_cmd(force_extra_parameters);
 	} else if (extra_cmd) {
 		extra_cmd = php_escape_shell_cmd(extra_cmd);
