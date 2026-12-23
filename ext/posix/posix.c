@@ -606,11 +606,19 @@ PHP_FUNCTION(posix_mkfifo)
 		RETURN_FALSE;
 	}
 
-	result = mkfifo(ZSTR_VAL(path), mode);
-	if (result < 0) {
-		POSIX_G(last_error) = errno;
+	char *expanded_path = expand_filepath(ZSTR_VAL(path), NULL);
+	if (!expanded_path) {
+		POSIX_G(last_error) = EIO;
 		RETURN_FALSE;
 	}
+
+	result = mkfifo(expanded_path, mode);
+	if (result < 0) {
+		POSIX_G(last_error) = errno;
+		efree(expanded_path);
+		RETURN_FALSE;
+	}
+	efree(expanded_path);
 
 	RETURN_TRUE;
 }
@@ -652,11 +660,19 @@ PHP_FUNCTION(posix_mknod)
 		}
 	}
 
-	result = mknod(ZSTR_VAL(path), mode, php_dev);
-	if (result < 0) {
-		POSIX_G(last_error) = errno;
+	char *expanded_path = expand_filepath(ZSTR_VAL(path), NULL);
+	if (!expanded_path) {
+		POSIX_G(last_error) = EIO;
 		RETURN_FALSE;
 	}
+
+	result = mknod(expanded_path, mode, php_dev);
+	if (result < 0) {
+		POSIX_G(last_error) = errno;
+		efree(expanded_path);
+		RETURN_FALSE;
+	}
+	efree(expanded_path);
 
 	RETURN_TRUE;
 }
@@ -1334,10 +1350,19 @@ PHP_FUNCTION(posix_pathconf)
 		RETURN_FALSE;
 	}
 
-	ret = pathconf(path, name);
+	char *expanded_path = expand_filepath(path, NULL);
+	if (!expanded_path) {
+		POSIX_G(last_error) = EIO;
+		RETURN_FALSE;
+	}
 
-	if (ret < 0 && errno != 0) {
-		POSIX_G(last_error) = errno;
+	errno = 0;
+	ret = pathconf(expanded_path, name);
+	int pathconf_errno = errno;
+	efree(expanded_path);
+
+	if (ret < 0 && pathconf_errno != 0) {
+		POSIX_G(last_error) = pathconf_errno;
 		RETURN_FALSE;
 	}
 
