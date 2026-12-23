@@ -3524,7 +3524,11 @@ static bool exif_process_IFD_TAG_impl(image_info_type *ImageInfo, char *dir_entr
 				/* Inidcates the distacne the autofocus camera is focused to.
 				   Tends to be less accurate as distance increases. */
 				REQUIRE_NON_EMPTY();
-				ImageInfo->Distance = (float)exif_convert_any_format(value_ptr, format, ImageInfo->motorola_intel);
+				if (format == TAG_FMT_URATIONAL && php_ifd_get32u(value_ptr, ImageInfo->motorola_intel) == 0xFFFFFFFF) {
+					ImageInfo->Distance = -1; /* infinity */
+				} else {
+					ImageInfo->Distance = (float)exif_convert_any_format(value_ptr, format, ImageInfo->motorola_intel);
+				}
 				break;
 
 			case TAG_FOCALPLANE_RESOLUTION_UNIT:
