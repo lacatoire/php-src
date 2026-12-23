@@ -3175,7 +3175,12 @@ ZEND_ATTRIBUTE_NONNULL_ARGS(1, 4) int phar_flush_ex(phar_archive_data *phar, zen
 			/* use the temp stream as our base */
 			phar->fp = newfile;
 		} else {
-			php_stream_copy_to_stream_ex(newfile, phar->fp, PHP_STREAM_COPY_ALL, NULL);
+			if (FAILURE == php_stream_copy_to_stream_ex(newfile, phar->fp, PHP_STREAM_COPY_ALL, NULL)) {
+				php_stream_close(phar->fp);
+				phar->fp = newfile;
+				spprintf(error, 4096, "unable to write new phar \"%s\"", ZSTR_VAL(phar->fname));
+				return EOF;
+			}
 			/* we could also reopen the file in "rb" mode but there is no need for that */
 			php_stream_close(newfile);
 		}

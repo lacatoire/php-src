@@ -1490,7 +1490,15 @@ nocentralerror:
 			return EOF;
 		}
 		php_stream_rewind(pass.filefp);
-		php_stream_copy_to_stream_ex(pass.filefp, phar->fp, PHP_STREAM_COPY_ALL, NULL);
+		if (FAILURE == php_stream_copy_to_stream_ex(pass.filefp, phar->fp, PHP_STREAM_COPY_ALL, NULL)) {
+			php_stream_close(phar->fp);
+			phar->fp = pass.filefp;
+			if (must_close_old_file) {
+				php_stream_close(oldfile);
+			}
+			spprintf(error, 4096, "unable to write new phar \"%s\"", ZSTR_VAL(phar->fname));
+			return EOF;
+		}
 		/* we could also reopen the file in "rb" mode but there is no need for that */
 		php_stream_close(pass.filefp);
 	}
