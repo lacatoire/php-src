@@ -165,7 +165,7 @@ PHP_FUNCTION(finfo_open)
 	}
 
 	if (magic_load(magic, file) == -1) {
-		php_error_docref(NULL, E_WARNING, "Failed to load magic database at \"%s\"", file);
+		php_error_docref(NULL, E_WARNING, "Failed to load magic database at \"%s\"", file ? file : getenv("MAGIC"));
 		magic_close(magic);
 		goto err;
 	}
