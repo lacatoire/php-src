@@ -1775,7 +1775,7 @@ typedef struct {
 typedef union _image_info_value {
 	char 				*s;
 	unsigned            u;
-	int 				i;
+	zend_long 			i;
 	float               f;
 	double              d;
 	signed_rational 	sr;
@@ -2301,7 +2301,7 @@ static void exif_iif_add_value(image_info_type *image_info, int section_index, c
 						break;
 
 					case TAG_FMT_SLONG:
-						info_value->i = php_ifd_get32s(vptr, motorola_intel);
+						info_value->i = (int) php_ifd_get32s(vptr, motorola_intel);
 						break;
 
 					case TAG_FMT_SRATIONAL:
@@ -2340,7 +2340,7 @@ static void exif_iif_add_tag(image_info_type *image_info, int section_index, cha
 /* {{{ exif_iif_add_int
  Add an int value to image_info
 */
-static void exif_iif_add_int(image_info_type *image_info, int section_index, char *name, int value)
+static void exif_iif_add_int(image_info_type *image_info, int section_index, char *name, zend_long value)
 {
 	image_info_data *info_data = exif_alloc_image_info_data(&image_info->info_list[section_index]);
 	info_data->tag    = TAG_NONE;
