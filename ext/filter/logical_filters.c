@@ -409,7 +409,7 @@ void php_filter_float(PHP_INPUT_FILTER_PARAM_DECL) /* {{{ */
 			if (!first && n != 3) {
 				goto error;
 			}
-			if (*str == dec_sep) {
+			if (str < end && *str == dec_sep) {
 				*p++ = '.';
 				str++;
 				while (str < end && *str >= '0' && *str <= '9') {
@@ -427,7 +427,7 @@ void php_filter_float(PHP_INPUT_FILTER_PARAM_DECL) /* {{{ */
 			}
 			break;
 		}
-		if ((flags & FILTER_FLAG_ALLOW_THOUSAND) && strchr(tsd_sep, *str)) {
+		if ((flags & FILTER_FLAG_ALLOW_THOUSAND) && *str && strchr(tsd_sep, *str)) {
 			if (first?(n < 1 || n > 3):(n != 3)) {
 				goto error;
 			}
