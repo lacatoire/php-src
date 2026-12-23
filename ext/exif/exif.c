@@ -4237,6 +4237,16 @@ static bool exif_process_IFD_in_TIFF_impl(image_info_type *ImageInfo, size_t dir
 								break;
 						}
 						entry_offset = php_ifd_get32u(dir_entry+8, ImageInfo->motorola_intel);
+						if (entry_tag == TAG_SUB_IFD && php_ifd_get32u(dir_entry+4, ImageInfo->motorola_intel) > 1) {
+							/* This is the offset of a list of directories, take the first one */
+							char first_offset[4];
+							php_stream_seek(ImageInfo->infile, entry_offset, SEEK_SET);
+							if (exif_read_from_stream_file_looped(ImageInfo->infile, first_offset, 4) != 4) {
+								EXIF_ERRLOG_FILEEOF(ImageInfo)
+								return false;
+							}
+							entry_offset = php_ifd_get32u(first_offset, ImageInfo->motorola_intel);
+						}
 #ifdef EXIF_DEBUG
 						exif_error_docref(NULL EXIFERR_CC, ImageInfo, E_NOTICE, "Next IFD: %s @0x%04X", exif_get_sectionname(sub_section_index), entry_offset);
 #endif
