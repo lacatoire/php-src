@@ -494,7 +494,7 @@ php_stream * php_stream_url_wrap_ftp(php_stream_wrapper *wrapper, const char *pa
 		sizestr = strchr(tmp_line, ' ');
 		if (sizestr) {
 			sizestr++;
-			file_size = atoi(sizestr);
+			file_size = ZEND_STRTOL(sizestr, NULL, 10);
 			php_stream_notify_file_size(context, file_size, tmp_line, result);
 		}
 	} else if (read_write == 2) {
@@ -826,7 +826,7 @@ static int php_stream_ftp_url_stat(php_stream_wrapper *wrapper, const char *url,
 			goto stat_errexit;
 		}
 	} else {
-		ssb->sb.st_size = atoi(tmp_line + 4);
+		ssb->sb.st_size = ZEND_STRTOL(tmp_line + 4, NULL, 10);
 	}
 
 	php_stream_printf(stream, "MDTM %s\r\n", (resource->path != NULL ? ZSTR_VAL(resource->path) : "/"));
