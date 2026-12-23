@@ -4520,7 +4520,13 @@ static bool exif_read_from_stream(image_info_type *ImageInfo, php_stream *stream
 		php_stream_seek(stream, 0, SEEK_SET);
 	}
 
+	/* An error handler must not close the stream */
+	uint32_t no_fclose = stream->flags & PHP_STREAM_FLAG_NO_FCLOSE;
+	stream->flags |= PHP_STREAM_FLAG_NO_FCLOSE;
 	ret = exif_read_from_impl(ImageInfo, stream, read_thumbnail, read_all);
+	if (!no_fclose) {
+		stream->flags &= ~PHP_STREAM_FLAG_NO_FCLOSE;
+	}
 
 	if (old_pos) {
 		php_stream_seek(stream, old_pos, SEEK_SET);
