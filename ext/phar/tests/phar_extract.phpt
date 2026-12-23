@@ -131,13 +131,14 @@ rmdir($e);
 %sextract%cfile1.txt
 %sextract%cfile2.txt
 %sextract%cone
+%sextract%cone%clevel
 %sextract%csubdir
 %sextract%csubdir%cectory
 %sextract%csubdir%cectory%cfile.txt
 string(2) "hi"
 string(3) "hi3"
 string(3) "hi2"
-bool(false)
+bool(true)
 Phar::extractTo(): Argument #2 ($files) must be of type array|string|null, stdClass given
 Phar::extractTo(): Argument #1 ($directory) must be of type string, array given
 Invalid argument, extraction path must be non-zero length

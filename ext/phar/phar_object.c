@@ -4288,7 +4288,9 @@ static zend_result phar_extract_file(bool overwrite, phar_entry_info *entry, cha
 	/* perform dirname */
 	slash = zend_memrchr(filename, '/', filename_len);
 
-	if (slash) {
+	if (entry->is_dir) {
+		/* the directory itself has to be created */
+	} else if (slash) {
 		fullpath[dest_len + (slash - filename) + 1] = '\0';
 	} else {
 		fullpath[dest_len] = '\0';
