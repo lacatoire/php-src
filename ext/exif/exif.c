@@ -3794,6 +3794,11 @@ static void exif_process_APP1(image_info_type *ImageInfo, char *CharBuf, size_t 
 {
 	/* Check the APP1 for Exif Identifier Code */
 	static const uchar ExifHeader[] = {0x45, 0x78, 0x69, 0x66, 0x00, 0x00};
+	static const char XmpHeader[] = "http://ns.adobe.com/";
+	if (length >= 2 + sizeof(XmpHeader) - 1 && !memcmp(CharBuf+2, XmpHeader, sizeof(XmpHeader) - 1)) {
+		/* APP1 is also used by XMP */
+		return;
+	}
 	if (length <= 8 || memcmp(CharBuf+2, ExifHeader, 6)) {
 		exif_error_docref(NULL EXIFERR_CC, ImageInfo, E_WARNING, "Incorrect APP1 Exif Identifier Code");
 		return;
