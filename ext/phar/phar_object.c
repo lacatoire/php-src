@@ -1504,6 +1504,12 @@ static int phar_build(zend_object_iterator *iter, void *puser) /* {{{ */
 							return ZEND_HASH_APPLY_STOP;
 						}
 
+						if (php_stream_stat_path(fname, &ssb) == 0 && S_ISDIR(ssb.sb.st_mode)) {
+							/* ignore directories */
+							efree(fname);
+							return ZEND_HASH_APPLY_KEEP;
+						}
+
 						fname_len = strlen(fname);
 						save = fname;
 						goto phar_spl_fileinfo;
