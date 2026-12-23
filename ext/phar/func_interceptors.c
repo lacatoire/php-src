@@ -87,6 +87,17 @@ skip_phar:
 }
 /* }}} */
 
+/* The files of a mounted directory are only added to the manifest when they are used */
+static phar_entry_info *phar_find_relative_entry(phar_archive_data *phar, char *path, size_t path_len)
+{
+	phar_entry_info *entry = zend_hash_str_find_ptr(&phar->manifest, path, path_len);
+
+	if (!entry && HT_IS_INITIALIZED(&phar->mounted_dirs) && zend_hash_num_elements(&phar->mounted_dirs)) {
+		entry = phar_get_entry_info(phar, path, path_len, NULL, 0);
+	}
+	return entry;
+}
+
 static zend_string* phar_get_name_for_relative_paths(zend_string *filename, bool using_include_path)
 {
 	char *arch, *entry;
@@ -125,7 +136,7 @@ static zend_string* phar_get_name_for_relative_paths(zend_string *filename, bool
 		entry_len = ZSTR_LEN(filename);
 		entry = phar_fix_filepath(estrndup(ZSTR_VAL(filename), ZSTR_LEN(filename)), &entry_len, 1);
 		if (entry[0] == '/') {
-			if (!zend_hash_str_exists(&(phar->manifest), entry + 1, entry_len - 1)) {
+			if (!phar_find_relative_entry(phar, entry + 1, entry_len - 1)) {
 				/* this file is not in the phar, use the original path */
 notfound:
 				efree(entry);
@@ -133,7 +144,7 @@ notfound:
 				return NULL;
 			}
 		} else {
-			if (!zend_hash_str_exists(&(phar->manifest), entry, entry_len)) {
+			if (!phar_find_relative_entry(phar, entry, entry_len)) {
 				goto notfound;
 			}
 		}
@@ -523,13 +534,13 @@ static void phar_file_stat(const char *filename, size_t filename_length, int typ
 splitted:
 			entry = phar_fix_filepath(entry, &entry_len, 1);
 			if (entry[0] == '/') {
-				if (NULL != (data = zend_hash_str_find_ptr(&(phar->manifest), entry + 1, entry_len - 1))) {
+				if (NULL != (data = phar_find_relative_entry(phar, entry + 1, entry_len - 1))) {
 					efree(entry);
 					goto stat_entry;
 				}
 				goto notfound;
 			}
-			if (NULL != (data = zend_hash_str_find_ptr(&(phar->manifest), entry, entry_len))) {
+			if (NULL != (data = phar_find_relative_entry(phar, entry, entry_len))) {
 				efree(entry);
 				goto stat_entry;
 			}
@@ -764,7 +775,7 @@ PHP_FUNCTION(phar_is_file) /* {{{ */
 
 				entry = phar_fix_filepath(estrndup(entry, entry_len), &entry_len, 1);
 				if (entry[0] == '/') {
-					if (NULL != (etemp = zend_hash_str_find_ptr(&(phar->manifest), entry + 1, entry_len - 1))) {
+					if (NULL != (etemp = phar_find_relative_entry(phar, entry + 1, entry_len - 1))) {
 						/* this file is not in the current directory, use the original path */
 found_it:
 						efree(entry);
@@ -772,7 +783,7 @@ found_it:
 						RETURN_BOOL(!etemp->is_dir);
 					}
 				} else {
-					if (NULL != (etemp = zend_hash_str_find_ptr(&(phar->manifest), entry, entry_len))) {
+					if (NULL != (etemp = phar_find_relative_entry(phar, entry, entry_len))) {
 						goto found_it;
 					}
 				}
@@ -830,7 +841,7 @@ PHP_FUNCTION(phar_is_link) /* {{{ */
 
 				entry = phar_fix_filepath(estrndup(entry, entry_len), &entry_len, 1);
 				if (entry[0] == '/') {
-					if (NULL != (etemp = zend_hash_str_find_ptr(&(phar->manifest), entry + 1, entry_len - 1))) {
+					if (NULL != (etemp = phar_find_relative_entry(phar, entry + 1, entry_len - 1))) {
 						/* this file is not in the current directory, use the original path */
 found_it:
 						efree(entry);
@@ -838,7 +849,7 @@ found_it:
 						RETURN_BOOL(etemp->link);
 					}
 				} else {
-					if (NULL != (etemp = zend_hash_str_find_ptr(&(phar->manifest), entry, entry_len))) {
+					if (NULL != (etemp = phar_find_relative_entry(phar, entry, entry_len))) {
 						goto found_it;
 					}
 				}
