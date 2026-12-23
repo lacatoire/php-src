@@ -932,6 +932,7 @@ PHP_METHOD(Phar, interceptFileFuncs)
 	if (zend_parse_parameters_none() == FAILURE) {
 		RETURN_THROWS();
 	}
+	phar_request_initialize();
 	phar_intercept_functions();
 }
 /* }}} */
