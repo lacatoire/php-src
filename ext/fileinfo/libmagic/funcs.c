@@ -333,8 +333,9 @@ file_buffer(struct magic_set *ms, php_stream *stream, zend_stat_t *st,
 #else
 		int _fd;
 #endif
-		int _ret = php_stream_cast(stream, PHP_STREAM_AS_FD, (void **)&_fd, 0);
-		if (SUCCESS == _ret) {
+		/* The descriptor is optional: a stream that cannot be cast must not emit a warning */
+		if (SUCCESS == php_stream_can_cast(stream, PHP_STREAM_AS_FD)
+		 && SUCCESS == php_stream_cast(stream, PHP_STREAM_AS_FD, (void **)&_fd, 0)) {
 			fd = (int)_fd;
 		}
 	}
