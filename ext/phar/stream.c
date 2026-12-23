@@ -852,6 +852,13 @@ static int phar_wrapper_rename(php_stream_wrapper *wrapper, const char *url_from
 			php_url_free(resource_to);
 			return 1;
 		}
+		phar_entry_info *target = zend_hash_str_find_ptr(&(phar->manifest), ZSTR_VAL(resource_to->path)+1, ZSTR_LEN(resource_to->path)-1);
+		if (target && target->fp_refcount) {
+			php_url_free(resource_from);
+			php_url_free(resource_to);
+			php_error_docref(NULL, E_WARNING, "phar error: cannot rename \"%s\" to \"%s\", destination has open file pointers", url_from, url_to);
+			return 0;
+		}
 		/* transfer all data over to the new entry */
 		memcpy((void *) &new, (void *) entry, sizeof(phar_entry_info));
 		/* mark the old one for deletion */
@@ -864,7 +871,14 @@ static int phar_wrapper_rename(php_stream_wrapper *wrapper, const char *url_from
 
 		/* add to the manifest, and then store the pointer to the new guy in entry
 		 * if it already exists, we overwrite the destination like what copy('phar://...', 'phar://...') does. */
-		entry = zend_hash_str_update_mem(&(phar->manifest), ZSTR_VAL(resource_to->path)+1, ZSTR_LEN(resource_to->path)-1, (void **)&new, sizeof(phar_entry_info));
+		if (target) {
+			/* a PharFileInfo object may point to this entry */
+			destroy_phar_manifest_entry_int(target);
+			*target = new;
+			entry = target;
+		} else {
+			entry = zend_hash_str_add_mem(&(phar->manifest), ZSTR_VAL(resource_to->path)+1, ZSTR_LEN(resource_to->path)-1, &new, sizeof(phar_entry_info));
+		}
 
 		entry->filename = estrndup(ZSTR_VAL(resource_to->path)+1, ZSTR_LEN(resource_to->path)-1);
 		if (FAILURE == phar_copy_entry_fp(source, entry, &error)) {
