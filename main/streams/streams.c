@@ -1757,6 +1757,11 @@ PHPAPI zend_result _php_stream_copy_to_stream_ex(php_stream *src, php_stream *de
 				int dest_flags = 0;
 				if (php_stream_parse_fopen_modes(dest->mode, &dest_flags) == SUCCESS
 						&& (dest_flags & O_APPEND)) {
+					/* the source may be the target, what is appended must not be read */
+					php_stream_statbuf ssbuf;
+					if (php_stream_stat(src, &ssbuf) == 0 && ssbuf.sb.st_size > src->position) {
+						maxlen = MIN(maxlen, (size_t) (ssbuf.sb.st_size - src->position));
+					}
 					goto fallback;
 				}
 			}
