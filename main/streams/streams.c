@@ -407,7 +407,9 @@ fprintf(stderr, "stream_free: %s:%p[%s] preserve_handle=%d release_cast=%d remov
 		}
 
 		if (stream->wrapper && stream->wrapper->wops && stream->wrapper->wops->stream_closer) {
-			stream->wrapper->wops->stream_closer(stream->wrapper, stream);
+			if (stream->wrapper->wops->stream_closer(stream->wrapper, stream) != 0 && !ret) {
+				ret = EOF;
+			}
 			stream->wrapper = NULL;
 		}
 
