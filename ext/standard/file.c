@@ -801,7 +801,8 @@ PHPAPI PHP_FUNCTION(fclose)
 		zend_list_delete(context->res);
 	}
 
-	RETURN_BOOL(!free_result);
+	/* A positive value is the exit status of the command of popen() */
+	RETURN_BOOL(free_result >= 0);
 }
 /* }}} */
 
