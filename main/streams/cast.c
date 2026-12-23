@@ -242,6 +242,8 @@ PHPAPI int _php_stream_cast(php_stream *stream, int castas, void **ret, int show
 		if (*ret != NULL) {
 			zend_off_t pos;
 
+			/* the seek below can end with a fatal error, which frees the stream */
+			stream->stdiocast = *(FILE**)ret;
 			stream->fclose_stdiocast = PHP_STREAM_FCLOSE_FOPENCOOKIE;
 
 			/* If the stream position is not at the start, we need to force
