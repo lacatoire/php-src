@@ -52,8 +52,7 @@ static char *phar_get_link_location(phar_entry_info *entry) /* {{{ */
 	}
 	p = strrchr(entry->filename, '/');
 	if (p) {
-		*p = '\0';
-		spprintf(&ret, 0, "%s/%s", entry->filename, entry->link);
+		spprintf(&ret, 0, "%.*s/%s", (int) (p - entry->filename), entry->filename, entry->link);
 		return ret;
 	}
 	return entry->link;
