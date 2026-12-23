@@ -51,6 +51,7 @@ $dir = __DIR__ . '/extract2/';
 %sextract2%cfile1.txt
 %sextract2%cfile2.txt
 %sextract2%cone
+%sextract2%cone%clevel
 %sextract2%csubdir
 %sextract2%csubdir%cectory
 %sextract2%csubdir%cectory%cfile.txt
