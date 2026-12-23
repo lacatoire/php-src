@@ -406,7 +406,7 @@ static zend_result phar_create_writeable_entry(phar_archive_data *phar, phar_ent
 		entry->uncompressed_filesize = 0;
 		entry->compressed_filesize = 0;
 		entry->crc32 = 0;
-		entry->flags = PHAR_ENT_PERM_DEF_FILE;
+		entry->flags &= PHAR_ENT_PERM_MASK;
 		entry->fp_type = PHAR_MOD;
 		entry->offset = 0;
 		return SUCCESS;
@@ -439,7 +439,7 @@ static zend_result phar_create_writeable_entry(phar_archive_data *phar, phar_ent
 	entry->uncompressed_filesize = 0;
 	entry->compressed_filesize = 0;
 	entry->crc32 = 0;
-	entry->flags = PHAR_ENT_PERM_DEF_FILE;
+	entry->flags &= PHAR_ENT_PERM_MASK;
 	entry->fp_type = PHAR_MOD;
 	entry->offset = 0;
 	return SUCCESS;
