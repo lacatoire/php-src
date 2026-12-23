@@ -1397,7 +1397,10 @@ PHPAPI int php_stream_seek(php_stream *stream, zend_off_t offset, int whence)
 			return -1;
 		}
 	}
-	if (stream->readfilters.head && !php_stream_are_filters_seekable(
+	/* The stream itself does not move when the seek is emulated by reading. */
+	bool seek_by_reading = whence == SEEK_CUR && offset >= 0
+			&& (!stream->ops->seek || (stream->flags & PHP_STREAM_FLAG_NO_SEEK));
+	if (stream->readfilters.head && !seek_by_reading && !php_stream_are_filters_seekable(
 			stream->readfilters.head, is_start_seeking, PHP_STREAM_FILTER_READ)) {
 		return -1;
 	}
@@ -1411,6 +1414,9 @@ PHPAPI int php_stream_seek(php_stream *stream, zend_off_t offset, int whence)
 					stream->position += offset;
 					stream->eof = 0;
 					stream->fatal_error = 0;
+					if (seek_by_reading) {
+						return 0;
+					}
 					return php_stream_filters_seek_all(stream, is_start_seeking, offset, whence) == SUCCESS ? 0 : -1;
 				}
 				break;
