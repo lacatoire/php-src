@@ -1725,7 +1725,7 @@ PHP_FUNCTION(get_html_translation_table)
 		Z_PARAM_OPTIONAL
 		Z_PARAM_LONG(all)
 		Z_PARAM_LONG(flags)
-		Z_PARAM_STRING(charset_hint, charset_hint_len)
+		Z_PARAM_STRING_OR_NULL(charset_hint, charset_hint_len)
 	ZEND_PARSE_PARAMETERS_END();
 
 	charset = determine_charset(charset_hint, /* quiet */ 0);
