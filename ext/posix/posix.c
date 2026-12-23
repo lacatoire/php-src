@@ -841,6 +841,7 @@ try_again:
 		RETURN_FALSE;
 	}
 #else
+	errno = 0;
 	if (NULL == (g = getgrnam(name))) {
 		POSIX_G(last_error) = errno;
 		RETURN_FALSE;
@@ -903,6 +904,7 @@ try_again:
 	}
 	g = &_g;
 #else
+	errno = 0;
 	if (NULL == (g = getgrgid(gid))) {
 		POSIX_G(last_error) = errno;
 		RETURN_FALSE;
@@ -1001,6 +1003,7 @@ try_again:
 		RETURN_FALSE;
 	}
 #else
+	errno = 0;
 	if (NULL == (pw = getpwnam(name))) {
 		POSIX_G(last_error) = errno;
 		RETURN_FALSE;
@@ -1061,6 +1064,7 @@ try_again:
 	}
 	pw = &_pw;
 #else
+	errno = 0;
 	if (NULL == (pw = getpwuid(uid))) {
 		POSIX_G(last_error) = errno;
 		RETURN_FALSE;
