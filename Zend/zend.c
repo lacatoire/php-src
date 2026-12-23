@@ -1478,7 +1478,7 @@ ZEND_API ZEND_COLD void zend_error_zstr_at(
 	/* Emit any delayed error before handling fatal error */
 	if ((type & E_FATAL_ERRORS) && !(type & E_DONT_BAIL) && EG(errors).size) {
 		zend_err_buf errors_buf = EG(errors);
-		EG(errors).size = 0;
+		memset(&EG(errors), 0, sizeof(EG(errors)));
 
 		bool orig_record_errors = EG(record_errors);
 		EG(record_errors) = false;
@@ -1814,7 +1814,12 @@ ZEND_API void zend_emit_recorded_errors_ex(uint32_t num_errors, zend_error_info 
 ZEND_API void zend_emit_recorded_errors(void)
 {
 	EG(record_errors) = false;
-	zend_emit_recorded_errors_ex(EG(errors).size, EG(errors).errors);
+
+	/* Emitting an error can run user code that records other errors. */
+	zend_err_buf errors_buf = EG(errors);
+	memset(&EG(errors), 0, sizeof(EG(errors)));
+	zend_emit_recorded_errors_ex(errors_buf.size, errors_buf.errors);
+	EG(errors) = errors_buf;
 }
 
 ZEND_API void zend_free_recorded_errors(void)
