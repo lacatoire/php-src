@@ -280,6 +280,7 @@ zend_result phar_mount_entry(phar_archive_data *phar, const char *filename, size
 	}
 
 	entry.flags = ssb.sb.st_mode;
+	entry.timestamp = ssb.sb.st_mtime;
 
 	if (NULL != zend_hash_add_mem(&phar->manifest, entry.filename, &entry, sizeof(phar_entry_info))) {
 		return SUCCESS;
