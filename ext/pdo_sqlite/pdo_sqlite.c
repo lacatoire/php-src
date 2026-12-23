@@ -181,13 +181,12 @@ static int php_pdosqlite3_stream_close(php_stream *stream, int close_handle)
 {
 	php_stream_pdosqlite3_data *sqlite3_stream = (php_stream_pdosqlite3_data *) stream->abstract;
 
-	if (sqlite3_blob_close(sqlite3_stream->blob) != SQLITE_OK) {
-		/* Error occurred, but it still closed */
-	}
+	/* The blob is closed even if an error occurred */
+	int ret = sqlite3_blob_close(sqlite3_stream->blob) == SQLITE_OK ? 0 : EOF;
 
 	efree(sqlite3_stream);
 
-	return 0;
+	return ret;
 }
 
 static int php_pdosqlite3_stream_flush(php_stream *stream)
