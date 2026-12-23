@@ -1218,8 +1218,9 @@ ftp_mdtm(ftpbuf_t *ftp, const char *path, const size_t path_len)
 	tm.tm_mon--;
 	tm.tm_isdst = -1;
 
-	/* figure out the GMT offset */
-	stamp = time(NULL);
+	/* figure out the GMT offset at this date */
+	tmbuf = tm;
+	stamp = mktime(&tmbuf);
 	gmt = php_gmtime_r(&stamp, &tmbuf);
 	if (!gmt) {
 		return -1;
