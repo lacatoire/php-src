@@ -952,7 +952,7 @@ static int user_stream_set_locking(const php_userstream_data_t *us, int value)
 	return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
 
-static int user_stream_set_truncation(const php_userstream_data_t *us, int value, void *ptrparam) {
+static int user_stream_set_truncation(php_stream *stream, const php_userstream_data_t *us, int value, void *ptrparam) {
 	zend_string *func_name = ZSTR_INIT_LITERAL(USERSTREAM_TRUNCATE, false);
 
 	if (value == PHP_STREAM_TRUNCATE_SUPPORTED) {
@@ -976,7 +976,11 @@ static int user_stream_set_truncation(const php_userstream_data_t *us, int value
 	zval size;
 
 	ZVAL_LONG(&size, (zend_long)new_size);
+	uint32_t orig_no_fclose = stream->flags & PHP_STREAM_FLAG_NO_FCLOSE;
+	stream->flags |= PHP_STREAM_FLAG_NO_FCLOSE;
 	zend_result call_result = zend_call_method_if_exists(Z_OBJ(us->object), func_name, &retval, 1, &size);
+	stream->flags &= ~PHP_STREAM_FLAG_NO_FCLOSE;
+	stream->flags |= orig_no_fclose;
 	zend_string_release_ex(func_name, false);
 
 	if (UNEXPECTED(call_result == FAILURE)) {
@@ -1055,7 +1059,7 @@ static int php_userstreamop_set_option(php_stream *stream, int option, int value
 			return user_stream_set_locking(us, value);
 
 		case PHP_STREAM_OPTION_TRUNCATE_API:
-			return user_stream_set_truncation(us, value, ptrparam);
+			return user_stream_set_truncation(stream, us, value, ptrparam);
 
 		case PHP_STREAM_OPTION_READ_BUFFER:
 		case PHP_STREAM_OPTION_WRITE_BUFFER:
