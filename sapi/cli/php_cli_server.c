@@ -2198,6 +2198,8 @@ static zend_result php_cli_server_begin_send_static(php_cli_server *server, php_
 	if (fd < 0) {
 		return php_cli_server_send_error_page(server, client, 404);
 	}
+	/* the router script may have changed the file */
+	zend_fstat(fd, &client->request.sb);
 
 	php_cli_server_content_sender_ctor(&client->content_sender);
 	client->content_sender_initialized = true;
