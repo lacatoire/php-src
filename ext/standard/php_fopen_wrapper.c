@@ -125,6 +125,21 @@ static int php_stream_input_seek(php_stream *stream, zend_off_t offset, int when
 	php_stream_input_t *input = stream->abstract;
 
 	if (input->body) {
+		zend_off_t target = whence == SEEK_END ? ZEND_LONG_MAX : (whence == SEEK_CUR ? input->position + offset : offset);
+		char buf[SAPI_POST_BLOCK_SIZE];
+
+		/* the body must be received up to this position */
+		while (!SG(post_read) && SG(read_post_bytes) < target) {
+			size_t read_bytes = sapi_read_post_block(buf, sizeof(buf));
+			if (read_bytes == 0) {
+				break;
+			}
+			php_stream_seek(input->body, 0, SEEK_END);
+			php_stream_write(input->body, buf, read_bytes);
+		}
+		/* SEEK_CUR is relative to the position of this stream */
+		php_stream_seek(input->body, input->position, SEEK_SET);
+
 		int sought = php_stream_seek(input->body, offset, whence);
 		*newoffset = input->position = (input->body)->position;
 		return sought;
