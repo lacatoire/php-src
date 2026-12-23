@@ -143,7 +143,14 @@ PHPAPI int php_exec(int type, const char *cmd, zval *array, zval *return_value)
 	if (type != 3) {
 		b = buf;
 
-		while (php_stream_get_line(stream, b, EXEC_INPUT_BUF, &bufl)) {
+		while (true) {
+			if (!php_stream_get_line(stream, b, EXEC_INPUT_BUF, &bufl)) {
+				/* a signal is not the end of the output */
+				if (errno == EINTR && !php_stream_eof(stream)) {
+					continue;
+				}
+				break;
+			}
 			/* no new line found, let's read some more */
 			if (b[bufl - 1] != '\n' && !php_stream_eof(stream)) {
 				if (buflen < (bufl + (b - buf) + EXEC_INPUT_BUF)) {
@@ -177,8 +184,10 @@ PHPAPI int php_exec(int type, const char *cmd, zval *array, zval *return_value)
 		}
 	} else {
 		ssize_t read;
-		while ((read = php_stream_read(stream, buf, EXEC_INPUT_BUF)) > 0) {
-			PHPWRITE(buf, read);
+		while ((read = php_stream_read(stream, buf, EXEC_INPUT_BUF)) > 0 || (read < 0 && errno == EINTR)) {
+			if (read > 0) {
+				PHPWRITE(buf, read);
+			}
 		}
 	}
 
