@@ -4719,6 +4719,20 @@ PHP_METHOD(PharFileInfo, getPharFlags)
 }
 /* }}} */
 
+/* A modified entry is compressed again when the archive is written, so its content must be read first */
+static bool phar_decompress_entry(phar_entry_info *entry) /* {{{ */
+{
+	char *error = NULL;
+
+	if ((entry->flags & PHAR_ENT_COMPRESSION_MASK) && FAILURE == phar_open_entry_fp(entry, &error, 1)) {
+		zend_throw_exception_ex(phar_ce_PharException, 0, "%s", error);
+		efree(error);
+		return false;
+	}
+	return true;
+}
+/* }}} */
+
 /* {{{ set the file permissions for the Phar.  This only allows setting execution bit, read/write */
 PHP_METHOD(PharFileInfo, chmod)
 {
@@ -4752,6 +4766,10 @@ PHP_METHOD(PharFileInfo, chmod)
 		/* re-populate after copy-on-write */
 		entry_obj->entry = zend_hash_str_find_ptr(&phar->manifest, entry_obj->entry->filename, entry_obj->entry->filename_len);
 	}
+	if (!phar_decompress_entry(entry_obj->entry)) {
+		RETURN_THROWS();
+	}
+
 	/* clear permissions */
 	entry_obj->entry->flags &= ~PHAR_ENT_PERM_MASK;
 	perms &= 0777;
@@ -4849,6 +4867,10 @@ PHP_METHOD(PharFileInfo, setMetadata)
 		ZEND_ASSERT(!entry_obj->entry->is_persistent); /* Should no longer be persistent */
 	}
 
+	if (!phar_decompress_entry(entry_obj->entry)) {
+		RETURN_THROWS();
+	}
+
 	if (serialize_metadata_or_throw(&entry_obj->entry->metadata_tracker, entry_obj->entry->is_persistent, metadata) != SUCCESS) {
 		RETURN_THROWS();
 	}
@@ -4896,6 +4918,9 @@ PHP_METHOD(PharFileInfo, delMetadata)
 			}
 			/* re-populate after copy-on-write */
 			entry_obj->entry = zend_hash_str_find_ptr(&phar->manifest, entry_obj->entry->filename, entry_obj->entry->filename_len);
+		}
+		if (!phar_decompress_entry(entry_obj->entry)) {
+			RETURN_THROWS();
 		}
 		/* multiple values may reference the metadata */
 		phar_metadata_tracker_free(&entry_obj->entry->metadata_tracker, entry_obj->entry->is_persistent);
