@@ -27,6 +27,7 @@ zend_result php_filter_callback(PHP_INPUT_FILTER_PARAM_DECL)
 	}
 
 	zend_call_known_fcc(&fcc, &retval, 1, value, NULL);
+	zend_release_fcall_info_cache(&fcc);
 	zval_ptr_dtor(value);
 
 	if (!Z_ISUNDEF(retval)) {
