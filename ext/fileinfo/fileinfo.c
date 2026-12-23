@@ -242,14 +242,7 @@ static const char* php_fileinfo_from_path(struct magic_set *magic, const zend_st
 	ZEND_ASSERT(!zend_str_has_nul_byte(path));
 	ZEND_ASSERT(context != NULL);
 
-	/* determine if the file is a local file or remote URL */
-	const char *dummy;
 	php_stream_statbuf ssb;
-
-	const php_stream_wrapper *wrap = php_stream_locate_url_wrapper(ZSTR_VAL(path), &dummy, 0);
-	if (UNEXPECTED(wrap == NULL)) {
-		return NULL;
-	}
 
 #ifdef PHP_WIN32
 	if (php_stream_stat_path_ex(ZSTR_VAL(path), 0, &ssb, context) == SUCCESS) {
