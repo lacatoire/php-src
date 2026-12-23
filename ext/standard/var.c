@@ -634,10 +634,13 @@ again:
 				return SUCCESS;
 			}
 			ZEND_GUARD_OR_GC_PROTECT_RECURSION(guard, EXPORT, zobj);
+			/* the initializer of a lazy object can drop the last reference to it */
+			GC_ADDREF(zobj);
 			myht = zend_get_properties_for(struc, ZEND_PROP_PURPOSE_VAR_EXPORT);
 			if (UNEXPECTED(EG(exception))) {
 				ZEND_GUARD_OR_GC_UNPROTECT_RECURSION(guard, EXPORT, zobj);
 				zend_release_properties(myht);
+				OBJ_RELEASE(zobj);
 				return FAILURE;
 			}
 			if (level > 1) {
@@ -681,6 +684,7 @@ again:
 							if (EG(exception)) {
 								ZEND_GUARD_OR_GC_UNPROTECT_RECURSION(guard, EXPORT, zobj);
 								zend_release_properties(myht);
+								OBJ_RELEASE(zobj);
 								return FAILURE;
 							}
 						}
@@ -691,6 +695,7 @@ again:
 						if (UNEXPECTED(result == FAILURE)) {
 							ZEND_GUARD_OR_GC_UNPROTECT_RECURSION(guard, EXPORT, zobj);
 							zend_release_properties(myht);
+							OBJ_RELEASE(zobj);
 							return FAILURE;
 						}
 					} ZEND_HASH_FOREACH_END();
@@ -698,6 +703,7 @@ again:
 				zend_release_properties(myht);
 			}
 			ZEND_GUARD_OR_GC_UNPROTECT_RECURSION(guard, EXPORT, zobj);
+			OBJ_RELEASE(zobj);
 			if (level > 1 && !is_enum) {
 				buffer_append_spaces(buf, level - 1);
 			}

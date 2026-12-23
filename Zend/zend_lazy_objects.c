@@ -708,8 +708,13 @@ ZEND_API HashTable *zend_lazy_object_get_properties(zend_object *object)
 {
 	ZEND_ASSERT(zend_object_is_lazy(object));
 
+	uint32_t handle = object->handle;
 	zend_object *tmp = zend_lazy_object_init(object);
 	if (UNEXPECTED(!tmp)) {
+		if (EG(objects_store).object_buckets[handle] != object) {
+			/* the object was released by its initializer */
+			return (HashTable *) &zend_empty_array;
+		}
 		if (object->properties) {
 			return object->properties;
 		}
@@ -728,12 +733,14 @@ zend_object *zend_lazy_object_clone(zend_object *old_obj)
 {
 	ZEND_ASSERT(zend_object_is_lazy(old_obj));
 
+	zend_class_entry *ce = old_obj->ce;
+
 	if (UNEXPECTED(!zend_lazy_object_initialized(old_obj) && !zend_lazy_object_init(old_obj))) {
 		ZEND_ASSERT(EG(exception));
 		/* Clone handler must always return an object. It is discarded later due
 		 * to the exception. */
 		zval zv;
-		object_init_ex(&zv, old_obj->ce);
+		object_init_ex(&zv, ce);
 		GC_ADD_FLAGS(Z_OBJ(zv), IS_OBJ_DESTRUCTOR_CALLED);
 		return Z_OBJ(zv);
 	}
@@ -743,7 +750,6 @@ zend_object *zend_lazy_object_clone(zend_object *old_obj)
 	}
 
 	zend_lazy_object_info *info = zend_lazy_object_get_info(old_obj);
-	zend_class_entry *ce = old_obj->ce;
 	zend_object *new_proxy = zend_objects_new(ce);
 
 	/* Iterate in reverse to avoid overriding Z_PROP_FLAG_P() of child props with added hooks (GH-17870). */
