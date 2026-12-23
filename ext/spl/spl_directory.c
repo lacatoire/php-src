@@ -1160,7 +1160,9 @@ PHP_METHOD(SplFileInfo, func_name) \
 		RETURN_THROWS(); \
 	} \
 	zend_replace_error_handling(EH_THROW, spl_ce_RuntimeException, &error_handling);\
-	php_stat(intern->file_name, func_num, return_value); \
+	zend_string *file_name = zend_string_copy(intern->file_name); \
+	php_stat(file_name, func_num, return_value); \
+	zend_string_release(file_name); \
 	zend_restore_error_handling(&error_handling); \
 }
 /* }}} */
@@ -1484,7 +1486,9 @@ PHP_METHOD(RecursiveDirectoryIterator, hasChildren)
 		if (spl_filesystem_object_get_file_name(intern) == FAILURE) {
 			RETURN_THROWS();
 		}
-		php_stat(intern->file_name, FS_LPERMS, return_value);
+		zend_string *file_name = zend_string_copy(intern->file_name);
+		php_stat(file_name, FS_LPERMS, return_value);
+		zend_string_release(file_name);
 		if (Z_TYPE_P(return_value) == IS_FALSE) {
 			return;
 		} else if (!S_ISLNK(Z_LVAL_P(return_value))) {
@@ -1494,7 +1498,9 @@ PHP_METHOD(RecursiveDirectoryIterator, hasChildren)
 			 && !(intern->flags & SPL_FILE_DIR_FOLLOW_SYMLINKS)) {
 				RETURN_FALSE;
 			}
-			php_stat(intern->file_name, FS_IS_DIR, return_value);
+			file_name = zend_string_copy(intern->file_name);
+			php_stat(file_name, FS_IS_DIR, return_value);
+			zend_string_release(file_name);
 		}
     }
 }
