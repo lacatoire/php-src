@@ -928,6 +928,10 @@ retry_reparse_tag_cloud:
 					return (size_t)-1;
 				}
 			}
+			if (use_realpath != CWD_REALPATH && php_sys_lstat(path, &st) < 0) {
+				/* the target does not exist, don't save the link in the cache */
+				save = 0;
+			}
 			if (link_is_dir) {
 				*link_is_dir = directory;
 			}
