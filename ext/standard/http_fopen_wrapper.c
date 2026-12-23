@@ -1195,7 +1195,7 @@ finish:
 			if (!same_origin) {
 				new_flags |= HTTP_WRAPPER_STRIP_AUTH;
 			}
-			if (response_code == 307 || response_code == 308) {
+			if ((header_init || redirect_keep_method) && (response_code == 307 || response_code == 308)) {
 				/* RFC 7538 specifies that status code 308 does not allow changing the request method from POST to GET.
 				 * RFC 7231 does the same for status code 307.
 				 * To keep consistency between POST and PATCH requests, we'll also not change the request method from PATCH to GET, even though it's allowed it's not mandated by the RFC. */
