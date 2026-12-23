@@ -378,6 +378,7 @@ static void php_stream_call_error_handler(const zval *handler, zval *errors_arra
 	}
 
 	zend_call_known_fcc(&fcc, NULL, 1, errors_array, NULL);
+	zend_release_fcall_info_cache(&fcc);
 }
 
 static void php_stream_throw_exception_with_errors(const php_stream_error_entry *first_error)
