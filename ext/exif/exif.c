@@ -4522,7 +4522,7 @@ static bool exif_read_from_stream(image_info_type *ImageInfo, php_stream *stream
 
 	ret = exif_read_from_impl(ImageInfo, stream, read_thumbnail, read_all);
 
-	if (old_pos) {
+	if (php_stream_tell(stream) != old_pos) {
 		php_stream_seek(stream, old_pos, SEEK_SET);
 	}
 
