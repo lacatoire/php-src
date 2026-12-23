@@ -1768,6 +1768,11 @@ PHPAPI zend_result _php_stream_copy_to_stream_ex(php_stream *src, php_stream *de
 			src->position += copied;
 			dest->position += copied;
 			*len = copied;
+
+			/* The descriptor was read directly, detect the end of the source. */
+			if (result == SUCCESS && copied < maxlen && src_copy_fd.fd_type != PHP_IO_FD_SOCKET) {
+				php_stream_fill_read_buffer(src, 1);
+			}
 			return result;
 		}
 	}
