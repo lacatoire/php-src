@@ -190,6 +190,8 @@ static time_t phar_zip_d2u_time(const char *cdtime, const char *cddate) /* {{{ *
 	tm->tm_hour = (dtime>>11)&31;
 	tm->tm_min = (dtime>>5)&63;
 	tm->tm_sec = (dtime<<1)&62;
+	/* the DST state is the one of the entry, not the current one */
+	tm->tm_isdst = -1;
 
 	return mktime(tm);
 }
