@@ -1495,7 +1495,7 @@ static uint64_t php_ifd_get64u(void *void_value, int motorola_intel)
 
 /* {{{ php_ifd_get32u
  * Convert a 32 bit signed value from file's native byte order */
-static unsigned php_ifd_get32s(void *value, int motorola_intel)
+static int php_ifd_get32s(void *value, int motorola_intel)
 {
 	return (int) php_ifd_get32u(value, motorola_intel);
 }
