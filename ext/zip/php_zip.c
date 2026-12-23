@@ -762,16 +762,12 @@ int php_zip_glob(char *pattern, int pattern_len, zend_long flags, zval *return_v
 		 * determine the information for each file. I.e., the caller must still be
 		 * able to filter directories out.
 		 */
-		if (flags & GLOB_ONLYDIR) {
-			zend_stat_t s = {0};
+		zend_stat_t s = {0};
+		bool is_dir = 0 == VCWD_STAT(globbuf.gl_pathv[n], &s) && S_ISDIR(s.st_mode);
 
-			if (0 != VCWD_STAT(globbuf.gl_pathv[n], &s)) {
-				continue;
-			}
-
-			if (S_IFDIR != (s.st_mode & S_IFMT)) {
-				continue;
-			}
+		/* only the files, directories are ignored */
+		if (is_dir != ((flags & GLOB_ONLYDIR) != 0)) {
+			continue;
 		}
 		add_next_index_string(return_value, globbuf.gl_pathv[n]+cwd_skip);
 	}
