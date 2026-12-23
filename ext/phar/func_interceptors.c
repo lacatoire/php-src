@@ -536,9 +536,6 @@ splitted:
 			if (zend_hash_str_exists(&(phar->virtual_dirs), entry, entry_len)) {
 				efree(entry);
 				efree(arch);
-				if (IS_EXISTS_CHECK(type)) {
-					RETURN_TRUE;
-				}
 				sb.st_size = 0;
 				sb.st_mode = 0777;
 				sb.st_mode |= S_IFDIR; /* regular directory */
@@ -565,10 +562,6 @@ notfound:
 					PHAR_G(cwd) = save;
 					PHAR_G(cwd_len) = save_len;
 					efree(entry);
-					if (IS_EXISTS_CHECK(type)) {
-						efree(arch);
-						RETURN_TRUE;
-					}
 					goto stat_entry;
 				}
 				if (zend_hash_str_exists(&(phar->virtual_dirs), entry + 1, entry_len - 1)) {
@@ -576,9 +569,6 @@ notfound:
 					PHAR_G(cwd_len) = save_len;
 					efree(entry);
 					efree(arch);
-					if (IS_EXISTS_CHECK(type)) {
-						RETURN_TRUE;
-					}
 					sb.st_size = 0;
 					sb.st_mode = 0777;
 					sb.st_mode |= S_IFDIR; /* regular directory */
