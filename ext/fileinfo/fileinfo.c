@@ -407,7 +407,7 @@ static void _php_finfo_get_type(INTERNAL_FUNCTION_PARAMETERS, int mode, int mime
 				}
 
 				if (php_stream_stat(stream, &ssb) == SUCCESS) {
-					if (ssb.sb.st_mode & S_IFDIR) {
+					if (S_ISDIR(ssb.sb.st_mode)) {
 						ret_val = mime_directory;
 					} else {
 						ret_val = (char *)magic_stream(magic, stream);
