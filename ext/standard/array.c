@@ -1096,9 +1096,8 @@ PHP_FUNCTION(end)
 	}
 	zend_hash_internal_pointer_end(array);
 
-	if (USED_RET()) {
-		php_array_iter_return_current(return_value, array, false);
-	}
+	/* also moves past the uninitialized properties of an object */
+	php_array_iter_return_current(return_value, array, false);
 }
 /* }}} */
 
@@ -1118,9 +1117,8 @@ PHP_FUNCTION(prev)
 	}
 	zend_hash_move_backwards(array);
 
-	if (USED_RET()) {
-		php_array_iter_return_current(return_value, array, false);
-	}
+	/* also moves past the uninitialized properties of an object */
+	php_array_iter_return_current(return_value, array, false);
 }
 /* }}} */
 
@@ -1140,9 +1138,8 @@ PHP_FUNCTION(next)
 	}
 	zend_hash_move_forward(array);
 
-	if (USED_RET()) {
-		php_array_iter_return_current(return_value, array, true);
-	}
+	/* also moves past the uninitialized properties of an object */
+	php_array_iter_return_current(return_value, array, true);
 }
 /* }}} */
 
@@ -1162,9 +1159,8 @@ PHP_FUNCTION(reset)
 	}
 	zend_hash_internal_pointer_reset(array);
 
-	if (USED_RET()) {
-		php_array_iter_return_current(return_value, array, true);
-	}
+	/* also moves past the uninitialized properties of an object */
+	php_array_iter_return_current(return_value, array, true);
 }
 /* }}} */
 
