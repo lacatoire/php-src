@@ -1305,6 +1305,10 @@ static php_socket_t php_network_listen_socket(const char *host, int *port, int s
 		if (retval == SOCK_ERR) {
 			continue;
 		}
+#ifdef FD_CLOEXEC
+		/* a command started by a script must not keep the socket open */
+		fcntl(retval, F_SETFD, FD_CLOEXEC);
+#endif
 
 		switch ((*p)->sa_family) {
 #if defined(HAVE_GETADDRINFO) && defined(HAVE_IPV6)
@@ -2750,6 +2754,9 @@ static zend_result php_cli_server_do_event_for_each_fd_callback(void *_params, p
 			}
 			return FAILURE;
 		}
+#ifdef FD_CLOEXEC
+		fcntl(client_sock, F_SETFD, FD_CLOEXEC);
+#endif
 		if (SUCCESS != php_set_sock_blocking(client_sock, 0)) {
 			pefree(sa, 1);
 			closesocket(client_sock);
