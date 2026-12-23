@@ -252,6 +252,14 @@ file_or_stream(struct magic_set *ms, const char *inname, php_stream *stream)
 		file_error(ms, errno, "cannot read `%s'", inname);
 		goto done;
 	}
+	/* Some streams return one chunk per read */
+	while (nbytes > 0 && (size_t) nbytes < ms->bytes_max && !(stream->wrapper && stream->wrapper->is_url)) {
+		ssize_t n = php_stream_read(stream, (char *)buf + nbytes, ms->bytes_max - nbytes);
+		if (n <= 0) {
+			break;
+		}
+		nbytes += n;
+	}
 
 	(void)memset(buf + nbytes, 0, SLOP); /* NUL terminate */
 	if (file_buffer(ms, stream, &sb, inname, buf, CAST(size_t, nbytes)) == -1)
