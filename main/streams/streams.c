@@ -1226,6 +1226,7 @@ static ssize_t _php_stream_write_buffer(php_stream *stream, const char *buf, siz
 		stream->readpos = stream->writepos = 0;
 
 		stream->ops->seek(stream, stream->position, SEEK_SET, &stream->position);
+		stream->eof = 0;
 	}
 
 	bool old_eof = stream->eof;
