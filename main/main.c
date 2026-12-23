@@ -2711,6 +2711,8 @@ PHPAPI void php_handle_aborted_connection(void)
 	php_output_set_status(PHP_OUTPUT_DISABLED);
 
 	if (!PG(ignore_user_abort)) {
+		/* the disconnection may have been detected while logging a message */
+		PG(in_error_log) = 0;
 		zend_bailout();
 	}
 }
