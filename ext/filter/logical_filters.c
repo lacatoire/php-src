@@ -703,11 +703,13 @@ void php_filter_validate_email(PHP_INPUT_FILTER_PARAM_DECL) /* {{{ */
 	}
 
 	sregexp = zend_string_init(regexp, regexp_len, 0);
-	re = pcre_get_compiled_regex(sregexp, &capture_count);
+	pcre_cache_entry *pce = pcre_get_compiled_regex_cache_ex(sregexp, false);
 	zend_string_release_ex(sregexp, 0);
-	if (!re) {
+	if (!pce) {
 		RETURN_VALIDATION_FAILED
 	}
+	re = php_pcre_pce_re(pce);
+	pcre2_pattern_info(re, PCRE2_INFO_CAPTURECOUNT, &capture_count);
 	match_data = php_pcre_create_match_data(capture_count, re);
 	if (!match_data) {
 		RETURN_VALIDATION_FAILED
