@@ -25,6 +25,7 @@
 #include "php_io.h"
 #include "php_open_temporary_file.h"
 #include "ext/standard/file.h"
+#include "ext/standard/php_filestat.h"
 #include "ext/standard/basic_functions.h" /* for BG(CurrentStatFile) */
 #include "ext/standard/php_string.h" /* for php_memnstr, used by php_stream_get_record() */
 #include "ext/uri/php_uri.h"
@@ -1767,6 +1768,7 @@ PHPAPI zend_result _php_stream_copy_to_stream_ex(php_stream *src, php_stream *de
 
 			src->position += copied;
 			dest->position += copied;
+			php_clear_stat_cache(0, NULL, 0);
 			*len = copied;
 			return result;
 		}
