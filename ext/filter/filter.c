@@ -597,11 +597,15 @@ static void php_filter_array_handler(zval *input, HashTable *op_ht, zend_long op
 				ZVAL_DEREF(tmp);
 				ZVAL_DEREF(arg_elm);
 				ZVAL_DUP(&nval, tmp);
+				/* The callback can release a rule passed by reference */
+				zval rule;
+				ZVAL_COPY(&rule, arg_elm);
 				php_filter_call(&nval, -1,
-					Z_TYPE_P(arg_elm) == IS_ARRAY ? Z_ARRVAL_P(arg_elm) : NULL,
-					Z_TYPE_P(arg_elm) == IS_ARRAY ? 0 : zval_get_long(arg_elm),
+					Z_TYPE(rule) == IS_ARRAY ? Z_ARRVAL(rule) : NULL,
+					Z_TYPE(rule) == IS_ARRAY ? 0 : zval_get_long(&rule),
 					0, FILTER_REQUIRE_SCALAR
 				);
+				zval_ptr_dtor(&rule);
 				if (EG(exception)) {
 					zval_ptr_dtor(&nval);
 					RETURN_THROWS();
