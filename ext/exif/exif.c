@@ -717,7 +717,7 @@ static tag_info_array tag_table_IFD = {
   { 0x9211, "ImageNumber"},
   { 0x9212, "SecurityClassification"},
   { 0x9213, "ImageHistory"},
-  { 0x9214, "SubjectLocation"},             /* 0xA214    -  -    */
+  { 0x9214, "SubjectArea"},
   { 0x9215, "ExposureIndex"},               /* 0xA215    -  -    */
   { 0x9216, "TIFF/EPStandardID"},
   { 0x9217, "SensingMethod"},               /* 0xA217    -  -    */
