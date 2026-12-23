@@ -90,7 +90,7 @@ array(53) {
   int(16)
   ["FocalLength"]=>
   string(7) "399/100"
-  ["SubjectLocation"]=>
+  ["SubjectArea"]=>
   array(4) {
     [0]=>
     int(1995)
