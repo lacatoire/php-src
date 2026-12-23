@@ -3419,8 +3419,7 @@ static bool exif_process_IFD_TAG_impl(image_info_type *ImageInfo, char *dir_entr
 					if (ImageInfo->FileType == IMAGE_FILETYPE_TIFF_II || ImageInfo->FileType == IMAGE_FILETYPE_TIFF_MM) {
 						ImageInfo->Thumbnail.filetype = ImageInfo->FileType;
 					} else {
-						/* motorola is easier to read */
-						ImageInfo->Thumbnail.filetype = IMAGE_FILETYPE_TIFF_MM;
+						ImageInfo->Thumbnail.filetype = ImageInfo->motorola_intel ? IMAGE_FILETYPE_TIFF_MM : IMAGE_FILETYPE_TIFF_II;
 					}
 					ImageInfo->Thumbnail.size = exif_convert_any_to_int(value_ptr, exif_rewrite_tag_format_to_unsigned(format), ImageInfo->motorola_intel);
 					break;
