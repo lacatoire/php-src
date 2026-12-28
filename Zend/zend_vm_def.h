@@ -9740,8 +9740,9 @@ ZEND_VM_HANDLER(205, ZEND_FRAMELESS_ICALL_1, ANY, UNUSED, SPEC(OBSERVER))
 		zend_frameless_function_1 function = (zend_frameless_function_1)ZEND_FLF_HANDLER(opline);
 		function(result, arg1);
 	}
-	FREE_OP1();
+	/* The backtrace of an interrupt reads the operands */
 	ZEND_VM_FCALL_INTERRUPT_CHECK(execute_data);
+	FREE_OP1();
 	ZEND_VM_NEXT_OPCODE_CHECK_EXCEPTION();
 }
 
@@ -9769,14 +9770,14 @@ ZEND_VM_HANDLER(206, ZEND_FRAMELESS_ICALL_2, ANY, ANY, SPEC(OBSERVER))
 		zend_frameless_function_2 function = (zend_frameless_function_2)ZEND_FLF_HANDLER(opline);
 		function(result, arg1, arg2);
 	}
-
+	/* The backtrace of an interrupt reads the operands */
+	ZEND_VM_FCALL_INTERRUPT_CHECK(execute_data);
 	FREE_OP1();
 	/* Set OP1 to UNDEF in case FREE_OP2() throws. */
 	if (OP1_TYPE & (IS_VAR|IS_TMP_VAR)) {
 		ZVAL_UNDEF(EX_VAR(opline->op1.var));
 	}
 	FREE_OP2();
-	ZEND_VM_FCALL_INTERRUPT_CHECK(execute_data);
 	ZEND_VM_NEXT_OPCODE_CHECK_EXCEPTION();
 }
 
@@ -9806,7 +9807,8 @@ ZEND_VM_HANDLER(207, ZEND_FRAMELESS_ICALL_3, ANY, ANY, SPEC(OBSERVER))
 		zend_frameless_function_3 function = (zend_frameless_function_3)ZEND_FLF_HANDLER(opline);
 		function(result, arg1, arg2, arg3);
 	}
-
+	/* The backtrace of an interrupt reads the operands */
+	ZEND_VM_FCALL_INTERRUPT_CHECK(execute_data);
 	FREE_OP1();
 	/* Set to UNDEF in case FREE_OP2() throws. */
 	if (OP1_TYPE & (IS_VAR|IS_TMP_VAR)) {
@@ -9817,7 +9819,6 @@ ZEND_VM_HANDLER(207, ZEND_FRAMELESS_ICALL_3, ANY, ANY, SPEC(OBSERVER))
 		ZVAL_UNDEF(EX_VAR(opline->op2.var));
 	}
 	FREE_OP_DATA();
-	ZEND_VM_FCALL_INTERRUPT_CHECK(execute_data);
 	ZEND_VM_NEXT_OPCODE_EX(1, 2);
 }
 

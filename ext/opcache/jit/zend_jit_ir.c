@@ -17652,7 +17652,8 @@ static ir_ref jit_frameless_observer(zend_jit_ctx *jit, const zend_op *opline) {
 	return skip;
 }
 
-static bool jit_frameless_interrupt_check(zend_jit_ctx *jit, const zend_op *next_opline)
+/* The interrupt function can read the operands in a backtrace: call it before they are freed. */
+static void jit_frameless_interrupt_call(zend_jit_ctx *jit)
 {
 	if (zend_interrupt_function) {
 		/* Mirrors ZEND_VM_FCALL_INTERRUPT_CHECK(), call before advancing opline. */
@@ -17661,7 +17662,12 @@ static bool jit_frameless_interrupt_check(zend_jit_ctx *jit, const zend_op *next
 		ir_IF_TRUE_cold(if_interrupt);
 		ir_CALL_1(IR_VOID, ir_CONST_FC_FUNC(zend_fcall_interrupt), jit_FP(jit));
 		ir_MERGE_WITH_EMPTY_FALSE(if_interrupt);
-	} else {
+	}
+}
+
+static bool jit_frameless_interrupt_check(zend_jit_ctx *jit, const zend_op *next_opline)
+{
+	if (!zend_interrupt_function) {
 		const void *exit_addr = NULL;
 
 		if (JIT_G(trigger) == ZEND_JIT_ON_HOT_TRACE) {
@@ -17698,6 +17704,7 @@ static bool jit_frameless_icall0(zend_jit_ctx *jit, const zend_op *opline)
 		ir_MERGE_WITH(skip_observer);
 	}
 
+	jit_frameless_interrupt_call(jit);
 	if (!jit_frameless_interrupt_check(jit, opline+1)) {
 		return false;
 	}
@@ -17741,6 +17748,7 @@ static bool jit_frameless_icall1(zend_jit_ctx *jit, const zend_op *opline, uint3
 		ir_MERGE_WITH(skip_observer);
 	}
 
+	jit_frameless_interrupt_call(jit);
 	jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, NULL);
 	if (!jit_frameless_interrupt_check(jit, opline+1)) {
 		return false;
@@ -17799,6 +17807,7 @@ static bool jit_frameless_icall2(zend_jit_ctx *jit, const zend_op *opline, uint3
 		ir_MERGE_WITH(skip_observer);
 	}
 
+	jit_frameless_interrupt_call(jit);
 	jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, NULL);
 	/* Set OP1 to UNDEF in case FREE_OP2() throws. */
 	if ((opline->op1_type & (IS_VAR|IS_TMP_VAR)) != 0
@@ -17884,6 +17893,7 @@ static bool jit_frameless_icall3(zend_jit_ctx *jit, const zend_op *opline, uint3
 		ir_MERGE_WITH(skip_observer);
 	}
 
+	jit_frameless_interrupt_call(jit);
 	jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, NULL);
 	/* Set OP1 to UNDEF in case FREE_OP2() throws. */
 	bool op1_undef = false;
