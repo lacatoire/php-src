@@ -54,6 +54,7 @@ static inline int php_io_win_wait_for_data(php_io_fd *fd)
 	do {
 		ret = WSAPoll(&pfd, 1, timeout_ms);
 	} while (ret == SOCKET_ERROR && WSAGetLastError() == WSAEINTR);
+	*fd->timeout_event = ret == 0;
 
 	return (ret == SOCKET_ERROR) ? -1 : ret;
 }
@@ -67,9 +68,8 @@ static zend_result php_io_win_copy_loop(php_io_fd *src, php_io_fd *dest, size_t 
 
 	while (remaining > 0) {
 		int ready = php_io_win_wait_for_data(src);
-		if (ready == 0) {
-			break;
-		} else if (ready < 0) {
+		if (ready <= 0) {
+			/* timeout or error */
 			result = FAILURE;
 			break;
 		}

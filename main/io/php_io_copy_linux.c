@@ -52,6 +52,7 @@ static inline int php_io_linux_wait_for_data(php_io_fd *fd)
 	do {
 		ret = php_pollfd_for_ms(fd->fd, POLLIN, timeout_ms);
 	} while (ret == -1 && errno == EINTR);
+	*fd->timeout_event = ret == 0;
 
 	return ret;
 }
@@ -185,9 +186,8 @@ static zend_result php_io_linux_splice_from_pipe(php_io_fd *src, php_io_fd *dest
 
 	while (remaining > 0) {
 		int ready = php_io_linux_wait_for_data(src);
-		if (ready == 0) {
-			break;
-		} else if (ready < 0) {
+		if (ready <= 0) {
+			/* timeout or error */
 			result = FAILURE;
 			break;
 		}
@@ -235,10 +235,8 @@ static zend_result php_io_linux_splice_via_pipe(php_io_fd *src, php_io_fd *dest,
 
 	while (remaining > 0) {
 		int ready = php_io_linux_wait_for_data(src);
-		if (ready == 0) {
-			/* timeout */
-			break;
-		} else if (ready < 0) {
+		if (ready <= 0) {
+			/* timeout or error */
 			result = FAILURE;
 			break;
 		}

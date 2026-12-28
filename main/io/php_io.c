@@ -107,6 +107,7 @@ static int php_io_generic_wait_for_data(php_io_fd *fd)
 	do {
 		ret = php_pollfd_for_ms(fd->fd, POLLIN, timeout_ms);
 	} while (ret == -1 && errno == EINTR);
+	*fd->timeout_event = ret == 0;
 
 	return ret;
 }
@@ -127,10 +128,8 @@ zend_result php_io_generic_copy(php_io_fd *src, php_io_fd *dest, size_t maxlen, 
 
 	while (remaining > 0) {
 		int ready = php_io_generic_wait_for_data(src);
-		if (ready == 0) {
-			/* timeout */
-			break;
-		} else if (ready < 0) {
+		if (ready <= 0) {
+			/* timeout or error */
 			result = FAILURE;
 			break;
 		}

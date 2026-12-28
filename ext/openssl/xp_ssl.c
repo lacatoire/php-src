@@ -4055,6 +4055,7 @@ static int php_openssl_sockop_cast(php_stream *stream, int castas, void **ret)  
 				copy_fd->socket = sslsock->s.socket;
 				copy_fd->fd_type = PHP_IO_FD_SOCKET;
 				copy_fd->timeout = sslsock->s.timeout;
+				copy_fd->timeout_event = &sslsock->s.timeout_event;
 				copy_fd->is_blocked = sslsock->s.is_blocked;
 			}
 			return SUCCESS;
