@@ -911,6 +911,10 @@ PHPAPI ZEND_COLD void php_log_err_with_severity(const char *log_message, int sys
 			error_log_mode = PG(error_log_mode);
 		}
 
+#ifdef VIRTUAL_DIR
+		/* The settings of a SAPI can raise an error before the request startup */
+		virtual_cwd_activate();
+#endif
 		fd = VCWD_OPEN_MODE(PG(error_log), O_CREAT | O_APPEND | O_WRONLY, error_log_mode);
 		if (fd != -1) {
 			char *tmp;
