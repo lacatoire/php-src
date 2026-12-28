@@ -1943,6 +1943,12 @@ void php_request_shutdown(void *dummy)
 		zend_observer_fcall_end_all();
 	}
 
+	/* A fatal error in an expression silenced with @ leaves the lowered level */
+	if (CG(unclean_shutdown)) {
+		zend_ini_entry *level = zend_hash_str_find_ptr(EG(ini_directives), ZEND_STRL("error_reporting"));
+		EG(error_reporting) = level->value ? atoi(ZSTR_VAL(level->value)) : E_ALL;
+	}
+
 	/* 1. Call all possible shutdown functions registered with register_shutdown_function() */
 	if (PG(modules_activated)) {
 		php_call_shutdown_functions();
