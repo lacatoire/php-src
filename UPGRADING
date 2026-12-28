@@ -216,6 +216,9 @@ PHP 8.7 UPGRADE NOTES
     rebuilding PHP with --enable-fd-setsize. On Windows, selecting on more than
     64 pipe or file handles no longer crashes; it fails with a warning, as that
     path remains bounded by WaitForMultipleObjects().
+  . Reading a stream that has a read filter now returns as soon as the filter
+    has produced data, as without a filter. Reads can therefore be shorter than
+    the requested length.
 
 ========================================
 6. New Functions
