@@ -600,7 +600,8 @@ notfound:
 stat_entry:
 			efree(arch);
 			if (!data->is_dir) {
-				sb.st_size = data->uncompressed_filesize;
+				phar_entry_info *source = phar_get_link_source(data);
+				sb.st_size = source ? source->uncompressed_filesize : 0;
 				sb.st_mode = data->flags & PHAR_ENT_PERM_MASK;
 				if (data->link) {
 					sb.st_mode |= S_IFREG|S_IFLNK; /* regular file */
