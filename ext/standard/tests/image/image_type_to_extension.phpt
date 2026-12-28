@@ -76,8 +76,8 @@ Constant: IMAGETYPE_IFF
 	With dot: .iff
 	Without dot: iff
 Constant: IMAGETYPE_WBMP
-	With dot: .bmp
-	Without dot: bmp
+	With dot: .wbmp
+	Without dot: wbmp
 Constant: IMAGETYPE_JPEG2000
 	With dot: .jpc
 	Without dot: jpc
