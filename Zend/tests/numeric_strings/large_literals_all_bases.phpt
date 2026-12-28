@@ -1,0 +1,18 @@
+--TEST--
+Binary, octal and hexadecimal literals beyond PHP_INT_MAX give the same float
+--FILE--
+<?php
+$bin = 0b10000000_00000000_00000000_00000000_00000000_00000000_00000000_00000000;
+var_dump($bin === 0x80000000_00000000, $bin === 0o1000000000000000000000);
+printf("%.0F\n", $bin);
+var_dump(0o4000000000000000000000 === 0x20000000000000000);
+var_dump(04000000000000000000000 === 0x20000000000000000);
+printf("%.0F\n", 0o4000000000000000000000);
+?>
+--EXPECT--
+bool(true)
+bool(true)
+9223372036854775808
+bool(true)
+bool(true)
+36893488147419103232

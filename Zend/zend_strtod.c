@@ -6344,7 +6344,7 @@ ZEND_API double zend_oct_strtod(const char *str, const char **endptr)
 			 */
 			break;
 		}
-		value = value * 8 + c - '0';
+		value = value * 8 + (c - '0');
 		any = 1;
 	}
 
@@ -6373,7 +6373,7 @@ ZEND_API double zend_bin_strtod(const char *str, const char **endptr)
 		 * return the portion which has been converted thus far.
 		 */
 		if ('0' == c || '1' == c)
-			value = value * 2 + c - '0';
+			value = value * 2 + (c - '0');
 		else
 			break;
 

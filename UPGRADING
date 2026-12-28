@@ -24,6 +24,9 @@ PHP 8.7 UPGRADE NOTES
     did not function properly.
   . Float to string conversion no longer leaves a trailing zero when rounding
     an exact tie down: sprintf('%.3G', 370500.0) now returns "3.7E+5".
+  . Binary and octal literals that do not fit in an int are no longer rounded
+    twice. The resulting float can differ from the previous one in its last
+    digits.
   . Zend Signals has been removed, along with the --disable-zend-signals
     configure option and the "Zend Signal Handling" phpinfo() entry. Signals
     are no longer deferred while the engine runs, including while OPcache
