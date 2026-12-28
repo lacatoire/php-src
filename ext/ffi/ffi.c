@@ -1978,7 +1978,7 @@ static zval *zend_ffi_cdata_it_get_current_data(zend_object_iterator *it) /* {{{
 			type->array.type = dim_type = zend_ffi_remember_type(dim_type);
 		}
 	}
-	ptr = (void*)((char*)cdata->ptr + dim_type->size * iter->it.index);
+	ptr = (void*)((char*)cdata->ptr + dim_type->size * iter->key);
 
 	zval_ptr_dtor(&iter->value);
 	zend_ffi_cdata_to_zval(NULL, ptr, dim_type, iter->by_ref ? BP_VAR_RW : BP_VAR_R, &iter->value, (cdata->flags & ZEND_FFI_FLAG_CONST) | (zend_ffi_flags)(type->attr & ZEND_FFI_ATTR_CONST), 0, 0);
