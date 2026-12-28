@@ -195,6 +195,7 @@ PHPAPI int _php_stream_cast(php_stream *stream, int castas, void **ret, int show
 {
 	int flags = castas & PHP_STREAM_CAST_MASK;
 	castas &= ~PHP_STREAM_CAST_MASK;
+	uint32_t orig_no_fclose = stream->flags & PHP_STREAM_FLAG_NO_FCLOSE;
 
 	/* synchronize our buffer (if possible) */
 	if (ret && castas != PHP_STREAM_AS_FD_FOR_SELECT) {
@@ -243,12 +244,16 @@ PHPAPI int _php_stream_cast(php_stream *stream, int castas, void **ret, int show
 			zend_off_t pos;
 
 			stream->fclose_stdiocast = PHP_STREAM_FCLOSE_FOPENCOOKIE;
+			/* The seek can run user code: php_stream_free() needs the FILE* if it bails out */
+			stream->stdiocast = *(FILE**)ret;
 
 			/* If the stream position is not at the start, we need to force
 			 * the stdio layer to believe it's real location. */
 			pos = php_stream_tell(stream);
 			if (pos > 0) {
+				stream->flags |= PHP_STREAM_FLAG_NO_FCLOSE;
 				zend_fseek(*ret, pos, SEEK_SET);
+				stream->flags = (stream->flags & ~PHP_STREAM_FLAG_NO_FCLOSE) | orig_no_fclose;
 			}
 
 			goto exit_success;
@@ -330,7 +335,9 @@ exit_success:
 		 * will be accessing the stream.  Emit a warning so that the end-user will
 		 * know that they should try something else */
 
+		stream->flags |= PHP_STREAM_FLAG_NO_FCLOSE;
 		php_error_docref(NULL, E_WARNING, ZEND_LONG_FMT " bytes of buffered data lost during stream conversion!", (zend_long)(stream->writepos - stream->readpos));
+		stream->flags = (stream->flags & ~PHP_STREAM_FLAG_NO_FCLOSE) | orig_no_fclose;
 	}
 
 	if (castas == PHP_STREAM_AS_STDIO && ret) {
