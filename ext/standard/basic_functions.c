@@ -1537,11 +1537,12 @@ PHP_FUNCTION(forward_static_call)
 	zend_class_entry *called_scope;
 
 	ZEND_PARSE_PARAMETERS_START(1, -1)
-		Z_PARAM_FUNC(fci, fci_cache)
+		Z_PARAM_FUNC_NO_TRAMPOLINE_FREE(fci, fci_cache)
 		Z_PARAM_VARIADIC('*', fci.params, fci.param_count)
 	ZEND_PARSE_PARAMETERS_END();
 
 	if (!EX(prev_execute_data) || !EX(prev_execute_data)->func->common.scope) {
+		zend_release_fcall_info_cache(&fci_cache);
 		zend_throw_error(NULL, "Cannot call forward_static_call() when no class scope is active");
 		RETURN_THROWS();
 	}
@@ -1573,7 +1574,7 @@ PHP_FUNCTION(forward_static_call_array)
 	zend_class_entry *called_scope;
 
 	ZEND_PARSE_PARAMETERS_START(2, 2)
-		Z_PARAM_FUNC(fci, fci_cache)
+		Z_PARAM_FUNC_NO_TRAMPOLINE_FREE(fci, fci_cache)
 		Z_PARAM_ARRAY_HT(params)
 	ZEND_PARSE_PARAMETERS_END();
 

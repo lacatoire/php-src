@@ -216,6 +216,8 @@ PHP 8.7 UPGRADE NOTES
     rebuilding PHP with --enable-fd-setsize. On Windows, selecting on more than
     64 pipe or file handles no longer crashes; it fails with a warning, as that
     path remains bounded by WaitForMultipleObjects().
+  . forward_static_call() and forward_static_call_array() now forward the called
+    class to __callStatic().
 
 ========================================
 6. New Functions
