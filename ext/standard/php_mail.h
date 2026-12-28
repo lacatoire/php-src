@@ -18,6 +18,7 @@
 PHP_MINFO_FUNCTION(mail);
 
 PHPAPI zend_string *php_mail_build_headers(const HashTable *headers);
+bool php_mail_with_raw_args(char *to, size_t to_len, char *subject, size_t subject_len, const char *message, zend_string *headers, zend_string *extra_cmd);
 PHPAPI extern bool php_mail(const char *to, const char *subject, const char *message, const char *headers, const zend_string *extra_cmd);
 
 #endif /* PHP_MAIL_H */
