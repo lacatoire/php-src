@@ -35,6 +35,7 @@ typedef struct php_io_fd {
 	};
 	php_io_fd_type fd_type;
 	struct timeval timeout;
+	bool *timeout_event; /* sockets only */
 	unsigned is_blocked:1;
 } php_io_fd;
 
