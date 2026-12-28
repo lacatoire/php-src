@@ -4869,7 +4869,7 @@ PHP_FUNCTION(exif_imagetype)
 		RETURN_THROWS();
 	}
 
-	stream = php_stream_open_wrapper(imagefile, "rb", IGNORE_PATH|REPORT_ERRORS, NULL);
+	stream = php_stream_open_wrapper(imagefile, "rb", STREAM_MUST_SEEK|IGNORE_PATH|REPORT_ERRORS, NULL);
 
 	if (stream == NULL) {
 		RETURN_FALSE;
