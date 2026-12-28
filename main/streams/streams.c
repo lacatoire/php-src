@@ -469,6 +469,7 @@ PHPAPI zend_result php_stream_fill_read_buffer(php_stream *stream, size_t size)
 
 		while (!stream->eof && (stream->writepos - stream->readpos < (zend_off_t)to_read_now)) {
 			ssize_t justread = 0;
+			bool has_output = false;
 			int flags;
 			php_stream_bucket *bucket;
 			php_stream_filter_status_t status = PSFS_ERR_FATAL;
@@ -519,6 +520,7 @@ PHPAPI zend_result php_stream_fill_read_buffer(php_stream *stream, size_t size)
 					 * stream read buffer */
 					while (brig_inp->head) {
 						bucket = brig_inp->head;
+						has_output |= bucket->buflen > 0;
 						/* reduce buffer memory consumption if possible, to avoid a realloc */
 						if (stream->readbuf && stream->readbuflen - stream->writepos < bucket->buflen) {
 							if (stream->writepos > stream->readpos) {
@@ -587,7 +589,8 @@ PHPAPI zend_result php_stream_fill_read_buffer(php_stream *stream, size_t size)
 					goto out_is_eof;
 			}
 
-			if (justread <= 0) {
+			/* Like without a filter, do not block for more data once there is some */
+			if (justread <= 0 || has_output) {
 				break;
 			}
 		}
