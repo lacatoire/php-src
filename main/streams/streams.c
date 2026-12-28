@@ -731,9 +731,23 @@ PHPAPI zend_result _php_stream_fill_read_buffer(php_stream *stream, size_t size)
 				stream->readbuflen = newlen;
 			}
 
-			justread = stream->ops->read(stream, (char*)stream->readbuf + stream->writepos,
-					stream->readbuflen - stream->writepos
-					);
+			size_t count = stream->readbuflen - stream->writepos;
+			if (php_stream_is(stream, PHP_STREAM_IS_USERSPACE)) {
+				/* stream_read() can suspend a fiber: another read of this stream may
+				 * then move the read buffer, so do not read directly into it. */
+				char *chunk_buf = emalloc(count);
+				justread = stream->ops->read(stream, chunk_buf, count);
+				if (justread > 0) {
+					if (stream->readbuflen - stream->writepos < justread) {
+						stream->readbuflen = stream->writepos + justread;
+						stream->readbuf = perealloc(stream->readbuf, stream->readbuflen, stream->is_persistent);
+					}
+					memcpy(stream->readbuf + stream->writepos, chunk_buf, justread);
+				}
+				efree(chunk_buf);
+			} else {
+				justread = stream->ops->read(stream, (char*)stream->readbuf + stream->writepos, count);
+			}
 			if (justread < 0) {
 				retval = FAILURE;
 				goto out_check_eof;
