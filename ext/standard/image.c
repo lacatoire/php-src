@@ -1339,8 +1339,10 @@ PHP_FUNCTION(image_type_to_extension)
 			imgext = ".psd";
 			break;
 		case IMAGE_FILETYPE_BMP:
-		case IMAGE_FILETYPE_WBMP:
 			imgext = ".bmp";
+			break;
+		case IMAGE_FILETYPE_WBMP:
+			imgext = ".wbmp";
 			break;
 		case IMAGE_FILETYPE_TIFF_II:
 		case IMAGE_FILETYPE_TIFF_MM:
