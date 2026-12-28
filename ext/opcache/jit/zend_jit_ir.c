@@ -8333,6 +8333,15 @@ static int zend_jit_fetch_constant(zend_jit_ctx         *jit,
 	return 1;
 }
 
+static void zend_jit_type_check_free_op(zend_jit_ctx *jit, const zend_op *opline, uint32_t op1_info)
+{
+	jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, opline);
+	if ((opline->op1_type & (IS_VAR|IS_TMP_VAR))
+	 && (op1_info & (MAY_BE_ARRAY|MAY_BE_OBJECT|MAY_BE_RESOURCE|MAY_BE_REF))) {
+		zend_jit_check_exception_undef_result(jit, opline);
+	}
+}
+
 static int zend_jit_type_check(zend_jit_ctx *jit, const zend_op *opline, uint32_t op1_info, uint8_t smart_branch_opcode, uint32_t target_label, uint32_t target_label2, const void *exit_addr)
 {
 	uint32_t  mask;
@@ -8408,7 +8417,7 @@ static int zend_jit_type_check(zend_jit_ctx *jit, const zend_op *opline, uint32_
 	if (op1_info & (MAY_BE_ANY|MAY_BE_REF)) {
 		mask = opline->extended_value;
 		if (!(op1_info & MAY_BE_GUARD) && !(op1_info & (MAY_BE_ANY - mask))) {
-			jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, opline);
+			zend_jit_type_check_free_op(jit, opline, op1_info);
 			if (exit_addr) {
 				if (smart_branch_opcode == ZEND_JMPNZ) {
 					jit_SIDE_EXIT(jit, ir_CONST_ADDR(exit_addr));
@@ -8422,7 +8431,7 @@ static int zend_jit_type_check(zend_jit_ctx *jit, const zend_op *opline, uint32_
 				ir_END_list(end_inputs);
 			}
 	    } else if (!(op1_info & MAY_BE_GUARD) && !(op1_info & mask)) {
-			jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, opline);
+			zend_jit_type_check_free_op(jit, opline, op1_info);
 			if (exit_addr) {
 				if (smart_branch_opcode == ZEND_JMPZ) {
 					jit_SIDE_EXIT(jit, ir_CONST_ADDR(exit_addr));
@@ -8478,7 +8487,7 @@ static int zend_jit_type_check(zend_jit_ctx *jit, const zend_op *opline, uint32_
 				ref = ir_EQ(jit_Z_TYPE(jit, op1_addr), ir_CONST_U8(type));
 			}
 
-			jit_FREE_OP(jit, opline->op1_type, opline->op1, op1_info, opline);
+			zend_jit_type_check_free_op(jit, opline, op1_info);
 
 			if (exit_addr) {
 				if (smart_branch_opcode == ZEND_JMPZ) {
