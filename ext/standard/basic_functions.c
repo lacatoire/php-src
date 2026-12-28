@@ -1669,6 +1669,10 @@ static int user_tick_function_compare(user_tick_function_entry * tick_fe1, user_
 PHPAPI void php_call_shutdown_functions(void) /* {{{ */
 {
 	if (BG(user_shutdown_function_names)) {
+		if (CG(unclean_shutdown)) {
+			/* The operation interrupted by the fatal error would keep the next errors */
+			php_stream_error_state_cleanup();
+		}
 		zend_try {
 			zend_hash_apply(BG(user_shutdown_function_names), user_shutdown_function_call);
 		} zend_end_try();
