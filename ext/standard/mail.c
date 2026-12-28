@@ -260,38 +260,14 @@ PHPAPI zend_string *php_mail_build_headers(const HashTable *headers)
 }
 
 
-/* {{{ Send an email message */
-PHP_FUNCTION(mail)
+/* Trims the arguments, replaces their control characters and applies mail.force_extra_parameters */
+bool php_mail_with_raw_args(char *to, size_t to_len, char *subject, size_t subject_len, const char *message, zend_string *headers, zend_string *extra_cmd)
 {
-	char *to=NULL, *message=NULL;
-	char *subject=NULL;
-	zend_string *extra_cmd=NULL;
-	zend_string *headers_str = NULL;
-	HashTable *headers_ht = NULL;
-	size_t to_len, message_len;
-	size_t subject_len, i;
+	size_t i;
 	char *to_r, *subject_r;
 
-	ZEND_PARSE_PARAMETERS_START(3, 5)
-		Z_PARAM_PATH(to, to_len)
-		Z_PARAM_PATH(subject, subject_len)
-		Z_PARAM_PATH(message, message_len)
-		Z_PARAM_OPTIONAL
-		Z_PARAM_ARRAY_HT_OR_STR(headers_ht, headers_str)
-		Z_PARAM_PATH_STR(extra_cmd)
-	ZEND_PARSE_PARAMETERS_END();
-
-	if (headers_str) {
-		if (UNEXPECTED(zend_str_has_nul_byte(headers_str))) {
-			zend_argument_value_error(4, "must not contain any null bytes");
-			RETURN_THROWS();
-		}
-		headers_str = php_trim(headers_str, NULL, 0, 2);
-	} else if (headers_ht) {
-		headers_str = php_mail_build_headers(headers_ht);
-		if (EG(exception)) {
-			RETURN_THROWS();
-		}
+	if (headers) {
+		headers = php_trim(headers, NULL, 0, 2);
 	}
 
 	if (to_len > 0) {
@@ -341,14 +317,10 @@ PHP_FUNCTION(mail)
 		extra_cmd = php_escape_shell_cmd(extra_cmd);
 	}
 
-	if (php_mail(to_r, subject_r, message, headers_str && ZSTR_LEN(headers_str) ? ZSTR_VAL(headers_str) : NULL, extra_cmd)) {
-		RETVAL_TRUE;
-	} else {
-		RETVAL_FALSE;
-	}
+	bool result = php_mail(to_r, subject_r, message, headers && ZSTR_LEN(headers) ? ZSTR_VAL(headers) : NULL, extra_cmd);
 
-	if (headers_str) {
-		zend_string_release_ex(headers_str, 0);
+	if (headers) {
+		zend_string_release_ex(headers, 0);
 	}
 
 	if (extra_cmd) {
@@ -359,6 +331,47 @@ PHP_FUNCTION(mail)
 	}
 	if (subject_r != subject) {
 		efree(subject_r);
+	}
+
+	return result;
+}
+
+/* {{{ Send an email message */
+PHP_FUNCTION(mail)
+{
+	char *to=NULL, *message=NULL;
+	char *subject=NULL;
+	zend_string *extra_cmd=NULL;
+	zend_string *headers_str = NULL;
+	HashTable *headers_ht = NULL;
+	size_t to_len, message_len;
+	size_t subject_len;
+
+	ZEND_PARSE_PARAMETERS_START(3, 5)
+		Z_PARAM_PATH(to, to_len)
+		Z_PARAM_PATH(subject, subject_len)
+		Z_PARAM_PATH(message, message_len)
+		Z_PARAM_OPTIONAL
+		Z_PARAM_ARRAY_HT_OR_STR(headers_ht, headers_str)
+		Z_PARAM_PATH_STR(extra_cmd)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (headers_str) {
+		if (UNEXPECTED(zend_str_has_nul_byte(headers_str))) {
+			zend_argument_value_error(4, "must not contain any null bytes");
+			RETURN_THROWS();
+		}
+	} else if (headers_ht) {
+		headers_str = php_mail_build_headers(headers_ht);
+		if (EG(exception)) {
+			RETURN_THROWS();
+		}
+	}
+
+	RETVAL_BOOL(php_mail_with_raw_args(to, to_len, subject, subject_len, message, headers_str, extra_cmd));
+
+	if (headers_ht && headers_str) {
+		zend_string_release_ex(headers_str, 0);
 	}
 }
 /* }}} */
