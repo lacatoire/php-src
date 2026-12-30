@@ -2752,14 +2752,20 @@ static zend_result php_compact_var(HashTable *eg_active_symbol_table, zval *retu
 			}
 			Z_PROTECT_RECURSION_P(entry);
 		}
-		ZEND_HASH_FOREACH_VAL(Z_ARRVAL_P(entry), value_ptr) {
+		/* A user error handler may release the array being iterated. */
+		zend_array *names = Z_ARR_P(entry);
+		if (Z_REFCOUNTED_P(entry)) {
+			GC_ADDREF(names);
+		}
+		ZEND_HASH_FOREACH_VAL(names, value_ptr) {
 			if (UNEXPECTED(php_compact_var(eg_active_symbol_table, return_value, value_ptr, pos) == FAILURE)) {
 				result = FAILURE;
 				break;
 			}
 		} ZEND_HASH_FOREACH_END();
-		if (Z_REFCOUNTED_P(entry)) {
-			Z_UNPROTECT_RECURSION_P(entry);
+		if (!(GC_FLAGS(names) & IS_ARRAY_IMMUTABLE)) {
+			GC_UNPROTECT_RECURSION(names);
+			zend_array_release(names);
 		}
 
 		return result;
